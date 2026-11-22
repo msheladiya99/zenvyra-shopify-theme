@@ -1325,9 +1325,16 @@ window.AjaxCart = (function () {
   };
 
   cart.prototype.success = function (item) {
-    theme.miniCart.updateElements();
-    theme.miniCart.generateCart();
-    if (styleCart != 'true') {
+    var $miniCart = $('.js-mini-cart');
+    var isCartDraw = $miniCart.attr('data-cartmini') === 'true';
+    if (window.theme && theme.miniCart) {
+      theme.miniCart.updateElements();
+      theme.miniCart.generateCart();
+      setTimeout(function () {
+        theme.miniCart.generateCart();
+      }, 150);
+    }
+    if (!isCartDraw) {
       if (this.showNotice) {
         var htmlVariant = item.variant_title !== null ? '<i>(' + item.variant_title + ')</i>' : '';
         var htmlAlert = '<div class="media mt-2 alert--cart"><a class="mr-3" href="/cart"><img class="lazyload" data-src="' + item.image + '"></a><div class="media-body align-self-center"><p class="m-0 font-weight-bold">' + item.product_title + ' x ' + item.quantity + '</p>' + htmlVariant + '<div><div>';
@@ -1335,6 +1342,8 @@ window.AjaxCart = (function () {
       } else {
         theme.crosssell.showPopup(item);
       }
+    } else {
+      $miniCart.addClass('active');
     }
   };
 
@@ -4335,8 +4344,8 @@ theme.addCartButton = (function () {
 
 theme.GiftWrap = (function () {
   var openBox = '.open-gift',
-    giftWrap = '.giftwrap'
-  addGift = '.add-gift',
+    giftWrap = '.giftwrap',
+    addGift = '.add-gift',
     boxGift = '.boxgift',
     closeBtn = '.close-gift__btn',
     idGift = $(addGift).data('id'),
@@ -4449,104 +4458,126 @@ theme.miniCart = (function () {
     })
   }
   function generateCart() {
-
     Shopify.getCart(function (cart) {
-      var htmlCart = cart.item_count === 0 ? emptyCartHTML : '',
-        itemCount = cart.items.length,
-        forLoop = itemCount < numberDisplayed ? itemCount : numberDisplayed;
-      if (cart.item_count === 0) {
-        $(`${$cartBottom}, ${$crosellcart}`).hide(100);
-      } else {
-        $(`${$cartBottom}, ${$crosellcart}`).show(100);
-
-      }
-      //styleCart === 'true' ? cart.items.length ? $(miniCart).addClass('active'): $(miniCart).removeClass('active') :null;
-
-      // add list items
-      for (let i = 0; i < forLoop; i++) {
-        var line = i + 1;
-        var product = cart.items[i],
-          productPrice = theme.Currency.formatMoney(product.price, theme.moneyFormat),
-          finalPrice = theme.Currency.formatMoney(product.final_price, theme.moneyFormat);
-        if (product.final_price < product.price) {
-          var ItemPrice = `<s>${productPrice}</s>  ${finalPrice}`
-        }
-        else {
-          var ItemPrice = `${productPrice}`
-        }
-        theme.GiftWrap.hideGift(product.id);
-        htmlCart += `<div class="mini-cart-item">`;
-        htmlCart += `	<a class="mini-cart-image " href="${product.url}"> <span class="d-block mini-cart-img ${cartimgsize}">`;
-        htmlCart += `		<img src="${product.image}&width=160"/>`;
-        htmlCart += `	</span></a>`;
-        htmlCart += `	<div class="mini-cart-meta">`;
-        htmlCart += `		<div class="mb-1"><a href="${product.url}">${product.title}</a></div>`;
-        htmlCart += `		<span>${ItemPrice}</span> x ${product.quantity}<div class="d-flex align-items-center mt-2 justify-content-between"><div class="js-qty mt-1"><input data-line="` + line + `" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="${product.quantity}"><button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">−</span></button><button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">+</span></button></div><button class="btn js-remove-mini-cart link pr-0" data-id="${product.id}">Remove</button></div>`;
-        htmlCart += `	</div>`;
-        htmlCart += `</div>`;
-      }
-      if (itemCount > numberDisplayed) {
-        htmlCart += '<p><a class="js-btn-viewmore small" href="/cart">' + theme.strings.cartMore + ' (' + (itemCount - numberDisplayed) + ')</a></p>'
-      }
-      // add total price and cart button / checkout button
-      $(cartContent).html(htmlCart);
-      $(".js-qty__plus").unbind('click');
-      $(".js-qty__minus").click(function () {
-        if ($(this).parent().find('input').val() < 1) {
-          $(this).parent().find('input').val(0);
+      try {
+        var htmlCart = cart.item_count === 0 ? emptyCartHTML : '',
+          itemCount = cart.items ? cart.items.length : 0,
+          forLoop = itemCount < numberDisplayed ? itemCount : numberDisplayed;
+        if (cart.item_count === 0) {
+          $(`${$cartBottom}, ${$crosellcart}`).hide(100);
         } else {
-          $(this).parent().find('input').val(parseInt($(this).parent().find('input').val()) - 1);
+          $(`${$cartBottom}, ${$crosellcart}`).show(100);
         }
-        var qty = $(this).parent().find('input').val();
-        var line = $(this).parent().find('input').data('line');
-        jQuery.post('/cart/change.js', {
-          quantity: qty,
-          line: line
-        }, null, "json").done(function (item) {
-          theme.miniCart.updateElements();
-          theme.miniCart.generateCart();
-        })
-      });
-      $(".js-qty__plus").unbind('click');
-      $(".js-qty__plus").click(function () {
-        $(this).parent().find('input').val(parseInt($(this).parent().find('input').val()) + 1);
 
-        var qty = $(this).parent().find('input').val();
-        var line = $(this).parent().find('input').data('line');
-        jQuery.post('/cart/change.js', {
-          quantity: qty,
-          line: line
-        }, null, "json").done(function (item) {
-          theme.miniCart.updateElements();
-          theme.miniCart.generateCart();
-        })
+        // add list items
+        for (let i = 0; i < forLoop; i++) {
+          var line = i + 1;
+          var product = cart.items[i];
+          if (!product) continue;
 
-      });
+          var productPrice = '', finalPrice = '';
+          try {
+            productPrice = (theme.Currency && typeof theme.Currency.formatMoney === 'function') 
+              ? theme.Currency.formatMoney(product.price, theme.moneyFormat) 
+              : (Shopify.formatMoney ? Shopify.formatMoney(product.price, theme.moneyFormat) : 'Rs. ' + (product.price / 100).toFixed(2));
+            finalPrice = (theme.Currency && typeof theme.Currency.formatMoney === 'function') 
+              ? theme.Currency.formatMoney(product.final_price, theme.moneyFormat) 
+              : (Shopify.formatMoney ? Shopify.formatMoney(product.final_price, theme.moneyFormat) : 'Rs. ' + (product.final_price / 100).toFixed(2));
+          } catch (e) {
+            productPrice = 'Rs. ' + (product.price / 100).toFixed(2);
+            finalPrice = 'Rs. ' + (product.final_price / 100).toFixed(2);
+          }
 
-      $(cartTotal).html(theme.Currency.formatMoney(cart.total_price, theme.moneyFormat));
-      //theme.updateCurrencies();
-    })
+          var ItemPrice = (product.final_price < product.price) 
+            ? `<s>${productPrice}</s>  ${finalPrice}` 
+            : `${productPrice}`;
+
+          if (window.theme && theme.GiftWrap && typeof theme.GiftWrap.hideGift === 'function') {
+            try { theme.GiftWrap.hideGift(product.id); } catch (e) {}
+          }
+
+          var imgSrc = '';
+          if (product.image) {
+            imgSrc = product.image.indexOf('?') !== -1 ? product.image + '&width=160' : product.image + '?width=160';
+          } else if (product.featured_image && product.featured_image.url) {
+            var fUrl = product.featured_image.url;
+            imgSrc = fUrl.indexOf('?') !== -1 ? fUrl + '&width=160' : fUrl + '?width=160';
+          }
+
+          var imgHtml = imgSrc 
+            ? `<img src="${imgSrc}" alt="${(product.title || '').replace(/"/g, '&quot;')}" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';"/>` 
+            : `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>`;
+
+          htmlCart += `<div class="mini-cart-item">`;
+          htmlCart += `	<a class="mini-cart-image" href="${product.url}"> <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">`;
+          htmlCart += `		${imgHtml}`;
+          htmlCart += `	</span></a>`;
+          htmlCart += `	<div class="mini-cart-meta">`;
+          htmlCart += `		<div class="mb-1"><a href="${product.url}">${product.title}</a></div>`;
+          htmlCart += `		<span>${ItemPrice}</span> x ${product.quantity}<div class="d-flex align-items-center mt-2 justify-content-between"><div class="js-qty mt-1"><input data-line="` + line + `" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="${product.quantity}"><button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">−</span></button><button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">+</span></button></div><button class="btn js-remove-mini-cart link pr-0" data-id="${product.id}">Remove</button></div>`;
+          htmlCart += `	</div>`;
+          htmlCart += `</div>`;
+        }
+        if (itemCount > numberDisplayed) {
+          htmlCart += '<p><a class="js-btn-viewmore small" href="/cart">' + theme.strings.cartMore + ' (' + (itemCount - numberDisplayed) + ')</a></p>';
+        }
+        $(cartContent).html(htmlCart);
+
+        $(".js-qty__minus").unbind('click').click(function () {
+          var input = $(this).parent().find('input');
+          var currentVal = parseInt(input.val(), 10) || 0;
+          var newVal = currentVal <= 1 ? 0 : currentVal - 1;
+          input.val(newVal);
+          var line = input.data('line');
+          jQuery.post('/cart/change.js', { quantity: newVal, line: line }, null, "json").done(function () {
+            theme.miniCart.updateElements();
+            theme.miniCart.generateCart();
+          });
+        });
+
+        $(".js-qty__plus").unbind('click').click(function () {
+          var input = $(this).parent().find('input');
+          var currentVal = parseInt(input.val(), 10) || 0;
+          var newVal = currentVal + 1;
+          input.val(newVal);
+          var line = input.data('line');
+          jQuery.post('/cart/change.js', { quantity: newVal, line: line }, null, "json").done(function () {
+            theme.miniCart.updateElements();
+            theme.miniCart.generateCart();
+          });
+        });
+
+        try {
+          $(cartTotal).html(theme.Currency.formatMoney(cart.total_price, theme.moneyFormat));
+        } catch (e) {
+          $(cartTotal).text('Rs. ' + (cart.total_price / 100).toFixed(2));
+        }
+      } catch (err) {
+        console.error('generateCart error:', err);
+      }
+    });
   }
   // 2. Button remove items
   $(document).on('click', '.js-remove-mini-cart', function () {
     var itemId = $(this).data('id');
-    var isOuterMiniCart = $(this).closest(miniCart).length === 0 ? true : false;  // check element from mini cart or not
-
-    // hide items
     $(this).parents('.mini-cart-item').fadeOut();
-    theme.GiftWrap.checkGift(itemId);
-    //remove from cart
-    Shopify.changeItem(itemId, 0, updateElements);
-    Shopify.getCart(function (cart) {
-      if (cart.items.length > numberDisplayed || isOuterMiniCart) {
-        generateCart();
-      }
+    if (window.theme && theme.GiftWrap && typeof theme.GiftWrap.checkGift === 'function') {
+      try { theme.GiftWrap.checkGift(itemId); } catch (e) {}
+    }
+    Shopify.changeItem(itemId, 0, function() {
+      updateElements();
+      generateCart();
     });
   });
 
   //Keep popup when click cart / UX
-  $(document).on('click', cartToggle, function () {
+  $(document).on('click', cartToggle, function (e) {
+    e.preventDefault();
     $(this).parent(miniCart).toggleClass('active');
+    if ($(this).parent(miniCart).hasClass('active')) {
+      generateCart();
+      updateElements();
+    }
   });
   $(document).on('click', '.overlaycart, .close', function () {
     $(this).parents(miniCart).removeClass('active');

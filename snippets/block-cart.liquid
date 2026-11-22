@@ -44,7 +44,51 @@
         </div>
       </div>
       
-      <div class="js-mini-cart-content pt-2" data-sizeimg="{{ settings.size_image_grid }}"></div>
+      <div class="js-mini-cart-content pt-2" data-sizeimg="{{ settings.size_image_grid }}">
+        {%- if cart.item_count == 0 -%}
+          <div class="alert mini-cart-empty h-100 d-flex align-items-center flex-column justify-content-center">
+            <div>
+              <div class="iconcart-empty">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              </div>
+              <div class="txtcart-empty mt-4">{{ 'cart.general.empty' | t }}</div>
+              <a class="btn btn-outline w-100 mt-5" href="/collections/all">{{ 'cart.general.continue_browsing_html' | t }}</a>
+            </div>
+          </div>
+        {%- else -%}
+          {%- for item in cart.items limit: 8 -%}
+            <div class="mini-cart-item">
+              <a class="mini-cart-image" href="{{ item.url }}">
+                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">
+                  {%- if item.image != blank -%}
+                    <img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover;">
+                  {%- else -%}
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                  {%- endif -%}
+                </span>
+              </a>
+              <div class="mini-cart-meta">
+                <div class="mb-1"><a href="{{ item.url }}">{{ item.product.title | default: item.title }}</a></div>
+                <span>{{ item.final_price | money }}</span> x {{ item.quantity }}
+                <div class="d-flex align-items-center mt-2 justify-content-between">
+                  <div class="js-qty mt-1">
+                    <input data-line="{{ forloop.index }}" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="{{ item.quantity }}">
+                    <button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one">
+                      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg>
+                      <span class="icon__fallback-text">−</span>
+                    </button>
+                    <button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one">
+                      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg>
+                      <span class="icon__fallback-text">+</span>
+                    </button>
+                  </div>
+                  <button class="btn js-remove-mini-cart link pr-0" data-id="{{ item.variant_id | default: item.id }}">Remove</button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
       {% if settings.e_upsellcart %}
         <div class="drawer-crossell px-lg-4">
           <div class="drawer-crossell-inner pt-lg-3">
@@ -251,7 +295,51 @@
     </span>
     <div class="mini-cart-content shadow text-left">
       {%- render 'free-shipping' -%}
-      <div class="js-mini-cart-content pt-2"></div>
+      <div class="js-mini-cart-content pt-2">
+        {%- if cart.item_count == 0 -%}
+          <div class="alert mini-cart-empty h-100 d-flex align-items-center flex-column justify-content-center">
+            <div>
+              <div class="iconcart-empty">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              </div>
+              <div class="txtcart-empty mt-4">{{ 'cart.general.empty' | t }}</div>
+              <a class="btn btn-outline w-100 mt-5" href="/collections/all">{{ 'cart.general.continue_browsing_html' | t }}</a>
+            </div>
+          </div>
+        {%- else -%}
+          {%- for item in cart.items limit: 5 -%}
+            <div class="mini-cart-item">
+              <a class="mini-cart-image" href="{{ item.url }}">
+                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">
+                  {%- if item.image != blank -%}
+                    <img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover;">
+                  {%- else -%}
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                  {%- endif -%}
+                </span>
+              </a>
+              <div class="mini-cart-meta">
+                <div class="mb-1"><a href="{{ item.url }}">{{ item.product.title | default: item.title }}</a></div>
+                <span>{{ item.final_price | money }}</span> x {{ item.quantity }}
+                <div class="d-flex align-items-center mt-2 justify-content-between">
+                  <div class="js-qty mt-1">
+                    <input data-line="{{ forloop.index }}" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="{{ item.quantity }}">
+                    <button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one">
+                      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg>
+                      <span class="icon__fallback-text">−</span>
+                    </button>
+                    <button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one">
+                      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg>
+                      <span class="icon__fallback-text">+</span>
+                    </button>
+                  </div>
+                  <button class="btn js-remove-mini-cart link pr-0" data-id="{{ item.variant_id | default: item.id }}">Remove</button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
       <div class="mini-cart-total font-family-1">
         {{ 'cart.label.total' | t }}: <span class="js-cart-total">{{ cart.total_price | money }}</span>
       </div>
