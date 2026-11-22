@@ -1,0 +1,519 @@
+{% comment %}
+  Snippet: mega-menu-featured-collection-menu.liquid
+  Rendered by: sections/header.liquid blocks
+  Usage: {% render 'mega-menu-featured-collection-menu', block: block, link: link %}
+{% endcomment %}
+
+{%- liquid
+  assign columns = block.settings.columns | default: 5
+  assign container_width = '100%'
+  if block.settings.menu_width == 'container'
+    assign container_width = '1200px'
+  endif
+
+  assign group_1_enable = block.settings.enable_group_1
+  assign group_2_enable = block.settings.enable_group_2
+  assign group_3_enable = block.settings.enable_group_3
+  assign group_4_enable = block.settings.enable_group_4
+-%}
+
+<div class="mega-menu-featured-collection-menu" data-block-id="{{ block.id }}">
+  <div class="mega-menu-inner-container" style="display: flex; flex-wrap: wrap; gap: 10px 30px; height: 382px">
+    {% comment %} === GROUP 1: TEXT LINKS === {% endcomment %}
+    {%- if group_1_enable -%}
+      <div
+        class="mega-group mega-group-1"
+        style="flex:0.8; min-width: 200px; border-right: 1px solid #e5e5e5; height: 100%;"
+      >
+        {%- if block.settings.group_1_title != blank -%}
+          <h3 class="mega-group-title">{{ block.settings.group_1_title }}</h3>
+        {%- endif -%}
+        <div class="mega-group-content">
+          <ul class="mega-text-list">
+            {%- for collection in block.settings.group_1_collection_list -%}
+              <li>
+                <a href="{{ collection.url }}" class="mega-text-link">{{ collection.title }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {% comment %} === GROUP 2: IMAGE GRID (2 per row) === {% endcomment %}
+    {%- if group_2_enable -%}
+      <div
+        class="mega-group mega-group-2"
+        style="flex: 1; min-width: 300px; border-right: 1px solid #e5e5e5; height: 100%;"
+      >
+        {%- if block.settings.group_2_title != blank -%}
+          <h3 class="mega-group-title">{{ block.settings.group_2_title }}</h3>
+        {%- endif -%}
+        <div class="mega-group-content">
+          <div class="mega-image-grid-2">
+            {%- for collection in block.settings.group_2_collection_list -%}
+              {%- liquid
+                assign image_shape = block.settings.group_2_image_shape
+                assign border_enable = block.settings.group_2_border
+                assign border_type = block.settings.group_2_border_type
+                assign border_radius = 0
+                if image_shape == 'square'
+                  assign border_radius = block.settings.group_2_border_radius
+                elsif image_shape == 'round'
+                  assign border_radius = '50%'
+                endif
+
+                assign border_style = ''
+                if border_enable
+                  if border_type == 'solid'
+                    assign border_color = block.settings.group_2_border_color
+                    assign border_style = 'border: 2px solid ' | append: border_color | append: ';'
+                  else
+                    assign border_gradient = block.settings.group_2_border_gradient
+                    assign border_style = 'padding: 2px; background: ' | append: border_gradient | append: ';'
+                  endif
+                endif
+              -%}
+              <a href="{{ collection.url }}" class="mega-image-item">
+                <div
+                  class="mega-image-wrapper shape-{{ image_shape }}"
+                  style="{{ border_style }} border-radius: {{ border_radius }}; overflow: hidden;"
+                >
+                  {%- if border_type == 'gradient' and border_enable -%}
+                    <div
+                      class="gradient-inner"
+                      style="background: #fff; border-radius: {{ border_radius }}; overflow: hidden; height: 100%;"
+                    >
+                  {%- endif -%}
+
+                  {%- if collection.image != blank -%}
+                    <img
+                      src="{{ collection.image | image_url: width: 300 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="300"
+                      height="{{ 300 | divided_by: collection.image.aspect_ratio | round }}"
+                      style="border-radius: {% if border_type == 'gradient' %}{{ border_radius }}{% else %}0{% endif %};"
+                    >
+                  {%- elsif collection.products.first.featured_image != blank -%}
+                    <img
+                      src="{{ collection.products.first.featured_image | image_url: width: 300 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="300"
+                      height="{{ 300 | divided_by: collection.products.first.featured_image.aspect_ratio | round }}"
+                    >
+                  {%- else -%}
+                    {{ 'collection-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+
+                  {%- if border_type == 'gradient' and border_enable -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+                <span class="mega-item-title">{{ collection.title }}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {% comment %} === GROUP 3: SMALL IMAGE LIST (1 per row) === {% endcomment %}
+    {%- if group_3_enable -%}
+      <div
+        class="mega-group mega-group-3"
+        style="flex: 0.8; min-width: 200px; border-right: 1px solid #e5e5e5; height: 100%;"
+      >
+        {%- if block.settings.group_3_title != blank -%}
+          <h3 class="mega-group-title">{{ block.settings.group_3_title }}</h3>
+        {%- endif -%}
+        <div class="mega-group-content">
+          <div class="mega-small-list">
+            {%- for collection in block.settings.group_3_collection_list -%}
+              {%- liquid
+                assign image_shape = block.settings.group_3_image_shape
+                assign border_enable = block.settings.group_3_border
+                assign border_type = block.settings.group_3_border_type
+                assign border_radius = 0
+                if image_shape == 'square'
+                  assign border_radius = block.settings.group_3_border_radius
+                elsif image_shape == 'round'
+                  assign border_radius = '50%'
+                endif
+
+                assign border_style = ''
+                if border_enable
+                  if border_type == 'solid'
+                    assign border_color = block.settings.group_3_border_color
+                    assign border_style = 'border: 2px solid ' | append: border_color | append: ';'
+                  else
+                    assign border_gradient = block.settings.group_3_border_gradient
+                    assign border_style = 'padding: 2px; background: ' | append: border_gradient | append: ';'
+                  endif
+                endif
+              -%}
+              <a href="{{ collection.url }}" class="mega-small-item">
+                <div
+                  class="mega-small-image-wrapper shape-{{ image_shape }}"
+                  style="{{ border_style }} border-radius: {{ border_radius }}; overflow: hidden;"
+                >
+                  {%- if border_type == 'gradient' and border_enable -%}
+                    <div
+                      class="gradient-inner"
+                      style="background: #fff; border-radius: {{ border_radius }}; overflow: hidden; height: 100%;"
+                    >
+                  {%- endif -%}
+
+                  {%- if collection.image != blank -%}
+                    <img
+                      src="{{ collection.image | image_url: width: 100 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="100"
+                      height="{{ 100 | divided_by: collection.image.aspect_ratio | round }}"
+                    >
+                  {%- elsif collection.products.first.featured_image != blank -%}
+                    <img
+                      src="{{ collection.products.first.featured_image | image_url: width: 100 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="100"
+                      height="{{ 100 | divided_by: collection.products.first.featured_image.aspect_ratio | round }}"
+                    >
+                  {%- else -%}
+                    {{ 'collection-2' | placeholder_svg_tag }}
+                  {%- endif -%}
+
+                  {%- if border_type == 'gradient' and border_enable -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+                <span class="mega-item-title">{{ collection.title }}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {% comment %} === GROUP 4: LARGE BANNER COLLECTION === {% endcomment %}
+    {%- if group_4_enable -%}
+      <div class="mega-group mega-group-4" style="flex: 2; min-width: 300px;">
+        {%- if block.settings.group_4_title != blank -%}
+          <h3 class="mega-group-title">{{ block.settings.group_4_title }}</h3>
+        {%- endif -%}
+        <div class="mega-group-content">
+          <div class="mega-banner-list">
+            {%- for collection in block.settings.group_4_collection_list -%}
+              <a href="{{ collection.url }}" class="mega-banner-item">
+                <span class="mega-banner-title">{%- render 'processMenuTitle', itemName: collection.title -%}</span>
+                <div class="mega-banner-image">
+                  {%- if collection.image != blank -%}
+                    <img
+                      src="{{ collection.image | image_url: width: 300 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="300"
+                      height="{{ 300 | divided_by: collection.image.aspect_ratio | round }}"
+                    >
+                  {%- elsif collection.products.first.featured_image != blank -%}
+                    <img
+                      src="{{ collection.products.first.featured_image | image_url: width: 300 }}"
+                      alt="{{ collection.title }}"
+                      loading="lazy"
+                      width="300"
+                      height="{{ 300 | divided_by: collection.products.first.featured_image.aspect_ratio | round }}"
+                    >
+                  {%- else -%}
+                    {{ 'collection-3' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  /* Base Styles */
+  .mega-menu-featured-collection-menu {
+    background: #fff;
+    width: 100%;
+    position: absolute;
+    left: 50%;
+    right: 0;
+    transform: translateX(-50%);
+    max-height: 500px; /* Compact height as requested */
+    overflow: hidden;
+    z-index: 999;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  .mega-menu-inner-container {
+      width: 100%;
+      height: 100%;
+      max-height: 500px; /* Match parent */
+      display: flex;
+      flex-wrap: nowrap; /* Prevent wrapping so columns stay side-by-side */
+      align-items: flex-start; /* Align top */
+      padding: 0px 30px 30px; /* Added horizontal padding for full-width layout */
+      box-sizing: border-box;
+      overflow: hidden; /* Container itself never scrolls */
+  }
+
+  /* Tablet / Small Desktop Breakpoint: 2x2 Grid Layout */
+  @media (min-width: 992px) and (max-width: 1350px) {
+    .mega-menu-featured-collection-menu {
+      max-height: 600px; /* Slightly taller for grid layout */
+    }
+    .mega-menu-inner-container {
+      display: grid !important;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      height: auto !important;
+      max-height: 600px;
+      padding: 20px 30px 30px !important;
+      overflow: hidden !important; /* Ensure container doesn't scroll even in grid */
+    }
+    .mega-group {
+      flex: none !important;
+      min-width: 0 !important;
+      height: 250px !important; /* Fixed height for items in grid to trigger internal scroll */
+      border-right: none !important;
+      padding-right: 0 !important;
+    }
+    /* Restore vertical dividers for 2-column layout */
+    .mega-group-1, .mega-group-3 {
+      border-right: 1px solid #e5e5e5 !important;
+      padding-right: 30px !important;
+    }
+  }
+
+  @media (min-width: 1351px) {
+    .mega-image-grid-2 {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  .mega-group {
+      padding-right: 20px;
+      box-sizing: border-box;
+      max-height: 100%;
+      /* Flex Layout for Header/Body split */
+      display: flex;
+      flex-direction: column;
+      overflow: hidden; /* No scroll on container */
+  }
+
+  .mega-group-content {
+      flex: 1; /* Take remaining space */
+      overflow-y: auto; /* Scrollable body */
+      overflow-x: hidden;
+      min-height: 0; /* Important for nested flex scroll */
+  }
+
+  .mega-group-content::-webkit-scrollbar {
+      width: 4px;
+  }
+  .mega-group-content::-webkit-scrollbar-track {
+      background: #f1f1f1;
+  }
+  .mega-group-content::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+  }
+  .mega-group-content::-webkit-scrollbar-thumb:hover {
+      background: #555;
+  }
+
+  .mega-group:last-child {
+      padding-right: 0;
+      border-right: none !important;
+  }
+
+  .mega-group-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: #000;
+    border-bottom: 2px solid #000;
+    padding-bottom: 8px;
+    display: inline-block;
+    /* Flex item props */
+    align-self: flex-start; /* Fix: Underline width matches text */
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    background: #fff; /* Ensure no transparency issues */
+  }
+
+  /* Group 1: Text Links */
+  .mega-text-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mega-text-list li {
+    margin-bottom: 12px;
+  }
+  .mega-text-link {
+    font-size: 14px;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mega-text-link:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Group 2: Image Grid */
+  .mega-image-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .mega-image-item {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .mega-image-wrapper {
+    width: 60%;
+    aspect-ratio: 1/1;
+    margin-bottom: 10px;
+    position: relative;
+    transition: transform 0.2s;
+    padding: 3px;
+  }
+  .mega-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+  }
+
+  .mega-image-item .mega-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 5px;
+  }
+
+  /* Group 3: Small List */
+  .mega-small-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+  }
+  .mega-small-item {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+      gap: 15px;
+  }
+  .mega-small-image-wrapper {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      padding: 3px;
+  }
+  .mega-small-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+  }
+  .mega-small-item .mega-item-title {
+      width: 100%;
+      padding: 10px 0px;
+      border-bottom: 1px solid #efe6e6;
+  }
+  .mega-small-item:hover .mega-item-title {
+      text-decoration: underline;
+
+  }
+
+  /* Group 4: Large Banner (Now Refined to 2-Column Grid) */
+  .mega-banner-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+  }
+  .mega-banner-item {
+      text-decoration: none;
+      color: #333;
+      background: {{ block.settings.group_4_background_color }};
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 20px;
+      transition: none;
+  }
+  .mega-banner-image {
+      width: 95px;
+      height: auto;
+      overflow: hidden;
+      flex-shrink: 0;
+  }
+  .mega-banner-image img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: none;
+  }
+  .mega-banner-item:hover img {
+      transform: none;
+  }
+  .mega-banner-title {
+      font-weight: 500;
+      font-size: 16px;
+      color: #000;
+      text-transform: uppercase;
+      text-align: left;
+      flex: 1;
+      padding-right: 20px;
+  }
+
+  /* Helper for Gradient Borders */
+  .gradient-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function updateMegaMenuHeight() {
+      const header = document.querySelector('.site-header, header, .header-wrapper');
+      // Try common selectors, user can refine if needed.
+
+      if (header) {
+        const height = header.offsetHeight;
+        const megaMenus = document.querySelectorAll('.mega-menu-featured-collection-menu');
+
+        megaMenus.forEach((menu) => {
+          menu.style.setProperty('--header-height', height + 'px');
+        });
+      }
+    }
+
+    // Run on load, resize and scroll (if sticky header changes size)
+    updateMegaMenuHeight();
+    window.addEventListener('resize', updateMegaMenuHeight);
+    window.addEventListener('scroll', updateMegaMenuHeight);
+  });
+</script>

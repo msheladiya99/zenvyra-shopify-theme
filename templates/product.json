@@ -1,0 +1,128 @@
+{
+  "sections": {
+    "product-overview": {
+      "type": "luxury-adult-product",
+      "settings": {
+        "accent_color": "#FF2D96",
+        "enable_zoom": true,
+        "enable_sticky_bar": true
+      }
+    },
+    "product-benefits": {
+      "type": "luxury-adult-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "silicone",
+            "title": "Medical-Grade Silicone",
+            "description": "100% skin-safe, hypoallergenic, phthalate-free, and silky soft against sensitive body areas."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "quiet",
+            "title": "Whisper-Quiet (< 40dB)",
+            "description": "Engineered with silent-motor dampening technology for completely private, discreet moments."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "waterproof",
+            "title": "100% Waterproof (IPX7)",
+            "description": "Completely submersible for shower exploration, aquatic pleasure, and effortless antibacterial cleaning."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ergonomic",
+            "title": "Anatomical Ergonomics",
+            "description": "Molded to align with natural body contours for effortless handling and intense, targeted stimulation."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "rechargeable",
+            "title": "Magnetic USB Charging",
+            "description": "Fast-charging lithium battery delivers hours of uninterrupted, powerful pleasure on a single charge."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "discreet",
+            "title": "100% Discreet Packaging",
+            "description": "Dispatched in plain, unmarked brown cartons with zero brand logos or product mentions."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6"
+      ],
+      "settings": {
+        "tagline": "Uncompromising Quality",
+        "heading": "Engineered for Intimate Pleasure",
+        "subheading": "Designed with ultra-premium materials, whisper-quiet performance, and total privacy in mind."
+      }
+    },
+    "product-details": {
+      "type": "luxury-adult-details",
+      "settings": {
+        "tagline": "Comprehensive Guide",
+        "heading": "Product Specifications & Care",
+        "subheading": "Everything you need to know about material composition, proper hygiene, and usage guidance."
+      }
+    },
+    "discreet-trust": {
+      "type": "luxury-adult-discreet-trust",
+      "settings": {
+        "tagline": "Privacy & Discretion Assured",
+        "heading": "Shop With 100% Peace of Mind",
+        "subheading": "Your privacy is our highest priority from browsing to final doorstep delivery."
+      }
+    },
+    "product-reviews": {
+      "type": "luxury-adult-reviews",
+      "settings": {
+        "tagline": "Real Experiences",
+        "heading": "Verified Customer Reviews",
+        "subheading": "Read feedback from verified purchasers who value discretion, quality, and realistic sensation."
+      }
+    },
+    "product-recommendations": {
+      "type": "luxury-product-recommendations",
+      "settings": {
+        "tagline": "Curated Intimates",
+        "heading": "You May Also Love",
+        "subheading": "Explore complementary wellness designs created for elevated sensation and pleasure."
+      }
+    },
+    "apps": {
+      "type": "apps",
+      "settings": {
+        "setwidth": "container-fluid",
+        "paddingsection": "0px 0px 0px 0px",
+        "paddingmobile": "20px 0px 20px 0px",
+        "bgsection": "#101014"
+      }
+    }
+  },
+  "order": [
+    "product-overview",
+    "product-benefits",
+    "product-details",
+    "discreet-trust",
+    "product-reviews",
+    "product-recommendations",
+    "apps"
+  ]
+}

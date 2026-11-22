@@ -1,0 +1,215 @@
+{%- comment -%}
+  snippets/mobile-bottom-dock.liquid
+  Premium Mobile Sticky Navigation Dock for Zenvyra
+  Thumb-Friendly App-Like Mobile Navigation Bar
+{%- endcomment -%}
+
+<style>
+  /* ==========================================================================
+     ZENVYRA MOBILE STICKY BOTTOM DOCK
+     ========================================================================== */
+  .zen-bottom-dock {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(13, 13, 18, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.6);
+    z-index: 9990;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) 8px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+  }
+
+  @media (max-width: 767px) {
+    .zen-bottom-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    
+    /* Ensure page content is not hidden behind the fixed dock */
+    body {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    
+    /* On PDP when sticky Add to Cart bar is shown, push it above dock */
+    .law-sticky-mobile-bar {
+      bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
+  .zen-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #8E8EA0;
+    text-decoration: none !important;
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    min-width: 52px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    transition: color 0.2s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .zen-dock-item:active {
+    transform: scale(0.92);
+  }
+
+  .zen-dock-item.is-active,
+  .zen-dock-item:hover {
+    color: #FF2D96 !important;
+  }
+
+  .zen-dock-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .zen-dock-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    transition: stroke 0.2s ease;
+  }
+
+  .zen-dock-item.is-active .zen-dock-icon svg {
+    stroke: #FF2D96;
+  }
+
+  .zen-dock-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: inherit;
+    text-transform: uppercase;
+  }
+
+  /* Cart Badge in Dock */
+  .zen-dock-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: #FF2D96;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border: 2px solid #0D0D12;
+    box-shadow: 0 0 8px rgba(255, 45, 150, 0.6);
+  }
+
+  /* Active glow dot */
+  .zen-dock-item.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #FF2D96;
+    box-shadow: 0 0 6px #FF2D96;
+  }
+</style>
+
+<div class="zen-bottom-dock" id="ZenBottomDock" role="navigation" aria-label="Mobile Bottom Navigation">
+  
+  <!-- 1. HOME -->
+  <a href="/" class="zen-dock-item {% if template == 'index' %}is-active{% endif %}" aria-label="Home">
+    <div class="zen-dock-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+    </div>
+    <span class="zen-dock-label">Home</span>
+  </a>
+
+  <!-- 2. CATEGORIES / MENU -->
+  <button type="button" class="zen-dock-item js-drawer-open-left" aria-label="Categories Menu">
+    <div class="zen-dock-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+    </div>
+    <span class="zen-dock-label">Categories</span>
+  </button>
+
+  <!-- 3. SEARCH -->
+  <button type="button" class="zen-dock-item modal__toggle-search-mobile" aria-label="Search Catalog">
+    <div class="zen-dock-icon">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </div>
+    <span class="zen-dock-label">Search</span>
+  </button>
+
+  <!-- 4. SHOP NOVELTIES -->
+  <a href="/collections/all" class="zen-dock-item {% if template contains 'collection' %}is-active{% endif %}" aria-label="Shop All">
+    <div class="zen-dock-icon">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+    </div>
+    <span class="zen-dock-label">Shop All</span>
+  </a>
+
+  <!-- 5. CART -->
+  <button type="button" class="zen-dock-item js-toggle-cart" aria-label="View Cart">
+    <div class="zen-dock-icon">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span class="zen-dock-badge js-cart-count">{{ cart.item_count }}</span>
+    </div>
+    <span class="zen-dock-label">Cart</span>
+  </button>
+
+</div>
+
+<script>
+  // Sync dock cart count with Shopify cart updates
+  document.addEventListener('DOMContentLoaded', function () {
+    const dockCart = document.querySelector('#ZenBottomDock .js-toggle-cart');
+    if (dockCart) {
+      dockCart.addEventListener('click', function (e) {
+        e.preventDefault();
+        const mainCartBtn = document.querySelector('.site-header .js-toggle-cart');
+        if (mainCartBtn) {
+          mainCartBtn.click();
+        } else {
+          document.querySelector('.cardraw')?.classList.add('active');
+        }
+      });
+    }
+
+    const dockSearch = document.querySelector('#ZenBottomDock .modal__toggle-search-mobile');
+    if (dockSearch) {
+      dockSearch.addEventListener('click', function (e) {
+        e.preventDefault();
+        const headerSearchBtn = document.querySelector('.site-header .modal__toggle-search-mobile');
+        if (headerSearchBtn) {
+          headerSearchBtn.click();
+        } else {
+          document.querySelector('.detail-modal')?.classList.toggle('active');
+          document.querySelector('.modal-overlay')?.classList.toggle('active');
+        }
+      });
+    }
+  });
+</script>

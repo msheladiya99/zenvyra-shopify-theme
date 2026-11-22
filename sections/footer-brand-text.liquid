@@ -1,0 +1,157 @@
+<!-- sections/footer-brand-text.liquid -->
+{%- if section.settings.enable_section -%}
+  <style>
+    {{ section.settings.brand_font | font_face }}
+    .footer-brand-text-{{ section.id }} {
+      background-color: {{ section.settings.bg_color }};
+      padding: {{ section.settings.padding_desktop }};
+      margin: {{ section.settings.margin_desktop }};
+      text-align: center;
+      overflow: hidden;
+    }
+    .footer-brand-text-{{ section.id }} .brand-text-wrapper h2 {
+      font-family: {{ section.settings.brand_font.family }}, {{ section.settings.brand_font.fallback_families }};
+      font-size: {{ section.settings.font_size }}px;
+      color: {{ section.settings.text_color }};
+      margin: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    @media (max-width: 767px) {
+      .footer-brand-text-{{ section.id }} {
+        padding: {{ section.settings.padding_mobile }};
+        margin: {{ section.settings.margin_mobile }};
+      }
+      .footer-brand-text-{{ section.id }} .brand-text-wrapper h2 {
+        font-size: {{ section.settings.font_size_mobile }}px;
+      }
+    }
+     @media (min-width: 768px) {
+     .footer-brand-text-{{ section.id }} .brand-text-wrapper h2 {
+      font-size: 140px;
+     }
+     }
+     @media (min-width: 1024px) {
+     .footer-brand-text-{{ section.id }} .brand-text-wrapper h2 {
+      font-size: 185px;
+     }
+     }
+     @media (min-width: 1200px) {
+     .footer-brand-text-{{ section.id }} .brand-text-wrapper h2 {
+      font-size: 275px;
+     }
+     }
+    {{ section.settings.custom_css }}
+  </style>
+
+  <section class="footer-brand-text-{{ section.id }} footer-brand-text">
+    <div class="{% if section.settings.layout_width == 'container' %}container{% else %}container-fluid{% endif %}">
+      <div class="brand-text-wrapper">
+        <h2>{{ section.settings.brand_text }}</h2>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Footer Brand Text",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "Enable Section",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "layout_width",
+      "label": "Layout Width",
+      "options": [
+        {
+          "value": "full_width",
+          "label": "Full Width"
+        },
+        {
+          "value": "container",
+          "label": "Container"
+        }
+      ],
+      "default": "full_width"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#EEFFEC"
+    },
+    {
+      "type": "font_picker",
+      "id": "brand_font",
+      "label": "Brand Text Font",
+      "default": "ovo_n4"
+    },
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand Text",
+      "default": "Beautina"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 20,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Font Size Desktop",
+      "default": 275
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Font Size Mobile",
+      "default": 74
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Font Color",
+      "default": "#000"
+    },
+    {
+      "type": "text",
+      "id": "padding_desktop",
+      "label": "Section Padding Desktop",
+      "default": "0px 0px"
+    },
+    {
+      "type": "text",
+      "id": "padding_mobile",
+      "label": "Section Padding Mobile",
+      "default": "40px 0px"
+    },
+    {
+      "type": "text",
+      "id": "margin_desktop",
+      "label": "Section Margin Desktop",
+      "default": "0px 0px"
+    },
+    {
+      "type": "text",
+      "id": "margin_mobile",
+      "label": "Section Margin Mobile",
+      "default": "0px 0px"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ]
+}
+{% endschema %}

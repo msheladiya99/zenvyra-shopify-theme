@@ -1,0 +1,480 @@
+<!-- snippets/ghee-journey-snippet.liquid -->
+{%- assign snippet_id = 'snippet-' | append: 'now' | date: '%N' | slice: 0, 6 -%}
+<style>
+  .ghee-journey-snippet-section {
+    background-color: #FAF7F2;
+    padding: 60px 0;
+    font-family: inherit;
+    color: #5C5549;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .ghee-journey-snippet-grid {
+    display: grid;
+    grid-template-columns: minmax(420px, 44%) 1fr;
+    gap: 60px;
+    align-items: start;
+    position: relative;
+  }
+
+  .ghee-journey-snippet-left {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 15px;
+  }
+
+  .ghee-journey-snippet-tree-svg {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    margin-bottom: 20px;
+  }
+
+  .ghee-journey-snippet-heading {
+    font-size: clamp(30px, 3.2vw, 48px);
+    color: #23401E;
+    font-family: serif, Georgia, serif;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 12px 0;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .ghee-journey-snippet-sub {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #5C5549;
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .ghee-journey-snippet-cow-img {
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+    margin-top: 25px;
+    filter: drop-shadow(0 12px 24px rgba(60, 40, 10, 0.1));
+  }
+
+  .ghee-journey-snippet-right {
+    position: relative;
+    padding-left: 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .ghee-journey-snippet-dashed-line {
+    position: absolute;
+    left: 29px;
+    top: 35px;
+    bottom: 45px;
+    width: 2px;
+    border-left: 2.5px dashed #C8B9A6;
+    z-index: 1;
+  }
+
+  .ghee-journey-snippet-progress-line {
+    position: absolute;
+    left: 29px;
+    top: 35px;
+    width: 3px;
+    height: 0px;
+    background-color: var(--g-main, #004D3A);
+    z-index: 2;
+    transition: height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border-radius: 2px;
+  }
+
+  .ghee-journey-snippet-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    z-index: 3;
+    opacity: 0.35;
+    filter: grayscale(25%);
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+  }
+
+  .ghee-journey-snippet-item.is-active {
+    opacity: 1 !important;
+    filter: grayscale(0%) !important;
+  }
+
+  .ghee-journey-snippet-badge {
+    position: absolute;
+    left: -70px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    background-color: #002B20;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+    font-family: serif, Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 4;
+    opacity: 0.7;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+    cursor: pointer;
+  }
+
+  .ghee-journey-snippet-item.is-active .ghee-journey-snippet-badge {
+    background-color: var(--g-main, #004D3A);
+    color: #FFFFFF;
+    opacity: 1;
+    transform: translateY(-50%) scale(1.12);
+    box-shadow: 0 0 0 6px rgba(0, 77, 58, 0.2), 0 8px 20px rgba(0, 77, 58, 0.35);
+  }
+
+  .ghee-journey-snippet-card {
+    background-color: #FFFDF8;
+    border: 1.5px solid #D8C8B4;
+    border-radius: 20px;
+    padding: 22px 26px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    box-sizing: border-box;
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+  }
+
+  .ghee-journey-snippet-item.is-active .ghee-journey-snippet-card {
+    transform: translateY(0) scale(1) !important;
+    border-color: var(--g-main, #004D3A);
+    box-shadow: 0 14px 36px rgba(60, 40, 10, 0.1);
+    background-color: #FFFFFF;
+  }
+
+  .ghee-journey-snippet-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 38px rgba(60, 40, 10, 0.14);
+    border-color: var(--g-main, #004D3A);
+  }
+
+  .ghee-journey-snippet-scallop-frame {
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghee-journey-snippet-scallop-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .ghee-journey-snippet-thumb-crop {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    background-color: #EFE8DC;
+  }
+
+  .ghee-journey-snippet-thumb-crop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .ghee-journey-snippet-card:hover .ghee-journey-snippet-thumb-crop img {
+    transform: scale(1.12);
+  }
+
+  .ghee-journey-snippet-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E6DEC8, #D8CEB4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6E624A;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ghee-journey-snippet-step-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #23401E;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    font-family: serif, Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .ghee-journey-snippet-step-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5C5549;
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 991px) {
+    .ghee-journey-snippet-section {
+      padding: 40px 0;
+    }
+    .ghee-journey-snippet-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .ghee-journey-snippet-left {
+      position: relative;
+      top: 0;
+      width: 100%;
+      padding-right: 0;
+      text-align: center;
+      align-items: center;
+    }
+    .ghee-journey-snippet-right {
+      padding-left: 56px;
+      gap: 24px;
+    }
+    .ghee-journey-snippet-dashed-line,
+    .ghee-journey-snippet-progress-line {
+      left: 23px;
+    }
+    .ghee-journey-snippet-badge {
+      left: -56px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      font-size: 17px;
+    }
+    .ghee-journey-snippet-card {
+      padding: 18px 20px;
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .ghee-journey-snippet-section {
+      padding: 30px 0;
+    }
+    .ghee-journey-snippet-right {
+      padding-left: 46px;
+    }
+    .ghee-journey-snippet-dashed-line,
+    .ghee-journey-snippet-progress-line {
+      left: 17px;
+    }
+    .ghee-journey-snippet-badge {
+      left: -46px;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      font-size: 14px;
+    }
+    .ghee-journey-snippet-card {
+      padding: 14px 14px;
+      gap: 12px;
+    }
+    .ghee-journey-snippet-scallop-frame {
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+    }
+    .ghee-journey-snippet-thumb-crop {
+      width: 54px;
+      height: 54px;
+    }
+  }
+</style>
+
+<div class="ghee-journey-snippet-section" id="ghee-snippet-{{ snippet_id }}">
+  <!-- Theme default container-fluid wrapper -->
+  <div class="container-fluid">
+    <div class="ghee-journey-snippet-grid">
+      
+      <!-- Left Sticky Artwork Panel -->
+      <div class="ghee-journey-snippet-left">
+        <div>
+          <!-- Tree SVG -->
+          <svg class="ghee-journey-snippet-tree-svg" viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 0 40 C 90 35, 140 80, 220 70 C 300 60, 360 110, 480 90" stroke="#7C5228" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 120 62 C 160 30, 210 20, 260 30" stroke="#7C5228" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M 230 70 C 270 120, 330 130, 400 120" stroke="#7C5228" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#5B7A38">
+              <circle cx="90" cy="35" r="9"/><circle cx="110" cy="25" r="11"/><circle cx="150" cy="22" r="10"/><circle cx="180" cy="18" r="12"/><circle cx="220" cy="25" r="10"/><circle cx="260" cy="26" r="11"/><circle cx="210" cy="65" r="9"/><circle cx="270" cy="60" r="12"/><circle cx="310" cy="55" r="10"/><circle cx="350" cy="95" r="11"/><circle cx="390" cy="115" r="10"/><circle cx="430" cy="110" r="12"/>
+            </g>
+            <circle cx="400" cy="140" r="32" fill="#F4D068" opacity="0.6"/>
+            <g transform="translate(140, 36) scale(0.8)"><path d="M 5 15 C 10 5, 25 5, 30 15 C 32 20, 25 28, 15 25 C 8 28, 2 20, 5 15 Z" fill="#E67E22"/><circle cx="24" cy="12" r="2.5" fill="#2C1A0E"/><path d="M 28 12 L 35 14 L 28 16 Z" fill="#D35400"/></g>
+            <g transform="translate(240, 44) scale(0.85)"><path d="M 5 15 C 10 5, 25 5, 30 15 C 32 20, 25 28, 15 25 C 8 28, 2 20, 5 15 Z" fill="#2980B9"/><circle cx="24" cy="12" r="2.5" fill="#1C2833"/><path d="M 28 12 L 35 14 L 28 16 Z" fill="#E67E22"/></g>
+          </svg>
+
+          <!-- Title -->
+          <h2 class="ghee-journey-snippet-heading">THE TRADITIONAL<br>JOURNEY OF OUR<br>GHEE</h2>
+          <p class="ghee-journey-snippet-sub">Pure A2 Bilona Ghee Crafted with Ancient Ayurvedic Wisdom</p>
+        </div>
+
+        <!-- Cow Image -->
+        <img src="{{ 'ghee-journey-cow.png' | asset_url }}" alt="Desi A2 Cow & Calf" class="ghee-journey-snippet-cow-img" loading="lazy" onerror="this.style.display='none';">
+      </div>
+
+      <!-- Right Panel Steps Timeline -->
+      <div class="ghee-journey-snippet-right" id="ghee-track-{{ snippet_id }}">
+        <div class="ghee-journey-snippet-dashed-line"></div>
+        <div class="ghee-journey-snippet-progress-line" id="ghee-progress-{{ snippet_id }}"></div>
+
+        <!-- Step 01 -->
+        <div class="ghee-journey-snippet-item is-active">
+          <div class="ghee-journey-snippet-badge">01</div>
+          <div class="ghee-journey-snippet-card">
+            <div class="ghee-journey-snippet-scallop-frame">
+              <svg class="ghee-journey-snippet-scallop-svg" viewBox="0 0 100 100" fill="none"><path d="M 50 3 C 54 3, 57 8, 62 9 C 67 10, 71 6, 75 9 C 79 12, 80 17, 83 21 C 87 25, 92 27, 94 31 C 96 36, 94 41, 96 46 C 98 51, 98 56, 96 61 C 94 65, 96 70, 93 75 C 90 79, 85 81, 82 85 C 78 89, 76 94, 71 96 C 67 98, 62 94, 57 95 C 52 96, 48 96, 43 95 C 38 94, 33 98, 29 96 C 24 94, 22 89, 18 85 C 15 81, 10 79, 7 75 C 4 70, 6 65, 4 61 C 2 56, 2 51, 4 46 C 6 41, 4 36, 6 31 C 8 27, 13 25, 17 21 C 20 17, 21 12, 25 9 C 29 6, 33 10, 38 9 C 43 8, 46 3, 50 3 Z" fill="none" stroke="#D4A359" stroke-width="2.5"/></svg>
+              <div class="ghee-journey-snippet-thumb-crop">
+                <div class="ghee-journey-snippet-thumb-placeholder">01</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="ghee-journey-snippet-step-title">MILKING WITH CARE</h3>
+              <p class="ghee-journey-snippet-step-desc">A2 Desi Cows are Milked by Hand, Honoring Ancient Ayurvedic traditions for purity and authenticity.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="ghee-journey-snippet-item">
+          <div class="ghee-journey-snippet-badge">02</div>
+          <div class="ghee-journey-snippet-card">
+            <div class="ghee-journey-snippet-scallop-frame">
+              <svg class="ghee-journey-snippet-scallop-svg" viewBox="0 0 100 100" fill="none"><path d="M 50 3 C 54 3, 57 8, 62 9 C 67 10, 71 6, 75 9 C 79 12, 80 17, 83 21 C 87 25, 92 27, 94 31 C 96 36, 94 41, 96 46 C 98 51, 98 56, 96 61 C 94 65, 96 70, 93 75 C 90 79, 85 81, 82 85 C 78 89, 76 94, 71 96 C 67 98, 62 94, 57 95 C 52 96, 48 96, 43 95 C 38 94, 33 98, 29 96 C 24 94, 22 89, 18 85 C 15 81, 10 79, 7 75 C 4 70, 6 65, 4 61 C 2 56, 2 51, 4 46 C 6 41, 4 36, 6 31 C 8 27, 13 25, 17 21 C 20 17, 21 12, 25 9 C 29 6, 33 10, 38 9 C 43 8, 46 3, 50 3 Z" fill="none" stroke="#D4A359" stroke-width="2.5"/></svg>
+              <div class="ghee-journey-snippet-thumb-crop">
+                <div class="ghee-journey-snippet-thumb-placeholder">02</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="ghee-journey-snippet-step-title">HEATING MILK AND PREPARING CURD</h3>
+              <p class="ghee-journey-snippet-step-desc">Heat A2 milk in a clay pot, add curd culture, and let it ferment into rich curd.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="ghee-journey-snippet-item">
+          <div class="ghee-journey-snippet-badge">03</div>
+          <div class="ghee-journey-snippet-card">
+            <div class="ghee-journey-snippet-scallop-frame">
+              <svg class="ghee-journey-snippet-scallop-svg" viewBox="0 0 100 100" fill="none"><path d="M 50 3 C 54 3, 57 8, 62 9 C 67 10, 71 6, 75 9 C 79 12, 80 17, 83 21 C 87 25, 92 27, 94 31 C 96 36, 94 41, 96 46 C 98 51, 98 56, 96 61 C 94 65, 96 70, 93 75 C 90 79, 85 81, 82 85 C 78 89, 76 94, 71 96 C 67 98, 62 94, 57 95 C 52 96, 48 96, 43 95 C 38 94, 33 98, 29 96 C 24 94, 22 89, 18 85 C 15 81, 10 79, 7 75 C 4 70, 6 65, 4 61 C 2 56, 2 51, 4 46 C 6 41, 4 36, 6 31 C 8 27, 13 25, 17 21 C 20 17, 21 12, 25 9 C 29 6, 33 10, 38 9 C 43 8, 46 3, 50 3 Z" fill="none" stroke="#D4A359" stroke-width="2.5"/></svg>
+              <div class="ghee-journey-snippet-thumb-crop">
+                <div class="ghee-journey-snippet-thumb-placeholder">03</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="ghee-journey-snippet-step-title">TRADITIONALLY BILONA CHURNED</h3>
+              <p class="ghee-journey-snippet-step-desc">The curd is churned using a wooden bilona, extracting rich and wholesome butter.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="ghee-journey-snippet-item">
+          <div class="ghee-journey-snippet-badge">04</div>
+          <div class="ghee-journey-snippet-card">
+            <div class="ghee-journey-snippet-scallop-frame">
+              <svg class="ghee-journey-snippet-scallop-svg" viewBox="0 0 100 100" fill="none"><path d="M 50 3 C 54 3, 57 8, 62 9 C 67 10, 71 6, 75 9 C 79 12, 80 17, 83 21 C 87 25, 92 27, 94 31 C 96 36, 94 41, 96 46 C 98 51, 98 56, 96 61 C 94 65, 96 70, 93 75 C 90 79, 85 81, 82 85 C 78 89, 76 94, 71 96 C 67 98, 62 94, 57 95 C 52 96, 48 96, 43 95 C 38 94, 33 98, 29 96 C 24 94, 22 89, 18 85 C 15 81, 10 79, 7 75 C 4 70, 6 65, 4 61 C 2 56, 2 51, 4 46 C 6 41, 4 36, 6 31 C 8 27, 13 25, 17 21 C 20 17, 21 12, 25 9 C 29 6, 33 10, 38 9 C 43 8, 46 3, 50 3 Z" fill="none" stroke="#D4A359" stroke-width="2.5"/></svg>
+              <div class="ghee-journey-snippet-thumb-crop">
+                <div class="ghee-journey-snippet-thumb-placeholder">04</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="ghee-journey-snippet-step-title">SLOW COOKING THE BUTTER</h3>
+              <p class="ghee-journey-snippet-step-desc">This process evaporates water content and converts the butter into aromatic golden ghee.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 05 -->
+        <div class="ghee-journey-snippet-item">
+          <div class="ghee-journey-snippet-badge">05</div>
+          <div class="ghee-journey-snippet-card">
+            <div class="ghee-journey-snippet-scallop-frame">
+              <svg class="ghee-journey-snippet-scallop-svg" viewBox="0 0 100 100" fill="none"><path d="M 50 3 C 54 3, 57 8, 62 9 C 67 10, 71 6, 75 9 C 79 12, 80 17, 83 21 C 87 25, 92 27, 94 31 C 96 36, 94 41, 96 46 C 98 51, 98 56, 96 61 C 94 65, 96 70, 93 75 C 90 79, 85 81, 82 85 C 78 89, 76 94, 71 96 C 67 98, 62 94, 57 95 C 52 96, 48 96, 43 95 C 38 94, 33 98, 29 96 C 24 94, 22 89, 18 85 C 15 81, 10 79, 7 75 C 4 70, 6 65, 4 61 C 2 56, 2 51, 4 46 C 6 41, 4 36, 6 31 C 8 27, 13 25, 17 21 C 20 17, 21 12, 25 9 C 29 6, 33 10, 38 9 C 43 8, 46 3, 50 3 Z" fill="none" stroke="#D4A359" stroke-width="2.5"/></svg>
+              <div class="ghee-journey-snippet-thumb-crop">
+                <div class="ghee-journey-snippet-thumb-placeholder">05</div>
+              </div>
+            </div>
+            <div>
+              <h3 class="ghee-journey-snippet-step-title">FILTERING AND PACKAGING</h3>
+              <p class="ghee-journey-snippet-step-desc">Once cooled, the pure Bilona A2 Ghee is carefully packaged to preserve its freshness and rich aroma.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('ghee-snippet-{{ snippet_id }}');
+      if (!container) return;
+
+      const items = container.querySelectorAll('.ghee-journey-snippet-item');
+      const progressLine = document.getElementById('ghee-progress-{{ snippet_id }}');
+      if (!items.length) return;
+
+      function updateSnippetScroll() {
+        const windowHeight = window.innerHeight;
+        let lastActiveIndex = 0;
+
+        items.forEach((item, index) => {
+          const rect = item.getBoundingClientRect();
+          if (rect.top <= windowHeight * 0.78) {
+            item.classList.add('is-active');
+            lastActiveIndex = index;
+          } else if (index > 0) {
+            item.classList.remove('is-active');
+          }
+        });
+
+        if (progressLine && items.length > 1) {
+          const trackEl = document.getElementById('ghee-track-{{ snippet_id }}');
+          if (trackEl) {
+            const trackRect = trackEl.getBoundingClientRect();
+            const firstTop = items[0].getBoundingClientRect().top - trackRect.top + 26;
+            const activeTop = items[lastActiveIndex].getBoundingClientRect().top - trackRect.top + 26;
+            progressLine.style.height = Math.max(0, activeTop - firstTop) + 'px';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateSnippetScroll, { passive: true });
+      updateSnippetScroll();
+    });
+  })();
+</script>

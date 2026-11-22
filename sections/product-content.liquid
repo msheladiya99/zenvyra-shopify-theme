@@ -1,0 +1,763 @@
+<!-- product-content.liquid -->
+{%- liquid
+    assign validRelated = 'col-12'
+    assign left_size = 'col-md-6 col-12'
+    assign right_size = 'col-md-6 col-12'
+    assign setwidth = section.settings.setwidth
+
+    case section.settings.tab_size 
+    when 'normal' 
+        assign left_size = 'col-md-6 col-12'
+        assign right_size = 'col-md-6 col-12'
+    when 'large' 
+        assign left_size = 'col-md-7 col-12'
+        assign right_size = 'col-md-5 col-12'
+      when 'largest' 
+        assign left_size = 'col-md-8 col-12'
+        assign right_size = 'col-md-4 col-12'  
+    when 'full' 
+        assign left_size = 'col-12'
+        assign right_size = 'col-12'  
+    endcase
+
+    for block in section.blocks
+        if block.type == 'related-product'
+            assign validRelated = left_size
+        else
+            assign validRelated = left_size
+        endif
+    endfor
+-%}
+
+<div class="section-{{ section.id }} product-content customstyle{{ section.id }}" data-aos="{{ section.settings.animation }}" >
+  {%- render 'style-section' -%}  
+  <div class="{{ setwidth }}">
+    <div class="row justify-content-center">
+      <div id="nav-tab-info" class="nav-tab-info {{ left_size }}" data-aos="{{ section.settings.animation }}" >
+        
+        <style>
+          .product-content-tabs-section-{{ section.id }} {
+            background-color: {{ section.settings.header_bg_color | default: '#004D3A' }};
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+          }
+          .ghee-tabs-nav-container {
+            padding: 30px 20px 0 20px;
+            overflow: hidden;
+          }
+          .ghee-tabs-nav-scroll {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+          }
+          .ghee-tabs-nav-scroll::-webkit-scrollbar {
+            display: none;
+          }
+          
+          .ghee-tab-trigger-btn {
+            background: none;
+            border: none;
+            outline: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 30px;
+            cursor: pointer;
+            min-width: 140px;
+            border-radius: 24px 24px 0 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: {{ section.settings.inactive_text_color | default: '#ffffff' }};
+            text-align: center;
+          }
+          
+          .ghee-tab-trigger-label {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-transform: capitalize;
+          }
+          
+          /* Thick indicator line below active tab text */
+          .ghee-tab-active-line {
+            display: none;
+            width: 45px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 10px;
+            margin-top: 8px;
+          }
+          
+          /* Active state merges into the content card below */
+          .ghee-tab-trigger-btn.active {
+            background-color: {{ section.settings.active_bg_color | default: '#E2C394' }};
+            color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+            position: relative;
+            z-index: 10;
+          }
+          .ghee-tab-trigger-btn.active .ghee-tab-active-line {
+            display: block;
+          }
+          
+          /* Content Card container */
+          .ghee-tabs-content-container {
+            background-color: {{ section.settings.active_bg_color | default: '#E2C394' }};
+            border-radius: 0 0 24px 24px;
+            padding: 24px 35px 35px 35px;
+            color: {{ section.settings.active_text_color | default: '#004D3A' }};
+            position: relative;
+            z-index: 5;
+            margin-top: 0;
+          }
+          
+          .ghee-tab-content-panel {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease-in-out;
+          }
+          .ghee-tab-content-panel.active {
+            display: block;
+            opacity: 1;
+          }
+          
+          .ghee-tab-rich-text {
+            font-size: 15px;
+            line-height: 1.6;
+          }
+          .ghee-tab-rich-text > *:first-child {
+            margin-top: 0 !important;
+          }
+          .ghee-tab-rich-text p {
+            margin-bottom: 15px;
+          }
+          .ghee-tab-rich-text p:last-child {
+            margin-bottom: 0;
+          }
+          
+          @media (max-width: 767px) {
+            .product-content-tabs-section-{{ section.id }} {
+              margin: 20px 0 !important;
+              background-color: {{ section.settings.header_bg_color | default: '#004D3A' }} !important;
+              border-radius: 20px !important;
+              overflow: hidden !important;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+            }
+            .ghee-tabs-nav-container {
+              padding: 16px 12px 0 12px !important;
+              background-color: {{ section.settings.header_bg_color | default: '#004D3A' }} !important;
+            }
+            .ghee-tabs-nav-scroll {
+              display: flex !important;
+              flex-direction: row !important;
+              gap: 8px !important;
+              justify-content: flex-start !important;
+              overflow-x: auto !important;
+              scrollbar-width: none !important;
+              -webkit-overflow-scrolling: touch;
+              padding: 0 4px 0 4px !important;
+              width: 100%;
+              flex-wrap: nowrap !important;
+            }
+            .ghee-tabs-nav-scroll::-webkit-scrollbar {
+              display: none !important;
+            }
+            .ghee-tab-trigger-btn {
+              width: auto !important;
+              min-width: max-content !important;
+              padding: 12px 20px !important;
+              border-radius: 14px 14px 0 0 !important;
+              border: none !important;
+              background-color: transparent !important;
+              color: {{ section.settings.inactive_text_color | default: '#ffffff' }} !important;
+              flex: 0 0 auto !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              text-align: center !important;
+              transition: all 0.25s ease-in-out !important;
+            }
+            .ghee-tab-trigger-label {
+              font-size: 14px !important;
+              font-weight: 700 !important;
+            }
+            .ghee-tab-active-line {
+              display: none !important;
+            }
+            .ghee-tab-trigger-btn.active {
+              background-color: {{ section.settings.active_bg_color | default: '#E2C394' }} !important;
+              color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+            }
+            .ghee-tabs-content-container {
+              padding: 20px 16px !important;
+              border-radius: 0 0 20px 20px !important;
+              margin-top: 0 !important;
+              background-color: {{ section.settings.active_bg_color | default: '#E2C394' }} !important;
+              color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+            }
+          }
+        </style>
+
+        <div class="product-content-tabs-section-{{ section.id }}">
+          <!-- Tab Headers -->
+          <div class="ghee-tabs-nav-container">
+            <div class="ghee-tabs-nav-scroll">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  if forloop.first == true
+                    assign active_class = 'active'
+                  else
+                    assign active_class = ''
+                  endif
+                  
+                  assign title = ''
+                  case block.type
+                    when 'description'
+                      assign title = block.settings.title_tab | default: 'Description'
+                    when 'custom_liquid'
+                      assign title = block.settings.title_tab | default: 'Custom Liquid'
+                    when 'content'
+                      assign title = block.settings.title_tab | default: 'Content'
+                    when 'review'
+                      assign title = block.settings.title_tab | default: 'Reviews'
+                  endcase
+                -%}
+                
+                {%- if block.type != 'related-product' -%}
+                  <button class="ghee-tab-trigger-btn {{ active_class }}" 
+                          data-tab-target="#gtab-content-{{ block.id }}">
+                    <span class="ghee-tab-trigger-label">{{ title }}</span>
+                    <div class="ghee-tab-active-line"></div>
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <!-- Tab Content Panel -->
+          <div class="ghee-tabs-content-container">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                if forloop.first == true
+                  assign active_panel = 'active'
+                else
+                  assign active_panel = ''
+                endif
+              -%}
+              
+              {%- if block.type != 'related-product' -%}
+                <div class="ghee-tab-content-panel {{ active_panel }}" id="gtab-content-{{ block.id }}">
+                  {%- case block.type -%}
+                    {%- when 'description' -%}
+                      <div class="ghee-tab-rich-text">
+                        {{ product.description }}
+                      </div>
+                    {%- when 'custom_liquid' -%}
+                      {{ block.settings.custom_liquid }}
+                    {%- when 'content' -%}
+                      <div class="ghee-tab-rich-text">
+                        {{ block.settings.answer_content }}
+                        {%- if block.settings.page != blank -%}
+                          {{ block.settings.page.content }}
+                        {%- endif -%}
+                      </div>
+                    {%- when 'review' -%}
+                      <div id="shopify-product-reviews" data-id="{{ product.id }}">
+                        {{ product.metafields.spr.reviews }}
+                      </div>
+                  {%- endcase -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <script>
+          (function() {
+            function initGheeConcernTabs() {
+              var triggers = document.querySelectorAll('.ghee-tab-trigger-btn');
+              var panels = document.querySelectorAll('.ghee-tab-content-panel');
+              triggers.forEach(function(btn) {
+                btn.onclick = function(e) {
+                  e.preventDefault();
+                  triggers.forEach(function(t) { t.classList.remove('active'); });
+                  panels.forEach(function(p) { p.classList.remove('active'); });
+                  btn.classList.add('active');
+                  var targetId = btn.getAttribute('data-tab-target');
+                  var targetPanel = document.querySelector(targetId);
+                  if (targetPanel) targetPanel.classList.add('active');
+                };
+              });
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', initGheeConcernTabs);
+            } else {
+              initGheeConcernTabs();
+            }
+          })();
+        </script>
+
+      </div>
+      
+      {%- for block in section.blocks -%}
+          {%- if block.type == 'related-product' -%}
+              <div class="{{ right_size }}" data-aos-delay="200" data-aos="{{ section.settings.animation }}" >
+                <div class="product-block product-related mt-lg-0 mt-4 {% if section.settings.tab_size  == 'full' %} pl-0 {% endif %}">
+                      <product-pairs class="product-pairs isolate product-pairs--loaded" data-id="{{ section.id }}" 
+                        data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.product_limit }}&intent=complementary">
+                        {% if recommendations.performed and recommendations.products_count > 0 %}
+                          {%- if block.settings.title_heading != blank -%}
+                            <h5 class="mb-4 {{ block.settings.size_text }}">{{ block.settings.title_heading }}</h5>
+                          {%- endif -%}
+                          <div class="row">
+                            {% for recommendation in recommendations.products %}
+                              <div class="col-lg col-6">
+                              {%- render 'product-grid-buywith', product: recommendation -%}
+                            </div>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                      </product-pairs>
+                  </div>
+              </div>
+          {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% javascript %}
+  class productPairs extends HTMLElement {
+    connectedCallback() {
+      fetch(this.dataset.url).
+      then((response) => {
+        if (!response.ok) {
+          throw new Error("HTTP error! Status: ".concat(response.status));
+        }
+        return response.text();
+      }).
+      then((response) => {
+        var frag = document.createDocumentFragment(),
+          fetchedContent = document.createElement('div');
+        frag.appendChild(fetchedContent);
+        fetchedContent.innerHTML = response;
+
+        var replacementContent = fetchedContent.querySelector("[data-id=\"".concat(CSS.escape(this.dataset.id), "\"]"));
+        if (replacementContent) {
+          this.innerHTML = replacementContent.innerHTML;
+        }
+      });
+    }
+  }
+
+  customElements.define('product-pairs', productPairs);
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Product Content",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade Up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade Down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade Left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade Right"
+        },
+        {
+          "value": "fade-up-right",
+          "label": "Fade Up Right"
+        },
+        {
+          "value": "fade-up-left",
+          "label": "Fade Up Left"
+        },
+        {
+          "value": "fade-down-right",
+          "label": "Fade Down Right"
+        },
+        {
+          "value": "fade-down-left",
+          "label": "Fade Down Left"
+        },
+        {
+          "value": "flip-up",
+          "label": "Flip Up"
+        },
+        {
+          "value": "flip-down",
+          "label": "Flip Down"
+        },
+        {
+          "value": "flip-left",
+          "label": "Flip Left"
+        },
+        {
+          "value": "flip-right",
+          "label": "Flip Right"
+        },
+        {
+          "value": "slide-up",
+          "label": "Slide Up"
+        },
+        {
+          "value": "slide-down",
+          "label": "Slide Down"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide Left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide Right"
+        },
+        {
+          "value": "zoom-in",
+          "label": "Zoom In"
+        },
+        {
+          "value": "zoom-in-up",
+          "label": "Zoom In Up"
+        },
+        {
+          "value": "zoom-in-down",
+          "label": "Zoom In Down"
+        },
+        {
+          "value": "zoom-in-left",
+          "label": "Zoom In Left"
+        },
+        {
+          "value": "zoom-in-right",
+          "label": "Zoom In Right"
+        },
+        {
+          "value": "zoom-out",
+          "label": "Zoom Out"
+        },
+        {
+          "value": "zoom-out-up",
+          "label": "Zoom Out Up"
+        },
+        {
+          "value": "zoom-out-down",
+          "label": "Zoom Out Down"
+        },
+        {
+          "value": "zoom-out-left",
+          "label": "Zoom Out Feft"
+        },
+        {
+          "value": "zoom-out-right",
+          "label": "Zoom Out Right"
+        }
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "select",
+      "id": "setwidth",
+      "label": "Width",
+      "default": "container",
+      "options": [
+        {
+          "value": "container",
+          "label": "Box"
+        },
+        {
+          "value": "container-fluid",
+          "label": "Container Fluid"
+        },
+        {
+          "value": "full",
+          "label": "Full"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tab_size",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "largest",
+          "label": "Largest"
+        },
+        {
+          "value": "full",
+          "label": "Full"
+        }
+      ],
+      "default": "large",
+      "label": "Tab Size"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_left",
+      "label": "Title Tab Left",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "🎨 Tabs Section Color Customizer"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Tab Header Bar Background Color",
+      "default": "#004D3A"
+    },
+    {
+      "type": "color",
+      "id": "inactive_text_color",
+      "label": "Inactive Tab Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "active_bg_color",
+      "label": "Active Tab & Body Background Color",
+      "default": "#E2C394"
+    },
+    {
+      "type": "color",
+      "id": "active_text_color",
+      "label": "Active Tab & Body Text Color",
+      "default": "#004D3A"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding "
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "40px 0px 40px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin "
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginmobile",
+      "label": "Margin Mobile",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_tab",
+          "label": "Heading",
+          "default": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "tab_icon",
+          "label": "Tab Icon Image"
+        },
+        {
+          "type": "html",
+          "id": "tab_icon_svg",
+          "label": "Tab Icon SVG (Optional Override)"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_tab",
+          "label": "Heading",
+          "default": "Title Custom liquid"
+        },
+        {
+          "type": "image_picker",
+          "id": "tab_icon",
+          "label": "Tab Icon Image"
+        },
+        {
+          "type": "html",
+          "id": "tab_icon_svg",
+          "label": "Tab Icon SVG (Optional Override)"
+        },
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid",
+          "info": "Add app snippets or other Liquid code to create advanced customizations."
+        }
+      ]
+    },
+    {
+      "type": "content",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_tab",
+          "label": "Heading",
+          "default": "Title Content"
+        },
+        {
+          "type": "image_picker",
+          "id": "tab_icon",
+          "label": "Tab Icon Image"
+        },
+        {
+          "type": "html",
+          "id": "tab_icon_svg",
+          "label": "Tab Icon SVG (Optional Override)"
+        },
+        {
+          "type": "richtext",
+          "id": "answer_content",
+          "label": "Tab content",
+          "default": "<p>Use collapsible tabs for more detailed information that will help customers make a purchasing decision.</p><p>Ex: Shipping and return policies, size guides, and other common questions.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Select Page"
+        }
+      ]
+    },
+    {
+      "type": "related-product",
+      "name": "Featured products ",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_heading",
+          "label": "Heading",
+          "default": "Related products"
+        },
+        {
+          "type": "select",
+          "id": "size_text",
+          "default": "h6",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "label": "Heading Size"
+        },
+        {
+          "type": "range",
+          "id": "product_limit",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "label": "Limit Products",
+          "default": 6,
+          "info":"Complementary products. Guide https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_tab",
+          "label": "Heading",
+          "default": "Review"
+        },
+        {
+          "type": "image_picker",
+          "id": "tab_icon",
+          "label": "Tab Icon Image"
+        },
+        {
+          "type": "html",
+          "id": "tab_icon_svg",
+          "label": "Tab Icon SVG (Optional Override)"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

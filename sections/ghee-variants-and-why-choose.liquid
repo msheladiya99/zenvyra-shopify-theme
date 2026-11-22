@@ -1,0 +1,1041 @@
+<!-- ghee-variants-and-why-choose.liquid -->
+{%- style -%}
+  .ghee-master-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  .ghee-master-container-{{ section.id }} {
+    max-width: {{ section.settings.container_max_width }}px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* SECTION 1: VARIANTS */
+  .ghee-variants-part-{{ section.id }} {
+    margin-bottom: {{ section.settings.sections_spacing }}px;
+  }
+
+  .ghee-v-header-{{ section.id }} {
+    text-align: {{ section.settings.v_heading_align }};
+    margin-bottom: 40px;
+  }
+
+  .ghee-v-title-{{ section.id }} {
+    font-size: {{ section.settings.v_heading_font_size }}px;
+    color: {{ section.settings.v_heading_color }};
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .ghee-v-subtitle-{{ section.id }} {
+    font-size: {{ section.settings.v_subheading_font_size }}px;
+    color: {{ section.settings.v_subheading_color }};
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  .ghee-v-divider-{{ section.id }} {
+    width: 60px;
+    height: 2px;
+    background-color: {{ section.settings.accent_color }};
+    margin: 12px auto 16px;
+    display: inline-block;
+  }
+
+  .ghee-v-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.v_columns_desktop }}, 1fr);
+    gap: {{ section.settings.v_grid_gap }}px;
+    justify-content: center;
+  }
+
+  @media (max-width: 991px) {
+    .ghee-v-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 575px) {
+    .ghee-v-grid-{{ section.id }} {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .ghee-card-{{ section.id }} {
+    background-color: {{ section.settings.card_bg_color }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    padding: 24px 20px 24px;
+    text-align: center;
+    position: relative;
+    box-shadow: {{ section.settings.card_shadow }};
+    border: 1px solid {{ section.settings.card_border_color }};
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ghee-card-{{ section.id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  }
+
+  .ghee-badge-{{ section.id }} {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: {{ section.settings.badge_bg_color }};
+    color: {{ section.settings.badge_text_color }};
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ghee-badge-icon {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .ghee-card-img-wrapper-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+  }
+
+  .ghee-card-img-{{ section.id }} {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+
+  .ghee-card-{{ section.id }}:hover .ghee-card-img-{{ section.id }} {
+    transform: scale(1.05);
+  }
+
+  .ghee-card-content-{{ section.id }} {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ghee-card-title-{{ section.id }} {
+    font-size: {{ section.settings.card_title_size }}px;
+    color: {{ section.settings.card_title_color }};
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-decoration: none;
+    line-height: 1.3;
+  }
+
+  .ghee-card-title-{{ section.id }}:hover {
+    color: {{ section.settings.accent_color }};
+  }
+
+  .ghee-card-tagline-{{ section.id }} {
+    font-size: {{ section.settings.card_tagline_size }}px;
+    color: {{ section.settings.card_tagline_color }};
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .ghee-card-price-{{ section.id }} {
+    font-size: {{ section.settings.card_price_size }}px;
+    color: {{ section.settings.card_price_color }};
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .ghee-add-btn-{{ section.id }} {
+    width: 100%;
+    max-width: 200px;
+    background-color: {{ section.settings.btn_bg_color }};
+    color: {{ section.settings.btn_text_color }};
+    border: 1px solid {{ section.settings.btn_bg_color }};
+    padding: 10px 18px;
+    border-radius: {{ section.settings.btn_border_radius }}px;
+    font-size: {{ section.settings.btn_font_size }}px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .ghee-add-btn-{{ section.id }}:hover {
+    background-color: {{ section.settings.btn_hover_bg_color }};
+    color: {{ section.settings.btn_hover_text_color }};
+    border-color: {{ section.settings.btn_hover_bg_color }};
+  }
+
+  .ghee-add-btn-icon {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  .ghee-view-all-wrapper-{{ section.id }} {
+    text-align: center;
+    margin-top: 36px;
+  }
+
+  .ghee-view-all-btn-{{ section.id }} {
+    display: inline-block;
+    padding: 10px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ section.settings.view_all_text_color }};
+    background-color: {{ section.settings.view_all_bg_color }};
+    border: 1px solid {{ section.settings.view_all_border_color }};
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .ghee-view-all-btn-{{ section.id }}:hover {
+    background-color: {{ section.settings.view_all_text_color }};
+    color: #ffffff;
+  }
+
+  /* SECTION 2: WHY CHOOSE */
+  .ghee-why-part-{{ section.id }} {
+    background-color: {{ section.settings.why_bg_color }};
+    border-radius: {{ section.settings.why_box_radius }}px;
+    padding: 50px 40px;
+    box-shadow: {{ section.settings.why_box_shadow }};
+  }
+
+  @media (max-width: 767px) {
+    .ghee-why-part-{{ section.id }} {
+      padding: 30px 20px;
+    }
+  }
+
+  .ghee-why-row-{{ section.id }} {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: -15px;
+    margin-right: -15px;
+  }
+
+  .ghee-why-col-left-{{ section.id }} {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ghee-why-col-right-{{ section.id }} {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 20px;
+    padding-right: 20px;
+    text-align: center;
+  }
+
+  @media (max-width: 991px) {
+    .ghee-why-col-left-{{ section.id }},
+    .ghee-why-col-right-{{ section.id }} {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+    .ghee-why-col-left-{{ section.id }} {
+      margin-bottom: 35px;
+    }
+  }
+
+  .ghee-why-title-{{ section.id }} {
+    font-size: {{ section.settings.why_heading_size }}px;
+    color: {{ section.settings.why_heading_color }};
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .ghee-why-line-{{ section.id }} {
+    width: 60px;
+    height: 3px;
+    background-color: {{ section.settings.why_line_color }};
+    margin-bottom: 24px;
+    border-radius: 2px;
+  }
+
+  .ghee-feature-list-{{ section.id }} {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ghee-feature-item-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ghee-feature-icon-wrapper-{{ section.id }} {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid {{ section.settings.why_icon_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: rgba(255,255,255,0.7);
+  }
+
+  .ghee-feature-icon-{{ section.id }} {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: {{ section.settings.why_icon_color }};
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ghee-feature-text-{{ section.id }} {
+    font-size: {{ section.settings.why_feature_size }}px;
+    color: {{ section.settings.why_feature_color }};
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .ghee-banner-img-{{ section.id }} {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+  }
+
+  .ghee-banner-img-{{ section.id }}:hover {
+    transform: scale(1.02);
+  }
+{%- endstyle -%}
+
+<section class="ghee-master-section-{{ section.id }}">
+  <div class="ghee-master-container-{{ section.id }}">
+    
+    <!-- PART 1: VARIANTS COLLECTION -->
+    <div class="ghee-variants-part-{{ section.id }}">
+      {%- if section.settings.v_heading != blank or section.settings.v_subheading != blank -%}
+        <div class="ghee-v-header-{{ section.id }}">
+          {%- if section.settings.v_heading != blank -%}
+            <h2 class="ghee-v-title-{{ section.id }}">{{ section.settings.v_heading }}</h2>
+          {%- endif -%}
+
+          {%- if section.settings.v_show_divider -%}
+            <div class="ghee-v-divider-{{ section.id }}"></div>
+          {%- endif -%}
+
+          {%- if section.settings.v_subheading != blank -%}
+            <p class="ghee-v-subtitle-{{ section.id }}">{{ section.settings.v_subheading }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- assign featured_collection = collections[section.settings.collection] -%}
+      {%- assign product_limit = section.settings.products_limit -%}
+
+      <div class="ghee-v-grid-{{ section.id }}">
+        {%- if featured_collection != blank and featured_collection.products_count > 0 -%}
+          {%- for product in featured_collection.products limit: product_limit -%}
+            <div class="ghee-card-{{ section.id }}">
+              
+              {%- if section.settings.show_badge and forloop.index == section.settings.badge_position -%}
+                <div class="ghee-badge-{{ section.id }}">
+                  <svg class="ghee-badge-icon" viewBox="0 0 24 24">
+                    <path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z"/>
+                  </svg>
+                  <span>{{ section.settings.badge_text }}</span>
+                </div>
+              {%- endif -%}
+
+              <a href="{{ product.url }}" class="ghee-card-img-wrapper-{{ section.id }}">
+                {%- if product.featured_image != blank -%}
+                  <img 
+                    src="{{ product.featured_image | image_url: width: 500 }}" 
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}" 
+                    loading="lazy"
+                    width="{{ product.featured_image.width }}"
+                    height="{{ product.featured_image.height }}"
+                    class="ghee-card-img-{{ section.id }}"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'ghee-card-img-' | append: section.id }}
+                {%- endif -%}
+              </a>
+
+              <div class="ghee-card-content-{{ section.id }}">
+                <a href="{{ product.url }}" class="ghee-card-title-{{ section.id }}">
+                  {{ product.title }}
+                </a>
+
+                <div class="ghee-card-tagline-{{ section.id }}">
+                  {%- if section.settings.custom_tagline != blank -%}
+                    {{ section.settings.custom_tagline }}
+                  {%- elsif product.metafields.custom.subtitle != blank -%}
+                    {{ product.metafields.custom.subtitle }}
+                  {%- else -%}
+                    Pure, Premium, Traditional
+                  {%- endif -%}
+                </div>
+
+                <div class="ghee-card-price-{{ section.id }}">
+                  {{ product.price | money }}
+                </div>
+
+                <form method="post" action="/cart/add" style="width:100%; display:flex; justify-content:center;">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" class="ghee-add-btn-{{ section.id }}">
+                    <svg class="ghee-add-btn-icon" viewBox="0 0 24 24">
+                      <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span>{{ section.settings.btn_text }}</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <div class="ghee-card-{{ section.id }}">
+              {%- if i == 2 and section.settings.show_badge -%}
+                <div class="ghee-badge-{{ section.id }}">
+                  <svg class="ghee-badge-icon" viewBox="0 0 24 24">
+                    <path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z"/>
+                  </svg>
+                  <span>{{ section.settings.badge_text }}</span>
+                </div>
+              {%- endif -%}
+
+              <div class="ghee-card-img-wrapper-{{ section.id }}">
+                {{ 'product-1' | placeholder_svg_tag: 'ghee-card-img-' | append: section.id }}
+              </div>
+
+              <div class="ghee-card-content-{{ section.id }}">
+                <div class="ghee-card-title-{{ section.id }}">
+                  {%- case i -%}
+                    {%- when 1 -%}A2 Cow Ghee - 250ml
+                    {%- when 2 -%}A2 Cow Ghee - 500ml
+                    {%- when 3 -%}A2 Cow Ghee - 1 Litre
+                  {%- endcase -%}
+                </div>
+
+                <div class="ghee-card-tagline-{{ section.id }}">
+                  Pure, Premium, Traditional
+                </div>
+
+                <div class="ghee-card-price-{{ section.id }}">
+                  {%- case i -%}
+                    {%- when 1 -%}₹249.00
+                    {%- when 2 -%}₹449.00
+                    {%- when 3 -%}₹849.00
+                  {%- endcase -%}
+                </div>
+
+                <button type="button" class="ghee-add-btn-{{ section.id }}">
+                  <svg class="ghee-add-btn-icon" viewBox="0 0 24 24">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                  </svg>
+                  <span>{{ section.settings.btn_text }}</span>
+                </button>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_view_all -%}
+        <div class="ghee-view-all-wrapper-{{ section.id }}">
+          <a href="{{ featured_collection.url | default: section.settings.view_all_url | default: '#' }}" class="ghee-view-all-btn-{{ section.id }}">
+            {{ section.settings.view_all_text }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- PART 2: WHY CHOOSE -->
+    <div class="ghee-why-part-{{ section.id }}">
+      <div class="ghee-why-row-{{ section.id }}">
+        <div class="ghee-why-col-left-{{ section.id }}">
+          {%- if section.settings.why_heading != blank -%}
+            <h3 class="ghee-why-title-{{ section.id }}">{{ section.settings.why_heading }}</h3>
+          {%- endif -%}
+
+          {%- if section.settings.why_show_line -%}
+            <div class="ghee-why-line-{{ section.id }}"></div>
+          {%- endif -%}
+
+          <ul class="ghee-feature-list-{{ section.id }}">
+            {%- if section.blocks.size > 0 -%}
+              {%- for block in section.blocks -%}
+                <li class="ghee-feature-item-{{ section.id }}" {{ block.shopify_attributes }}>
+                  <div class="ghee-feature-icon-wrapper-{{ section.id }}">
+                    <svg class="ghee-feature-icon-{{ section.id }}" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="ghee-feature-text-{{ section.id }}">{{ block.settings.title }}</span>
+                </li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign default_features = "Made from Pure A2 Cow Milk|Traditionally Bilona Churned|No Additives or Preservatives|Rich Aroma & Authentic Taste|High in Nutrients & Good Fats" | split: "|" -%}
+              {%- for feature in default_features -%}
+                <li class="ghee-feature-item-{{ section.id }}">
+                  <div class="ghee-feature-icon-wrapper-{{ section.id }}">
+                    <svg class="ghee-feature-icon-{{ section.id }}" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="ghee-feature-text-{{ section.id }}">{{ feature }}</span>
+                </li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+
+        <div class="ghee-why-col-right-{{ section.id }}">
+          {%- if section.settings.why_image != blank -%}
+            <img 
+              src="{{ section.settings.why_image | image_url: width: 800 }}" 
+              alt="{{ section.settings.why_image.alt | default: section.settings.why_heading | escape }}" 
+              loading="lazy"
+              width="{{ section.settings.why_image.width }}"
+              height="{{ section.settings.why_image.height }}"
+              class="ghee-banner-img-{{ section.id }}"
+            >
+          {%- else -%}
+            <svg class="ghee-banner-img-{{ section.id }}" viewBox="0 0 600 450" style="background:#ffffff; border-radius:12px;">
+              <rect width="100%" height="100%" fill="#fbf8f3"/>
+              <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#8c7a6b" font-size="20" font-family="sans-serif" font-weight="600">Pure Ghee Bowl Showcase</text>
+              <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#b09f90" font-size="14" font-family="sans-serif">Select banner image in Theme Editor</text>
+            </svg>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ghee Showcase & Features",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Overall Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1200,
+      "max": 1800,
+      "step": 50,
+      "unit": "px",
+      "label": "Container Max Width",
+      "default": 1600
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "sections_spacing",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Spacing Between Parts",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Part 1: Variants Collection Header"
+    },
+    {
+      "type": "text",
+      "id": "v_heading",
+      "label": "Heading Text",
+      "default": "Our Ghee Variants"
+    },
+    {
+      "type": "range",
+      "id": "v_heading_font_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "v_heading_color",
+      "label": "Heading Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "select",
+      "id": "v_heading_align",
+      "label": "Heading Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "v_show_divider",
+      "label": "Show Decorative Line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "v_subheading",
+      "label": "Subheading Text",
+      "default": "Choose the perfect pack for your needs"
+    },
+    {
+      "type": "range",
+      "id": "v_subheading_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subheading Font Size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "v_subheading_color",
+      "label": "Subheading Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "header",
+      "content": "Part 1: Collection Grid"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products Limit",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "v_columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Desktop Columns",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "v_grid_gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Grid Gap",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Part 1: Card & Buttons"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#fcfbfa"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#f0ede8"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "BEST SELLER"
+    },
+    {
+      "type": "range",
+      "id": "badge_position",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Badge Position (Product #)",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Badge Background Color",
+      "default": "#005696"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product Title Size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Product Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "text",
+      "id": "custom_tagline",
+      "label": "Custom Tagline",
+      "default": "Pure, Premium, Traditional"
+    },
+    {
+      "type": "range",
+      "id": "card_tagline_size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Tagline Size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "card_tagline_color",
+      "label": "Tagline Color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "card_price_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Price Size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "card_price_color",
+      "label": "Price Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Add to Cart Text",
+      "default": "Add To Cart"
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Add to Cart Font Size",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Add to Cart Bg Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Add to Cart Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Add to Cart Hover Bg",
+      "default": "#001a3d"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Add to Cart Hover Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Radius",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "View All Link"
+    },
+    {
+      "type": "color",
+      "id": "view_all_bg_color",
+      "label": "View All Bg Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "view_all_text_color",
+      "label": "View All Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "view_all_border_color",
+      "label": "View All Border Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Part 2: Why Choose Ghee Settings"
+    },
+    {
+      "type": "color",
+      "id": "why_bg_color",
+      "label": "Why Choose Box Background",
+      "default": "#f4f8fc"
+    },
+    {
+      "type": "range",
+      "id": "why_box_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Why Choose Box Radius",
+      "default": 16
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Why Choose Heading",
+      "default": "Why Choose Origins A2 Cow Ghee?"
+    },
+    {
+      "type": "range",
+      "id": "why_heading_size",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Why Choose Heading Size",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "why_heading_color",
+      "label": "Why Choose Heading Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "checkbox",
+      "id": "why_show_line",
+      "label": "Show Why Choose Line",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "why_line_color",
+      "label": "Why Choose Line Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "range",
+      "id": "why_feature_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature Item Size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "why_feature_color",
+      "label": "Feature Item Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "why_icon_color",
+      "label": "Checkmark Icon Color",
+      "default": "#0e2d58"
+    },
+    {
+      "type": "image_picker",
+      "id": "why_image",
+      "label": "Why Choose Banner Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Text",
+          "default": "Made from Pure A2 Cow Milk"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ghee Showcase & Features",
+      "category": "Advanced Layout",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": { "title": "Made from Pure A2 Cow Milk" }
+        },
+        {
+          "type": "feature",
+          "settings": { "title": "Traditionally Bilona Churned" }
+        },
+        {
+          "type": "feature",
+          "settings": { "title": "No Additives or Preservatives" }
+        },
+        {
+          "type": "feature",
+          "settings": { "title": "Rich Aroma & Authentic Taste" }
+        },
+        {
+          "type": "feature",
+          "settings": { "title": "High in Nutrients & Good Fats" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

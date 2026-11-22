@@ -1,0 +1,591 @@
+<!-- sections/service.liquid -->
+
+{%- style -%}
+  .customstyle{{ section.id }} {
+    background-color: {{ section.settings.bgsection | default: 'transparent' }};
+    padding: {{ section.settings.paddingsection | default: '20px 0px' }};
+    margin: {{ section.settings.marginsection | default: '0px' }};
+  }
+
+  @media (max-width: 767px) {
+    .customstyle{{ section.id }} {
+      padding: {{ section.settings.paddingmobile | default: '15px 0px' }};
+      margin: {{ section.settings.marginmobile | default: '0px' }};
+    }
+  }
+
+  /* Main Bar Outer Container matching Screenshot */
+  .ghee-services-bar-{{ section.id }} {
+    background-color: {{ section.settings.card_bg | default: '#ffffff' }};
+    border-radius: {{ section.settings.card_radius | default: 16 }}px;
+    box-shadow: {{ section.settings.card_shadow | default: '0 4px 20px rgba(0, 0, 0, 0.05)' }};
+    border: 1px solid {{ section.settings.card_border_color | default: '#f0eae1' }};
+    padding: {{ section.settings.paddingbox | default: '18px 24px' }};
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Grid Layout for Desktop & Tablet */
+  .ghee-services-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop | default: 6 }}, 1fr);
+    gap: {{ section.settings.grid_gap | default: 20 }}px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 1199px) {
+    .ghee-services-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_tablet | default: 3 }}, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    {% if section.settings.enable_carousel_mobile %}
+      .ghee-services-grid-{{ section.id }}.slick-initialized {
+        display: block;
+      }
+      .ghee-services-grid-{{ section.id }} {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 15px;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ghee-services-item-{{ section.id }} {
+        flex: 0 0 calc(50% - 8px);
+        min-width: 160px;
+        scroll-snap-align: start;
+      }
+    {% else %}
+      .ghee-services-grid-{{ section.id }} {
+        grid-template-columns: repeat({{ section.settings.columns_mobile | default: 2 }}, 1fr);
+        gap: 12px;
+      }
+    {% endif %}
+  }
+
+  /* Single Service Item Row matching Screenshot */
+  .ghee-services-item-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    padding: 6px;
+    border-radius: 8px;
+    transition: transform 0.25s ease;
+  }
+
+  .ghee-services-item-{{ section.id }}:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Icon Container */
+  .ghee-service-icon-wrap-{{ section.id }} {
+    width: {{ section.settings.size | default: 42 }}px;
+    height: {{ section.settings.size | default: 42 }}px;
+    min-width: {{ section.settings.size | default: 42 }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ section.settings.iconcolor | default: '#d4a359' }};
+    flex-shrink: 0;
+  }
+
+  .ghee-service-icon-wrap-{{ section.id }} svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8px;
+    object-fit: contain;
+  }
+
+  .ghee-service-icon-img-{{ section.id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Text Content Body */
+  .ghee-service-text-wrap-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.25;
+  }
+
+  .ghee-service-title-{{ section.id }} {
+    font-size: {{ section.settings.title_font_size | default: 14 }}px;
+    font-weight: 700;
+    color: {{ section.settings.titlecolor | default: '#111111' }};
+    margin: 0 0 2px 0;
+    letter-spacing: -0.01em;
+    font-family: inherit;
+  }
+
+  .ghee-service-desc-{{ section.id }} {
+    font-size: {{ section.settings.sub_font_size | default: 12 }}px;
+    font-weight: 500;
+    color: {{ section.settings.subcolor | default: '#555555' }};
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 575px) {
+    .ghee-services-bar-{{ section.id }} {
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .ghee-service-icon-wrap-{{ section.id }} {
+      width: calc({{ section.settings.size | default: 42 }}px * 0.85);
+      height: calc({{ section.settings.size | default: 42 }}px * 0.85);
+      min-width: calc({{ section.settings.size | default: 42 }}px * 0.85);
+    }
+
+    .ghee-service-title-{{ section.id }} {
+      font-size: calc({{ section.settings.title_font_size | default: 14 }}px * 0.95);
+    }
+
+    .ghee-service-desc-{{ section.id }} {
+      font-size: calc({{ section.settings.sub_font_size | default: 12 }}px * 0.9);
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign carousel = section.settings.enable_carousel
+  assign carousel_mobile = section.settings.enable_carousel_mobile
+-%}
+
+<div class="customstyle{{ section.id }}" data-aos="{{ section.settings.animation }}">
+  {%- render 'style-section' -%}
+  <div class="{{ section.settings.setwidth | default: 'container-fluid' }}">
+    
+    {%- render 'section-heading' -%}
+
+    <div class="ghee-services-bar-{{ section.id }}">
+      <div class="ghee-services-grid-{{ section.id }} services-slider"
+           id="service-list-{{ section.id }}"
+           data-rows="1"
+           data-slidesToShow="{{ section.settings.columns_desktop | default: 6 }}"
+           data-slidestoscroll="1"
+           data-arrows="{{ section.settings.arrows }}"
+           data-dots="{{ section.settings.dots }}"
+           data-draggable="true"
+           data-infinite="true"
+           data-section-id="{{ section.id }}"
+           {% if carousel %}
+           data-section-type="slickCarousels"
+           {% endif %}>
+
+        {%- for block in section.blocks -%}
+          <div class="ghee-services-item-wrapper" {{ block.shopify_attributes }}>
+            <div class="ghee-services-item-{{ section.id }}">
+              
+              <!-- Icon Container (Supports Image Upload or SVG Code) -->
+              <div class="ghee-service-icon-wrap-{{ section.id }}">
+                {%- if block.settings.icon_image != blank -%}
+                  <img src="{{ block.settings.icon_image | image_url: width: 120 }}"
+                       alt="{{ block.settings.title | escape }}"
+                       class="ghee-service-icon-img-{{ section.id }}"
+                       loading="lazy">
+                {%- elsif block.settings.icon_svg != blank -%}
+                  {{ block.settings.icon_svg }}
+                {%- elsif block.settings.icon != blank -%}
+                  {{ block.settings.icon }}
+                {%- else -%}
+                  <!-- Default Fallback SVG -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                  </svg>
+                {%- endif -%}
+              </div>
+
+              <!-- Text Content (Title & Subtitle) -->
+              <div class="ghee-service-text-wrap-{{ section.id }}">
+                {%- if block.settings.title != blank -%}
+                  <h4 class="ghee-service-title-{{ section.id }}" style="color: {{ section.settings.titlecolor | default: '#111111' }};">
+                    {{ block.settings.title }}
+                  </h4>
+                {%- endif -%}
+                
+                {%- if block.settings.description != blank or block.settings.subtitle != blank -%}
+                  <p class="ghee-service-desc-{{ section.id }}" style="color: {{ section.settings.subcolor | default: '#555555' }};">
+                    {{ block.settings.subtitle | default: block.settings.description }}
+                  </p>
+                {%- endif -%}
+              </div>
+
+            </div>
+          </div>
+        {%- endfor -%}
+
+      </div>
+    </div>
+
+    {%- if section.blocks.size == 0 -%}
+      {%- render 'no-blocks' -%}
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Services Bar",
+  "class": "index-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "select",
+      "id": "setwidth",
+      "label": "Section Layout Width",
+      "default": "container-fluid",
+      "options": [
+        {
+          "value": "container",
+          "label": "Boxed Container"
+        },
+        {
+          "value": "container-fluid",
+          "label": "Container Fluid (Theme Default)"
+        },
+        {
+          "value": "full",
+          "label": "Full Width"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Responsive Grid Columns"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "label": "Desktop Columns (per row)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Tablet Columns (per row)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Mobile Columns (per row - if carousel OFF)",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout Control"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel_mobile",
+      "label": "Enable Mobile Carousel",
+      "default": true,
+      "info": "If checked, renders as smooth carousel/slider on mobile. If unchecked, displays in grid rows (2 per row)."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel",
+      "label": "Enable Carousel on Desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Carousel Arrows",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "dots",
+      "label": "Carousel Dots",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Card Container Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Bar Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Bar Border Color",
+      "default": "#f0eae1"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Bar Corner Radius",
+      "default": 16
+    },
+    {
+      "type": "text",
+      "id": "paddingbox",
+      "label": "Bar Inner Padding",
+      "default": "18px 24px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Icon & Typography Settings"
+    },
+    {
+      "type": "color",
+      "id": "iconcolor",
+      "label": "Icon Color",
+      "default": "#d4a359"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "min": 18,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon Size",
+      "default": 42
+    },
+    {
+      "type": "color",
+      "id": "titlecolor",
+      "label": "Title Color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 11,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Title Font Size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "subcolor",
+      "label": "Subtitle Color",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "sub_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle Font Size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Section Title & Spacing"
+    },
+    {
+      "type": "text",
+      "id": "title_top",
+      "label": "Sub Title Top"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "des",
+      "label": "HTML / Description"
+    },
+    {
+      "type": "select",
+      "id": "align-heading",
+      "label": "Align Heading",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bgsection",
+      "label": "Background Section",
+      "default": "transparent"
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "20px 0px",
+      "info": "Padding: Top Bottom"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "15px 0px"
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Select Animation",
+      "default": "",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade Up"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image (Upload PNG / JPG / SVG file)",
+          "info": "If uploaded, this image will be used instead of SVG code."
+        },
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG Code (Optional)",
+          "info": "Paste SVG code here e.g. <svg>...</svg>"
+        },
+        {
+          "type": "textarea",
+          "id": "icon",
+          "label": "Legacy Icon Code"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Pure"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "A2 Ghee"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description (Fallback)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Services Bar (Ghee Pure)",
+      "category": "Text",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "title": "100% Pure",
+            "subtitle": "A2 Ghee",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2z\"/></svg>"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Farm Fresh",
+            "subtitle": "Milk",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 13h18M5 10h14M7 7h10M9 4h6\"/></svg>"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "No Chemicals",
+            "subtitle": "No Preservatives",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M9 3v4.5L4 17.5A2 2 0 005.8 20h12.4a2 2 0 001.8-2.5L15 7.5V3H9z\"/></svg>"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Free",
+            "subtitle": "Shipping",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/></svg>"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Easy",
+            "subtitle": "Returns",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z\"/></svg>"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "title": "Premium",
+            "subtitle": "Quality",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

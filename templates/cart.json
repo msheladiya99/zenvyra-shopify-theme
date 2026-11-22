@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "cart-template",
+      "settings": {
+        "cart_notes_enable": true
+      }
+    },
+    "ghee_collection_variants_YQicp9": {
+      "type": "ghee-collection-variants",
+      "name": "Ghee Collection Variants",
+      "settings": {
+        "container_max_width": 1600,
+        "bg_color": "#ffffff",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "heading": "Our Ghee Variants",
+        "heading_font_size": 32,
+        "heading_color": "#002B20",
+        "heading_align": "center",
+        "show_divider": false,
+        "subheading": "Choose the perfect pack for your needs",
+        "subheading_font_size": 16,
+        "subheading_color": "#555555",
+        "accent_color": "#004D3A",
+        "collection": "frontpage",
+        "products_limit": 3,
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "grid_gap": 30,
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#f0ede8",
+        "card_border_radius": 12,
+        "show_badge": true,
+        "show_weight_badge": true,
+        "badge_bg_color": "#004D3A",
+        "badge_text_color": "#ffffff",
+        "show_reviews": true,
+        "card_title_size": 18,
+        "card_title_color": "#1a1a1a",
+        "btn_text": "Add To Cart",
+        "btn_font_size": 13,
+        "btn_bg_color": "#004D3A",
+        "btn_text_color": "#ffffff",
+        "btn_hover_bg_color": "#002B20",
+        "btn_hover_text_color": "#ffffff",
+        "btn_border_radius": 6,
+        "show_view_all": false,
+        "view_all_text": "",
+        "view_all_url": "",
+        "view_all_bg_color": "#ffffff",
+        "view_all_text_color": "#333333",
+        "view_all_border_color": "#cccccc"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ghee_collection_variants_YQicp9"
+  ]
+}

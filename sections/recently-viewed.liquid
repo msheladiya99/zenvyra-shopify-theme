@@ -1,0 +1,589 @@
+{%- if section.settings.enable -%}
+<style>
+  .js-recently-view-button{position:fixed;z-index:1;background-size:contain;background-position:center;bottom:calc(3vh + 60px);right:4vh;width:50px;height:50px;line-height:50px;text-align:center;cursor:pointer;display:block;border:1px solid;border-radius:50%;overflow:hidden;opacity:0;visibility:hidden;transition:all ease .3s}.js-recently-view-button.active{opacity:1;visibility:visible}@media (max-width:767px){.js-recently-view-button{bottom:3vh;right:3vh}}
+
+  .ghee-variants-grid-recent {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop | default: 4 }}, 1fr);
+    gap: 24px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    .ghee-variants-grid-recent {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 15px !important;
+      padding-bottom: 12px !important;
+      scrollbar-width: none !important;
+    }
+    .ghee-variants-grid-recent::-webkit-scrollbar {
+      display: none !important;
+    }
+    .ghee-product-card-recent {
+      {% if section.settings.columns_mobile == 1 %}
+        flex: 0 0 84% !important;
+      {% elsif section.settings.columns_mobile == 2 %}
+        flex: 0 0 46% !important;
+      {% else %}
+        flex: 0 0 75% !important;
+      {% endif %}
+      scroll-snap-align: start !important;
+    }
+  }
+
+  /* Product Card Container matching Ghee Collection Variants */
+  .ghee-product-card-recent {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 12px 16px 12px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e8ece5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .ghee-product-card-recent:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  /* Image Container & Overlay Badges */
+  .ghee-card-img-wrapper-recent {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f7f7f7;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghee-card-img-link-recent {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ghee-card-img-recent {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .ghee-product-card-recent:hover .ghee-card-img-recent {
+    transform: scale(1.04);
+  }
+
+  /* Sale Badge (Top Right) */
+  .ghee-sale-badge-recent {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 12px;
+    z-index: 3;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  /* Weight / Size Badge (Bottom Right) */
+  .ghee-weight-badge-recent {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    z-index: 3;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  /* Content area below image */
+  .ghee-card-content-recent {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    width: 100%;
+  }
+
+  /* Star Rating & Reviews */
+  .ghee-card-rating-recent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .ghee-stars-recent {
+    color: #e2a028;
+    letter-spacing: 1px;
+    font-size: 13px;
+  }
+
+  .ghee-review-count-recent {
+    color: #666666;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Title */
+  .ghee-card-title-recent {
+    font-size: 14px;
+    color: #111111;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ghee-card-title-recent:hover {
+    color: #004D3A;
+  }
+
+  /* Price Container */
+  .ghee-card-price-container-recent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .ghee-compare-price-recent {
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ghee-current-price-recent {
+    color: #111111;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .ghee-discount-badge-recent {
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Add to Cart Form & Button */
+  .ghee-cart-form-recent {
+    width: 100%;
+  }
+
+  .ghee-add-btn-recent {
+    width: 100%;
+    background-color: #004D3A;
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .ghee-add-btn-recent:hover:not(:disabled) {
+    background-color: #013b6b;
+    color: #ffffff;
+  }
+
+  /* Header Section matching Shoppable Videos UI */
+  .ghee-recent-header-{{ section.id }} {
+    text-align: {{ section.settings.align-heading | default: 'center' }};
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+  }
+
+  .ghee-recent-title-{{ section.id }} {
+    font-size: 36px;
+    color: #004D3A;
+    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 575px) {
+    .ghee-recent-title-{{ section.id }} {
+      font-size: clamp(24px, 6vw, 32px);
+    }
+  }
+
+  .ghee-recent-subtitle-{{ section.id }} {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  /* Shoppable Videos Style Header Accent Line Motif */
+  .ghee-recent-accent-line-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ghee-recent-accent-line-{{ section.id }}::before,
+  .ghee-recent-accent-line-{{ section.id }}::after {
+    content: '';
+    display: block;
+    width: 45px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #004D3A);
+  }
+
+  .ghee-recent-accent-line-{{ section.id }}::after {
+    background: linear-gradient(90deg, #004D3A, transparent);
+  }
+
+  .ghee-recent-leaf-icon-{{ section.id }} {
+    width: 26px;
+    height: 15px;
+    fill: #004D3A;
+  }
+</style>
+<a data-tooltip="true" title="{{ section.settings.title }}" href="javascript:void(0)" class="js-recently-view-button hide" data-toggle="modal" data-target="#jsRecentlyViewed" data-limit="{{ section.settings.limit }}">
+</a>
+{%- render 'style-section' -%}  
+<div id="jsRecentlyViewed" class="customstyle{{ section.id }}" data-aos="{{ section.settings.animation }}" data-sizeimage="{{ settings.size_image_grid }}">
+  <div class="{{ section.settings.setwidth }}">
+    
+    <!-- Section Header matching Shoppable Videos UI -->
+    {%- if section.settings.title != blank or section.settings.des != blank -%}
+      <div class="ghee-recent-header-{{ section.id }}">
+        {%- if section.settings.title != blank -%}
+          <h2 class="ghee-recent-title-{{ section.id }}">{{ section.settings.title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.des != blank -%}
+          <p class="ghee-recent-subtitle-{{ section.id }}">{{ section.settings.des }}</p>
+        {%- endif -%}
+
+        <!-- Shoppable Videos Style Header Accent Line Motif -->
+        <div class="ghee-recent-accent-line-{{ section.id }}">
+          <svg class="ghee-recent-leaf-icon-{{ section.id }}" viewBox="0 0 32 18" fill="none">
+            <path d="M16 0C16 0 11 6 3 6C1.5 6 0 6.5 0 8C0 9.5 1.5 10 3 10C11 10 16 16 16 16C16 16 21 10 29 10C30.5 10 32 9.5 32 8C32 6.5 30.5 6 29 6C21 6 16 0 16 0Z" />
+          </svg>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="ghee-variants-grid-recent js-recently-view-content">
+    </div>
+  </div>
+</div>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recently Viewed",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade Up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade Down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade Left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade Right"
+        },
+        {
+          "value": "fade-up-right",
+          "label": "Fade Up Right"
+        },
+        {
+          "value": "fade-up-left",
+          "label": "Fade Up Left"
+        },
+        {
+          "value": "fade-down-right",
+          "label": "Fade Down Right"
+        },
+        {
+          "value": "fade-down-left",
+          "label": "Fade Down Left"
+        },
+        {
+          "value": "flip-up",
+          "label": "Flip Up"
+        },
+        {
+          "value": "flip-down",
+          "label": "Flip Down"
+        },
+        {
+          "value": "flip-left",
+          "label": "Flip Left"
+        },
+        {
+          "value": "flip-right",
+          "label": "Flip Right"
+        },
+        {
+          "value": "slide-up",
+          "label": "Slide Up"
+        },
+        {
+          "value": "slide-down",
+          "label": "Slide Down"
+        },
+        {
+          "value": "slide-left",
+          "label": "Slide Left"
+        },
+        {
+          "value": "slide-right",
+          "label": "Slide Right"
+        },
+        {
+          "value": "zoom-in",
+          "label": "Zoom In"
+        },
+        {
+          "value": "zoom-in-up",
+          "label": "Zoom In Up"
+        },
+        {
+          "value": "zoom-in-down",
+          "label": "Zoom In Down"
+        },
+        {
+          "value": "zoom-in-left",
+          "label": "Zoom In Left"
+        },
+        {
+          "value": "zoom-in-right",
+          "label": "Zoom In Right"
+        },
+        {
+          "value": "zoom-out",
+          "label": "Zoom Out"
+        },
+        {
+          "value": "zoom-out-up",
+          "label": "Zoom Out Up"
+        },
+        {
+          "value": "zoom-out-down",
+          "label": "Zoom Out Down"
+        },
+        {
+          "value": "zoom-out-left",
+          "label": "Zoom Out Feft"
+        },
+        {
+          "value": "zoom-out-right",
+          "label": "Zoom Out Right"
+        }
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "select",
+      "id": "setwidth",
+      "label": "Full Width",
+      "default": "container",
+      "options": [
+        {
+          "value": "container",
+          "label": "Box"
+        },
+        {
+          "value": "container-fluid",
+          "label": "Container Fluid"
+        },
+        {
+          "value": "full",
+          "label": "Full"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "header",
+      "content": "Text Heading"
+    },
+    {
+      "type": "text",
+      "id": "title_top",
+      "label": "Sub Title Top",
+      "default": "Sub Title Top"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "textarea",
+      "id": "des",
+      "label": "HTML / Description"
+    },
+    {
+      "type": "select",
+      "id": "align-heading",
+      "label": "Align Heading",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Limit",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Desktop Columns (per row)",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Mobile Columns (per row)",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Section Padding "
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "40px 0px 40px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin "
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginmobile",
+      "label": "Margin Mobile",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    }
+  ]
+}
+{% endschema %}

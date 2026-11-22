@@ -1,0 +1,233 @@
+{% comment %}
+  Single Column Collection Mega Menu Snippet - Isolated Classic Dropdown
+{% endcomment %}
+
+{%- liquid
+  assign b_settings = block.settings
+  assign image_shape = b_settings.image_shape
+  assign border_enable = b_settings.border_enable
+  assign border_type = b_settings.border_type
+  assign border_width = b_settings.border_width
+  assign solid_border_color = b_settings.solid_border_color
+  assign gradient_color_1 = b_settings.gradient_color_1
+  assign gradient_color_2 = b_settings.gradient_color_2
+  assign gradient_direction = b_settings.gradient_direction
+  assign dropdown_width = b_settings.dropdown_width | default: 360
+
+  assign has_collections = false
+  for i in (1..6)
+    assign collection_key = 'collection_' | append: i
+    if b_settings[collection_key] != blank
+      assign has_collections = true
+      break
+    endif
+  endfor
+-%}
+
+{% if b_settings.menu_title != blank and has_collections %}
+<style>
+  /* STRICT ISOLATION WRAPPER - [data-mega-type="single-column"] */
+
+  /* Anchor Parent to Relative when this menu is active */
+  @media (min-width: 992px) {
+    .site-nav__item--dropdown-only {
+      position: relative !important;
+    }
+    
+    .site-nav__item--dropdown-only:hover [data-mega-type="single-column"] {
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: block !important;
+    }
+
+    /* Target the specific dropdown box */
+    [data-mega-type="single-column"] {
+      position: absolute !important;
+      top: 100% !important;
+      left: 0 !important;
+      right: auto !important;
+      width: {{ dropdown_width }}px !important;
+      max-width: 420px !important;
+      padding: 0 !important;
+      background: #fff !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+      border: 1px solid #eee !important;
+      transform: none !important;
+      z-index: 1000 !important;
+      overflow: visible !important;
+      border-radius: 0px 0px 10px 10px !important;
+    }
+  }
+
+  /* Internal Stylings scoped to the data attribute */
+  [data-mega-type="single-column"] .megamenu-single-column {
+    padding: 10px 0;
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__link {
+    display: flex;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 16px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.2s ease;
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__link:hover {
+    background: rgba(0,0,0,0.03);
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__image-wrapper {
+    flex: 0 0 50px;
+    height: 50px;
+    width: 50px;
+    position: relative;
+    overflow: hidden;
+    {% if image_shape == 'round' %}
+      border-radius: 50%;
+    {% endif %}
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    {% if image_shape == 'round' %}
+      border-radius: 50%;
+    {% endif %}
+    {% if border_enable %}
+      {% if border_type == 'solid' %}
+        border: {{ border_width }}px solid {{ solid_border_color }};
+      {% else %}
+        border: {{ border_width }}px solid transparent;
+        background-image: linear-gradient(#fff, #fff), linear-gradient({{ gradient_direction }}, {{ gradient_color_1 }}, {{ gradient_color_2 }});
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+      {% endif %}
+    {% endif %}
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__title {
+    font-size: 16px;
+    color: #000;
+    margin-bottom: 2px;
+    display: block;
+  }
+
+  [data-mega-type="single-column"] .megamenu-single-column__subtitle {
+    font-size: 13px;
+    color: #666;
+    display: block;
+  }
+
+  /* Mobile Scoping */
+  @media (max-width: 991px) {
+    [data-mega-type="single-column"] {
+      position: static !important;
+      width: 100% !important;
+      max-width: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      background: transparent !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: none; /* Inherit accordion toggle logic */
+    }
+
+    .site-nav--active [data-mega-type="single-column"] {
+       display: block !important;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column {
+      padding: 15px;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column__list {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 16px !important;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column__link {
+      flex-direction: column !important;
+      padding: 0 !important;
+      text-align: center !important;
+      gap: 12px !important;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column__image-wrapper {
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      max-width: 187px !important;
+      height: auto !important;
+      margin: 0 auto !important;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column__image {
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 1/1;
+    }
+
+    [data-mega-type="single-column"] .megamenu-single-column__content {
+      align-items: center !important;
+    }
+  }
+</style>
+
+<div class="megamenu-single-column" id="megamenu-{{ block.id }}">
+  <ul class="megamenu-single-column__list">
+    {% for i in (1..6) %}
+      {%- liquid
+        assign title_key = 'collection_' | append: i | append: '_title'
+        assign collection_key = 'collection_' | append: i
+        assign item_title = b_settings[title_key]
+        assign item_collection = collections[b_settings[collection_key]]
+      -%}
+
+      {% if item_collection != blank %}
+        <li class="megamenu-single-column__item">
+          <a href="{{ item_collection.url }}" class="megamenu-single-column__link">
+            <div class="megamenu-single-column__image-wrapper">
+              {% if item_collection.featured_image != blank %}
+                <img src="{{ item_collection.featured_image | img_url: '150x150', crop: 'center' }}" 
+                     alt="{{ item_collection.title | escape }}" 
+                     class="megamenu-single-column__image"
+                     loading="lazy"
+                     width="64"
+                     height="64">
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'megamenu-single-column__image placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="megamenu-single-column__content">
+              {% if item_title != blank %}
+                <span class="megamenu-single-column__title">{{ item_title }}</span>
+              {% else %}
+                <span class="megamenu-single-column__title">{{ item_collection.title }}</span>
+              {% endif %}
+              <span class="megamenu-single-column__subtitle">{{ item_collection.title }}</span>
+            </div>
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

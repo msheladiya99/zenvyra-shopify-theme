@@ -1,0 +1,148 @@
+<!-- sections/luxury-seo-text.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+<section class="lh-seo-section" id="SeoText-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="lh-container">
+    <div class="lh-seo-card">
+      <h2 class="lh-seo-title">{{ section.settings.heading | default: 'BUY INTIMATE WELLNESS & ADULT NOVELTIES ONLINE IN INDIA - ZENVYRA' }}</h2>
+      <div class="lh-seo-content" id="SeoContent-{{ section.id }}">
+        <p>At Zenvyra, we believe personal pleasure and sexual wellness are essential pillars of a confident, healthy, and fulfilling modern lifestyle. Our online boutique provides a discreet, safe, and premium sanctuary where you can explore the world's finest intimate novelties, male strokers, luxury vibrators, couples devices, and body-safe wellness formulas from the comfort and complete privacy of your home.</p>
+        
+        <p>Every product featured in our curated catalog is strictly manufactured using 100% hypoallergenic, phthalate-free medical-grade silicone and body-safe ABS. Whether you are discovering solo sensations or enhancing connection with a partner, our engineering standards guarantee whisper-quiet performance, ergonomic satisfaction, and effortless hygiene.</p>
+
+        <div class="lh-seo-more" id="SeoMore-{{ section.id }}">
+          <p><strong>100% Discreet Packaging Guaranteed:</strong> We understand that privacy is your highest priority. Every order from Zenvyra is shipped in a completely neutral, plain brown or black outer box with zero product descriptions, zero brand mention, and zero novelty references. Even your invoice is packaged discreetly inside the sealed box, ensuring 100% confidentiality whether delivered to your doorstep, apartment lobby, or workplace.</p>
+          
+          <p><strong>Cash on Delivery & Secure Payments:</strong> Enjoy maximum peace of mind with Cash on Delivery (COD) across India, or choose encrypted 256-bit SSL online checkout through UPI, credit cards, debit cards, and net banking. Experience fast dispatch, reliable courier tracking, and dedicated customer assistance for every order.</p>
+        </div>
+      </div>
+
+      <button type="button" class="lh-seo-btn" onclick="toggleSeoText('{{ section.id }}')">
+        <span id="SeoBtnText-{{ section.id }}">READ MORE</span>
+        <svg id="SeoBtnIcon-{{ section.id }}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lh-seo-section {
+    background-color: #0b0b0f;
+    padding: 38px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .lh-seo-card {
+    background: #121218;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: left;
+  }
+  .lh-seo-title {
+    color: #FF2D96;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+  }
+  .lh-seo-content p {
+    color: #B8B8C8;
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+  .lh-seo-content strong {
+    color: #FFFFFF;
+  }
+  .lh-seo-more {
+    display: none;
+  }
+  .lh-seo-more.is-expanded {
+    display: block;
+  }
+  .lh-seo-btn {
+    background: #FF2D96;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 9px 22px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    transition: all 0.25s ease;
+  }
+  .lh-seo-btn:hover {
+    background: #FF58AD;
+    box-shadow: 0 4px 15px rgba(255, 45, 150, 0.4);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 767px) {
+    .lh-seo-section {
+      padding: 24px 0;
+    }
+    .lh-seo-card {
+      padding: 20px 16px;
+      border-radius: 10px;
+    }
+    .lh-seo-title {
+      font-size: 15px;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .lh-seo-content p {
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .lh-seo-btn {
+      width: 100%;
+      height: 42px;
+      justify-content: center;
+      font-size: 11.5px;
+    }
+  }
+</style>
+
+<script>
+  function toggleSeoText(id) {
+    const moreEl = document.getElementById('SeoMore-' + id);
+    const btnText = document.getElementById('SeoBtnText-' + id);
+    const icon = document.getElementById('SeoBtnIcon-' + id);
+    if (moreEl.classList.contains('is-expanded')) {
+      moreEl.classList.remove('is-expanded');
+      btnText.textContent = 'READ MORE';
+      icon.style.transform = 'rotate(0deg)';
+    } else {
+      moreEl.classList.add('is-expanded');
+      btnText.textContent = 'READ LESS';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "SEO & About Text",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUY INTIMATE WELLNESS & ADULT NOVELTIES ONLINE IN INDIA - ZENVYRA"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SEO & About Text"
+    }
+  ]
+}
+{% endschema %}

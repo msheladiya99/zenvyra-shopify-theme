@@ -1,0 +1,377 @@
+{%- style -%}
+  .video-showcase-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.padding_mobile }};
+    padding-bottom: {{ section.settings.padding_mobile }};
+    margin-top: {{ section.settings.margin_mobile }};
+    margin-bottom: {{ section.settings.margin_mobile }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .video-showcase-{{ section.id }} {
+      padding-top: {{ section.settings.padding_desktop }};
+      padding-bottom: {{ section.settings.padding_desktop }};
+      margin-top: {{ section.settings.margin_desktop }};
+      margin-bottom: {{ section.settings.margin_desktop }};
+    }
+  }
+
+  .video-showcase-{{ section.id }} .showcase-container {
+    max-width: {% if section.settings.section_width == 'container' %}1200px{% elsif section.settings.section_width == 'box' %}800px{% else %}100%{% endif %};
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: {{ section.settings.content_alignment }};
+  }
+
+  .video-showcase__subtitle {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    color: {{ section.settings.subtitle_color }};
+  }
+
+  .video-showcase__heading {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: {{ section.settings.heading_color }};
+    font-weight: 700;
+  }
+
+  .video-showcase__description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    color: {{ section.settings.description_color }};
+    {% if section.settings.content_alignment == 'left' %}
+      margin-left: 0;
+    {% endif %}
+  }
+
+  .video-showcase__video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    cursor: pointer;
+    border-radius: {{ section.settings.video_border_radius }}px;
+    overflow: hidden;
+    {% if section.settings.enable_shadow %}
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    {% endif %}
+  }
+
+  .video-showcase__video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+  }
+
+  .video-showcase__video-container video,
+  .video-showcase__video-container iframe,
+  .video-showcase__video-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-showcase__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+  }
+
+  .video-showcase__play-button {
+    width: 80px;
+    height: 80px;
+    background-color: {{ section.settings.play_button_bg }};
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .video-showcase__play-button:hover {
+    transform: scale(1.1);
+  }
+
+  .video-showcase__play-button svg {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+  }
+
+  .video-showcase__poster {
+    z-index: 1;
+  }
+
+  .video-showcase--playing .video-showcase__overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .video-showcase__play-button {
+      width: 60px;
+      height: 60px;
+    }
+    .video-showcase__play-button svg {
+      width: 20px;
+      height: 20px;
+    }
+    .video-showcase__heading {
+      font-size: 32px;
+    }
+    .video-showcase-{{ section.id }} .showcase-container {
+      padding: 0 15px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="video-showcase-{{ section.id }}" id="VideoShowcase-{{ section.id }}">
+  <div class="showcase-container">
+    {%- if section.settings.subtitle != blank -%}
+      <span class="video-showcase__subtitle">{{ section.settings.subtitle | escape }}</span>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="video-showcase__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.description != blank -%}
+      <div class="video-showcase__description">
+        {{ section.settings.description }}
+      </div>
+    {%- endif -%}
+
+    <div class="video-showcase__video-wrapper" onclick="playShowcaseVideo('{{ section.id }}')">
+      <div class="video-showcase__video-container" id="VideoContainer-{{ section.id }}">
+        {%- if section.settings.video != blank -%}
+          {%- assign video_id = 'Video-Player-' | append: section.id -%}
+          {{ section.settings.video | video_tag: 
+            image_size: '1100x', 
+            loop: true, 
+            controls: false, 
+            muted: false, 
+            id: video_id,
+            class: 'video-showcase__player'
+          }}
+        {%- elsif section.settings.video_url != blank -%}
+           {%- if section.settings.video_url.type == 'youtube' -%}
+            <iframe src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=0&controls=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen class="video-showcase__player"></iframe>
+          {%- elsif section.settings.video_url.type == 'vimeo' -%}
+            <iframe src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=0&controls=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen class="video-showcase__player"></iframe>
+          {%- endif -%}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg video-showcase__player' }}
+        {%- endif -%}
+
+        {%- if section.settings.poster_image != blank and section.settings.video == blank -%}
+          {{ section.settings.poster_image | image_url: width: 1500 | image_tag: 
+            loading: 'lazy',
+            class: 'video-showcase__poster',
+            id: 'Poster-' | append: section.id
+          }}
+        {%- endif -%}
+
+        <div class="video-showcase__overlay" id="Overlay-{{ section.id }}">
+          <button class="video-showcase__play-button" aria-label="Play Video">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" role="presentation">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function playShowcaseVideo(id) {
+    const container = document.getElementById('VideoShowcase-' + id);
+    const video = document.getElementById('Video-Player-' + id);
+    const overlay = document.getElementById('Overlay-' + id);
+    
+    if (video) {
+      if (video.paused) {
+        video.play();
+        container.classList.add('video-showcase--playing');
+      } else {
+        video.pause();
+        container.classList.remove('video-showcase--playing');
+      }
+    } else {
+      // Fallback for iframe or placeholders
+      container.classList.toggle('video-showcase--playing');
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Background Video Showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        { "value": "full", "label": "Full Width" },
+        { "value": "container", "label": "Container" },
+        { "value": "box", "label": "Box" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#AA6437"
+    },
+    {
+      "type": "text",
+      "id": "padding_desktop",
+      "label": "Padding Desktop (e.g. 100px)",
+      "default": "50px"
+    },
+    {
+      "type": "text",
+      "id": "padding_mobile",
+      "label": "Padding Mobile (e.g. 50px)",
+      "default": "40px"
+    },
+    {
+      "type": "text",
+      "id": "margin_desktop",
+      "label": "Margin Desktop (e.g. 20px)",
+      "default": "0px"
+    },
+    {
+      "type": "text",
+      "id": "margin_mobile",
+      "label": "Margin Mobile (e.g. 10px)",
+      "default": "0px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New Arrival"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Latest Collection"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "There are many variations of passages of Lorem Ipsum available"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "color",
+      "id": "play_button_bg",
+      "label": "Play Button Background",
+      "default": "#AA6437"
+    },
+    {
+      "type": "range",
+      "id": "video_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Video Border Radius",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shadow",
+      "label": "Enable Shadow",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Background Video Showcase",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

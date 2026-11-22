@@ -1,0 +1,736 @@
+<!-- contact-form.liquid -->
+{%- render 'style-section' -%}
+
+<style>
+  .ghee-contact-header-{{ section.id }} {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+  }
+
+  .ghee-contact-title-{{ section.id }} {
+    font-size: 38px;
+    color: #002B20;
+    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 575px) {
+    .ghee-contact-title-{{ section.id }} {
+      font-size: clamp(26px, 6vw, 32px);
+    }
+  }
+
+  .ghee-contact-subtitle-{{ section.id }} {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+    font-weight: 500;
+  }
+
+  .ghee-contact-accent-line-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ghee-contact-accent-line-{{ section.id }}::before,
+  .ghee-contact-accent-line-{{ section.id }}::after {
+    content: '';
+    display: block;
+    width: 45px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #004D3A);
+  }
+
+  .ghee-contact-accent-line-{{ section.id }}::after {
+    background: linear-gradient(90deg, #004D3A, transparent);
+  }
+
+  .ghee-contact-leaf-icon-{{ section.id }} {
+    width: 26px;
+    height: 15px;
+    fill: #004D3A;
+  }
+
+  /* Contact Info Badges */
+  .ghee-contact-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ghee-contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 77, 58, 0.09);
+    border-color: rgba(0, 77, 58, 0.3);
+  }
+
+  .ghee-contact-card-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 12px;
+    background: #FAF6EE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghee-contact-card-text h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 4px 0;
+  }
+
+  .ghee-contact-card-text p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #004D3A;
+    margin: 0 0 2px 0;
+  }
+
+  .ghee-contact-card-text span {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+  }
+
+  /* Main Form Wrapper */
+  .ghee-contact-form-wrapper {
+    background: #FAF6EE;
+    border-radius: 24px;
+    padding: 45px 50px;
+    box-shadow: 0 12px 40px rgba(0, 77, 58, 0.08);
+    border: 1px solid #E2E8F0;
+  }
+
+  @media (max-width: 767px) {
+    .ghee-contact-form-wrapper {
+      padding: 25px 20px;
+      border-radius: 18px;
+    }
+  }
+
+  .ghee-input-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+
+  .ghee-input-label .required {
+    color: #DC2626;
+  }
+
+  .ghee-input-field {
+    width: 100%;
+    height: 48px;
+    background-color: #F8FAFC !important;
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    color: #0F172A !important;
+    outline: none !important;
+    transition: all 0.25s ease !important;
+    box-shadow: none !important;
+  }
+
+  .ghee-input-field:focus {
+    border-color: #004D3A !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(0, 77, 58, 0.12) !important;
+  }
+
+  .ghee-textarea-field {
+    height: auto !important;
+    min-height: 130px !important;
+    resize: vertical;
+  }
+
+  /* Submit Button */
+  .ghee-contact-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #004D3A;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 42px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 77, 58, 0.25);
+  }
+
+  .ghee-contact-submit-btn:hover {
+    background: #002B20;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 77, 58, 0.35);
+  }
+
+  .ghee-contact-success {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #15803D;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ghee-contact-error {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  .ghee-contact-footer-note {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 13px;
+    color: #64748B;
+  }
+</style>
+
+<div class="customstyle{{ section.id }}">
+  <div class="contact container">
+
+    <!-- Section Header matching Shoppable Videos UI -->
+    {%- if section.settings.title != blank or section.settings.des != blank -%}
+      <div class="ghee-contact-header-{{ section.id }}">
+        {%- if section.settings.title != blank -%}
+          <h2 class="ghee-contact-title-{{ section.id }}">{{ section.settings.title }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.des != blank -%}
+          <p class="ghee-contact-subtitle-{{ section.id }}">{{ section.settings.des }}</p>
+        {%- endif -%}
+
+        <!-- Leaf Motif Line -->
+        <div class="ghee-contact-accent-line-{{ section.id }}">
+          <svg class="ghee-contact-leaf-icon-{{ section.id }}" viewBox="0 0 32 18" fill="none">
+            <path d="M16 0C16 0 11 6 3 6C1.5 6 0 6.5 0 8C0 9.5 1.5 10 3 10C11 10 16 16 16 16C16 16 21 10 29 10C30.5 10 32 9.5 32 8C32 6.5 30.5 6 29 6C21 6 16 0 16 0Z" />
+          </svg>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- 3 Quick Contact Info Badges (Dynamic Schema & Blocks) -->
+    {%- if section.blocks.size > 0 -%}
+      <div class="row justify-content-center mb-5">
+        {%- for block in section.blocks -%}
+          <div class="col-lg-4 col-md-4 col-12 mb-3" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- endif -%}
+            <div class="ghee-contact-card">
+              <div class="ghee-contact-card-icon">
+                {%- case block.settings.icon -%}
+                  {%- when 'phone' -%}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  {%- when 'email' -%}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  {%- when 'location' -%}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  {%- when 'clock' -%}
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                {%- endcase -%}
+              </div>
+              <div class="ghee-contact-card-text">
+                {%- if block.settings.title != blank -%}
+                  <h5>{{ block.settings.title }}</h5>
+                {%- endif -%}
+                {%- if block.settings.value != blank -%}
+                  <p>{{ block.settings.value }}</p>
+                {%- endif -%}
+                {%- if block.settings.subtext != blank -%}
+                  <span>{{ block.settings.subtext }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif section.settings.show_contact_cards -%}
+      <div class="row justify-content-center mb-5">
+        {%- if section.settings.card1_enable -%}
+          <div class="col-lg-4 col-md-4 col-12 mb-3">
+            {%- if section.settings.card1_link != blank -%}
+              <a href="{{ section.settings.card1_link }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- elsif section.settings.card1_phone != blank -%}
+              <a href="tel:{{ section.settings.card1_phone | remove: ' ' }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- endif -%}
+            <div class="ghee-contact-card">
+              <div class="ghee-contact-card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="ghee-contact-card-text">
+                {%- if section.settings.card1_title != blank -%}
+                  <h5>{{ section.settings.card1_title }}</h5>
+                {%- endif -%}
+                {%- if section.settings.card1_phone != blank -%}
+                  <p>{{ section.settings.card1_phone }}</p>
+                {%- endif -%}
+                {%- if section.settings.card1_subtext != blank -%}
+                  <span>{{ section.settings.card1_subtext }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            {%- if section.settings.card1_link != blank or section.settings.card1_phone != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.card2_enable -%}
+          <div class="col-lg-4 col-md-4 col-12 mb-3">
+            {%- if section.settings.card2_link != blank -%}
+              <a href="{{ section.settings.card2_link }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- elsif section.settings.card2_email != blank -%}
+              <a href="mailto:{{ section.settings.card2_email }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- endif -%}
+            <div class="ghee-contact-card">
+              <div class="ghee-contact-card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="ghee-contact-card-text">
+                {%- if section.settings.card2_title != blank -%}
+                  <h5>{{ section.settings.card2_title }}</h5>
+                {%- endif -%}
+                {%- if section.settings.card2_email != blank -%}
+                  <p>{{ section.settings.card2_email }}</p>
+                {%- endif -%}
+                {%- if section.settings.card2_subtext != blank -%}
+                  <span>{{ section.settings.card2_subtext }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            {%- if section.settings.card2_link != blank or section.settings.card2_email != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.card3_enable -%}
+          <div class="col-lg-4 col-md-4 col-12 mb-3">
+            {%- if section.settings.card3_link != blank -%}
+              <a href="{{ section.settings.card3_link }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            {%- endif -%}
+            <div class="ghee-contact-card">
+              <div class="ghee-contact-card-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="ghee-contact-card-text">
+                {%- if section.settings.card3_title != blank -%}
+                  <h5>{{ section.settings.card3_title }}</h5>
+                {%- endif -%}
+                {%- if section.settings.card3_address != blank -%}
+                  <p>{{ section.settings.card3_address }}</p>
+                {%- endif -%}
+                {%- if section.settings.card3_subtext != blank -%}
+                  <span>{{ section.settings.card3_subtext }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+            {%- if section.settings.card3_link != blank -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Main Form Container -->
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-12">
+        <div class="ghee-contact-form-wrapper">
+          {%- form 'contact', id: 'ContactForm', class: 'isolate' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="ghee-contact-success">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#15803D" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>{{ 'contact.form.post_success' | t }}</span>
+              </div>
+            {%- elsif form.errors -%}
+              <div class="ghee-contact-error">
+                <p>{{ 'contact.form.post_error' | t }}</p>
+                <ul>
+                  <li>{{ form.errors.translated_fields['email'] | capitalize }} {{ form.errors.messages['email'] }}</li>
+                </ul>
+              </div>
+            {%- endif -%}
+
+            <div class="row">
+              <div class="col-md-6 col-12 mb-4">
+                <label class="ghee-input-label" for="ContactForm-name">{{ 'contact.form.name' | t }}</label>
+                <input class="ghee-input-field" autocomplete="name" type="text" id="ContactForm-name" name="contact[{{ 'contact.form.name' | t }}]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="Your Full Name">
+              </div>
+
+              <div class="col-md-6 col-12 mb-4">
+                <label class="ghee-input-label" for="ContactForm-email">{{ 'contact.form.email' | t }} <span class="required">*</span></label>
+                <input autocomplete="email" type="email" id="ContactForm-email" class="ghee-input-field" name="contact[email]" spellcheck="false" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required placeholder="name@example.com">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="ghee-input-label" for="ContactForm-phone">{{ 'contact.form.phone' | t }}</label>
+              <input type="tel" id="ContactForm-phone" class="ghee-input-field" autocomplete="tel" name="contact[{{ 'contact.form.phone' | t }}]" pattern="[0-9\-]*" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="mb-4">
+              <label class="ghee-input-label" for="ContactForm-body">{{ 'contact.form.message' | t }}</label>
+              <textarea rows="5" id="ContactForm-body" class="ghee-input-field ghee-textarea-field" name="contact[{{ 'contact.form.message' | t }}]" placeholder="How can we help you today? Write your message here..."></textarea>
+            </div>
+
+            <div class="text-center pt-2">
+              <button type="submit" class="ghee-contact-submit-btn">
+                <span>{{ 'contact.form.send' | t }}</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+
+            {%- if section.settings.answer_content != blank -%}
+              <div class="ghee-contact-footer-note">
+                {{ section.settings.answer_content }}
+              </div>
+            {%- endif -%}
+
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        {
+          "value": "",
+          "label": "None"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "Fade Up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade Down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade Left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade Right"
+        }
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "color",
+      "id": "bgsection",
+      "label": "Background Section",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title_top",
+      "label": "Sub Title Top",
+      "default": "Sub Title Top"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Got Any Questions?"
+    },
+    {
+      "type": "textarea",
+      "id": "des",
+      "label": "HTML / Description",
+      "default": "Use the form below to get in touch with the sales & support team."
+    },
+    {
+      "type": "select",
+      "id": "align-heading",
+      "label": "Align Heading",
+      "default": "center",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "id": "answer_content",
+      "label": "Description",
+      "default": "<p>This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Contact Cards Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_cards",
+      "label": "Show Contact Cards",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Card 1: Call & WhatsApp / Phone"
+    },
+    {
+      "type": "checkbox",
+      "id": "card1_enable",
+      "label": "Enable Card 1",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card1_title",
+      "label": "Card 1 Title",
+      "default": "Call & WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "card1_phone",
+      "label": "Card 1 Mobile / Phone Number",
+      "default": "+91 63553 61312"
+    },
+    {
+      "type": "text",
+      "id": "card1_subtext",
+      "label": "Card 1 Subtext / Timing",
+      "default": "Mon - Sat: 9:00 AM - 7:00 PM"
+    },
+    {
+      "type": "url",
+      "id": "card1_link",
+      "label": "Card 1 Custom Link (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Card 2: Email Support"
+    },
+    {
+      "type": "checkbox",
+      "id": "card2_enable",
+      "label": "Enable Card 2",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card2_title",
+      "label": "Card 2 Title",
+      "default": "Email Support"
+    },
+    {
+      "type": "text",
+      "id": "card2_email",
+      "label": "Card 2 Email Address",
+      "default": "support@zenvyra.com"
+    },
+    {
+      "type": "text",
+      "id": "card2_subtext",
+      "label": "Card 2 Subtext",
+      "default": "Response within 24 hours"
+    },
+    {
+      "type": "url",
+      "id": "card2_link",
+      "label": "Card 2 Custom Link (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Card 3: Address / Location"
+    },
+    {
+      "type": "checkbox",
+      "id": "card3_enable",
+      "label": "Enable Card 3",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "card3_title",
+      "label": "Card 3 Title",
+      "default": "Our Vedic Farm"
+    },
+    {
+      "type": "text",
+      "id": "card3_address",
+      "label": "Card 3 Address / Detail",
+      "default": "A2 Desi Cow Farm, Gujarat"
+    },
+    {
+      "type": "text",
+      "id": "card3_subtext",
+      "label": "Card 3 Subtext",
+      "default": "Visits by appointment only"
+    },
+    {
+      "type": "url",
+      "id": "card3_link",
+      "label": "Card 3 Custom Link (Optional)"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding "
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "60px 0px 60px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "40px 0px 40px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin "
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginmobile",
+      "label": "Margin Mobile",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contact_info_card",
+      "name": "Contact Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Select Icon",
+          "default": "phone",
+          "options": [
+            {
+              "value": "phone",
+              "label": "Phone / WhatsApp"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "location",
+              "label": "Location / Address"
+            },
+            {
+              "value": "clock",
+              "label": "Clock / Time"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Card Value / Phone / Email",
+          "default": "Detail text"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "label": "Subtext",
+          "default": "Additional note"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}

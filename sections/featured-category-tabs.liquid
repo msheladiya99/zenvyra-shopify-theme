@@ -1,0 +1,579 @@
+<!-- sections/featured-category-tabs.liquid -->
+
+
+{%- style -%}
+  .featured-tabs-section-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#FAF6EE' }};
+    padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .featured-tabs-header-{{ section.id }} {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .featured-tabs-title-{{ section.id }} {
+    color: {{ section.settings.heading_color | default: '#002B20' }};
+    font-size: {{ section.settings.heading_size | default: 32 }}px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .featured-tabs-subtitle-{{ section.id }} {
+    color: {{ section.settings.subtitle_color | default: '#555555' }};
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  /* Tabs Nav Pill Bar */
+  .featured-tabs-nav-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 36px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .featured-tab-btn-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 24px 6px 6px;
+    border-radius: 40px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none !important;
+    user-select: none;
+    border: 1.5px solid {{ section.settings.accent_color | default: '#6C8354' }};
+    background-color: #FFF9EE;
+    color: {{ section.settings.accent_color | default: '#6C8354' }};
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+
+  .featured-tab-btn-{{ section.id }}:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(108, 131, 84, 0.18);
+  }
+
+  .featured-tab-icon-wrap-{{ section.id }} {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    transition: all 0.25s ease;
+    background-color: #ffffff !important;
+    border: 1.5px solid #C5D1B8;
+    color: {{ section.settings.accent_color | default: '#6C8354' }};
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .featured-tab-icon-wrap-{{ section.id }} svg {
+    width: 24px;
+    height: 24px;
+    color: {{ section.settings.accent_color | default: '#6C8354' }};
+  }
+
+  .featured-tab-icon-wrap-{{ section.id }} img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  /* Active State for Tabs */
+  .featured-tab-btn-{{ section.id }}.active {
+    background-color: {{ section.settings.accent_color | default: '#6C8354' }};
+    color: #ffffff;
+    border-color: {{ section.settings.accent_color | default: '#6C8354' }};
+    box-shadow: 0 4px 14px rgba(108, 131, 84, 0.28);
+  }
+
+  .featured-tab-btn-{{ section.id }}.active .featured-tab-icon-wrap-{{ section.id }} {
+    background-color: #ffffff !important;
+    border-color: #ffffff;
+    color: {{ section.settings.accent_color | default: '#6C8354' }};
+  }
+
+  .featured-tab-btn-{{ section.id }}.active .featured-tab-icon-wrap-{{ section.id }} svg {
+    color: {{ section.settings.accent_color | default: '#6C8354' }};
+  }
+
+  /* Grid Layout for Products */
+  .featured-tabs-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_desktop | default: 4 }}, 1fr);
+    gap: 20px;
+  }
+
+  .featured-tab-pane-{{ section.id }} {
+    display: none;
+  }
+
+  .featured-tab-pane-{{ section.id }}.active {
+    display: block;
+    animation: fadeInTab 0.35s ease-in-out;
+  }
+
+  @keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* View More Button Footer */
+  .featured-tabs-footer-{{ section.id }} {
+    text-align: center;
+    margin-top: 36px;
+  }
+
+  .featured-tabs-btn-more-{{ section.id }} {
+    display: inline-block;
+    background-color: {{ section.settings.accent_color | default: '#004D3A' }};
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 36px;
+    border-radius: 30px;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(0, 77, 58, 0.2);
+    border: none;
+  }
+
+  .featured-tabs-btn-more-{{ section.id }}:hover {
+    background-color: {{ section.settings.heading_color | default: '#002B20' }};
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 43, 32, 0.28);
+  }
+
+  @media (max-width: 991px) {
+    .featured-tabs-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .featured-tabs-title-{{ section.id }} {
+      font-size: 26px;
+    }
+    .featured-tab-btn-{{ section.id }} {
+      font-size: 14px;
+      padding: 6px 16px 6px 8px;
+    }
+    .featured-tab-icon-wrap-{{ section.id }} {
+      width: 30px;
+      height: 30px;
+      margin-right: 8px;
+    }
+    .featured-tab-icon-wrap-{{ section.id }} svg,
+    .featured-tab-icon-wrap-{{ section.id }} img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .featured-tabs-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_mobile | default: 40 }}px;
+      padding-bottom: {{ section.settings.padding_mobile | default: 40 }}px;
+    }
+    .featured-tabs-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .featured-tabs-nav-{{ section.id }} {
+      gap: 8px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="featured-tabs-section-{{ section.id }}">
+  <div class="{{ section.settings.container_width | default: 'container-fluid' }}">
+    
+    <!-- Section Heading -->
+    {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+      <div class="featured-tabs-header-{{ section.id }}">
+        {%- if section.settings.title != blank -%}
+          <h2 class="featured-tabs-title-{{ section.id }}">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtitle != blank -%}
+          <p class="featured-tabs-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Category Tabs Navigation Bar -->
+    {%- if section.blocks.size > 0 -%}
+      <ul class="featured-tabs-nav-{{ section.id }}" role="tablist">
+        {%- for block in section.blocks -%}
+          <li>
+            <button type="button" 
+                    class="featured-tab-btn-{{ section.id }} {% if forloop.first %}active{% endif %}" 
+                    data-tab-target="#tab-pane-{{ section.id }}-{{ block.id }}"
+                    {{ block.shopify_attributes }}>
+              
+              <!-- Tab Left Icon -->
+              <span class="featured-tab-icon-wrap-{{ section.id }}">
+                {%- if block.settings.icon_image != blank -%}
+                  <img src="{{ block.settings.icon_image | image_url: width: 100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+                {%- elsif block.settings.custom_svg != blank -%}
+                  {{ block.settings.custom_svg }}
+                {%- else -%}
+                  {%- case block.settings.preset_icon -%}
+                    {%- when 'bestseller' -%}
+                      <!-- Rosette Seal Badge with Thumbs Up -->
+                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2L15.6 3.7L17.9 3.4L18.9 5.5L21.1 6.2L21.5 8.5L23.4 9.8L23.1 12.1L24.6 13.9L23.7 16L24.6 18.1L23.1 19.9L23.4 22.2L21.5 23.5L21.1 25.8L18.9 26.5L17.9 28.6L15.6 28.3L14 30L12.4 28.3L10.1 28.6L9.1 26.5L6.9 25.8L6.5 23.5L4.6 22.2L4.9 19.9L3.4 18.1L4.3 16L3.4 13.9L4.9 12.1L4.6 9.8L6.5 8.5L6.9 6.2L9.1 5.5L10.1 3.4L12.4 3.7L14 2Z" stroke="currentColor" stroke-width="1.3" fill="none"/>
+                        <circle cx="14" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+                        <path d="M15.5 13V10.8A1.3 1.3 0 0 0 14.2 9.5L12 13.5V19H17.8A1.3 1.3 0 0 0 19 17.9L19.8 13.9A1.3 1.3 0 0 0 18.5 12.5H15.5Z M12 19H10V13.5H12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                      </svg>
+                    {%- when 'ghee' -%}
+                      <!-- Clay Matka / Ghee Jar with Cloth Cover & Ladle -->
+                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6.5C9 5 11 4.5 14 4.5C17 4.5 19 5 19 6.5C19 7.5 18 8 17.5 8.5C16.2 9 15.2 9.5 14 9.5C12.8 9.5 11.8 9 10.5 8.5C10 8 9 7.5 9 6.5Z" stroke="currentColor" stroke-width="1.3" fill="none"/>
+                        <path d="M9.8 8.8H18.2 M10.8 8.8L9 11 M11.8 8.8L11.2 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M9.8 9.5C7.5 11.8 7 15 7 17.8C7 21.5 9.8 24.2 14 24.2C18.2 24.2 21 21.5 21 17.8C21 15 20.5 11.8 18.2 9.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
+                        <path d="M6 15L4 22.5 M4.5 22C3.6 22 3.2 22.8 4 23.8C4.8 24.8 5.6 24.2 5.6 23.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                      </svg>
+                    {%- when 'sweets' -%}
+                      <!-- Sweets Tray / Barfi Icon -->
+                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 19H24 M6 19V21H22V19 M8 21V23 M20 21V23" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.5 12L11.8 9.5L14.1 12L11.8 14.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                        <path d="M14.1 12L16.4 9.5L18.7 12L16.4 14.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                        <path d="M9.5 16.5L11.8 14L14.1 16.5L11.8 19Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                        <path d="M14.1 16.5L16.4 14L18.7 16.5L16.4 19Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                      </svg>
+                    {%- when 'oils' -%}
+                      <!-- Solid Drop with Crescent Shine Highlight -->
+                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 4C14 4 7.2 11.5 7.2 17C7.2 20.8 10.2 24 14 24C17.8 24 20.8 20.8 20.8 17C20.8 11.5 14 4 14 4Z" fill="currentColor"/>
+                        <path d="M15.5 12.5C16.8 14.2 17.2 16 16.8 17.8" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    {%- when 'honey' -%}
+                      <!-- Honey Jar Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3h8M9 3v3h6V3M7 6h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6z"></path>
+                        <path d="M10 10q2 2 4 0t-4 0 M10 14q2 2 4 0t-4 0"></path>
+                      </svg>
+                    {%- when 'nuts' -%}
+                      <!-- Dry Fruits / Nuts Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3C7 3 3 7 3 12c0 3.5 2 6.5 5 8l1-3.5C7.5 15 7 13.5 7 12c0-3 2-5 5-5s5 2 5 5c0 1.5-.5 3-2 4.5L16 20c3-1.5 5-4.5 5-8 0-5-4-9-9-9z"></path>
+                      </svg>
+                    {%- when 'spices' -%}
+                      <!-- Spices Mortar Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11c0 5 3.5 9 8 9s8-4 8-9H4zM2 11h20M14 4l-4 7"></path>
+                      </svg>
+                    {%- when 'organic' -%}
+                      <!-- Organic Leaf Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A9 9 0 0 0 20 11V4h-7a9 9 0 0 0-9 9c0 3.5 2 6.5 5 7.5L11 20zM11 20v-9M11 11c3 0 6 3 6 6"></path>
+                      </svg>
+                    {%- else -%}
+                      <!-- Default Star Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                  {%- endcase -%}
+                {%- endif -%}
+              </span>
+
+              <!-- Tab Label -->
+              <span>{{ block.settings.title | default: 'Category' }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <!-- Tab Content Panes -->
+    {%- for block in section.blocks -%}
+      {%- assign collection = collections[block.settings.collection] -%}
+      {%- assign limit = section.settings.limit | default: 4 -%}
+
+      <div class="featured-tab-pane-{{ section.id }} {% if forloop.first %}active{% endif %}" 
+           id="tab-pane-{{ section.id }}-{{ block.id }}">
+        
+        <div class="featured-tabs-grid-{{ section.id }}">
+          {%- if collection != blank and collection.products_count > 0 -%}
+            {%- for product in collection.products limit: limit -%}
+              {%- render 'product-card', product: product -%}
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Fallback / Demo Products if no collection is linked yet -->
+            {%- assign all_products = collections.all.products -%}
+            {%- if all_products.size > 0 -%}
+              {%- for product in all_products limit: limit -%}
+                {%- render 'product-card', product: product -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for i in (1..limit) -%}
+                {%- render 'product-grid-blank' -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+      </div>
+    {%- endfor -%}
+
+    <!-- Section View More Button -->
+    {%- if section.settings.show_button -%}
+      <div class="featured-tabs-footer-{{ section.id }}">
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" 
+           class="featured-tabs-btn-more-{{ section.id }}">
+          {{ section.settings.button_text | default: 'View More' }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initCategoryTabs{{ section.id | replace: '-', '_' }}() {
+      var sectionContainer = document.querySelector('.featured-tabs-section-{{ section.id }}');
+      if (!sectionContainer) return;
+
+      var tabButtons = sectionContainer.querySelectorAll('.featured-tab-btn-{{ section.id }}');
+      var tabPanes = sectionContainer.querySelectorAll('.featured-tab-pane-{{ section.id }}');
+
+      tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          var targetId = this.getAttribute('data-tab-target');
+          if (!targetId) return;
+
+          tabButtons.forEach(function(b) { b.classList.remove('active'); });
+          tabPanes.forEach(function(p) { p.classList.remove('active'); });
+
+          this.classList.add('active');
+          var activePane = sectionContainer.querySelector(targetId);
+          if (activePane) {
+            activePane.classList.add('active');
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCategoryTabs{{ section.id | replace: '-', '_' }});
+    } else {
+      initCategoryTabs{{ section.id | replace: '-', '_' }}();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Featured Category Tabs",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Shop By Categories"
+    },
+    {
+      "type": "select",
+      "id": "container_width",
+      "label": "Container Width",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "container-fluid", "label": "Full Width (Container Fluid)" }
+      ],
+      "default": "container-fluid"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Products per row (Desktop)",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products limit per category",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF6EE"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#002B20"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subheading Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Tab Active & Button Accent Color",
+      "default": "#004D3A"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show View More Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "View More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile Padding Top/Bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_tab",
+      "name": "Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab Title",
+          "default": "Bestseller"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "select",
+          "id": "preset_icon",
+          "label": "Preset Icon",
+          "options": [
+            { "value": "bestseller", "label": "Thumbs Up (Bestseller)" },
+            { "value": "ghee", "label": "Ghee Pot / Jar" },
+            { "value": "sweets", "label": "Healthy Sweets" },
+            { "value": "oils", "label": "Oil Drop" },
+            { "value": "honey", "label": "Honey Jar" },
+            { "value": "nuts", "label": "Dry Fruits / Nuts" },
+            { "value": "spices", "label": "Spices" },
+            { "value": "organic", "label": "Organic Leaf" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "bestseller"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Custom Icon Image (Optional)"
+        },
+        {
+          "type": "html",
+          "id": "custom_svg",
+          "label": "Custom SVG Code (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Category Tabs",
+      "blocks": [
+        {
+          "type": "category_tab",
+          "settings": {
+            "title": "Bestseller",
+            "preset_icon": "bestseller"
+          }
+        },
+        {
+          "type": "category_tab",
+          "settings": {
+            "title": "Ghee",
+            "preset_icon": "ghee"
+          }
+        },
+        {
+          "type": "category_tab",
+          "settings": {
+            "title": "Healthy Sweets",
+            "preset_icon": "sweets"
+          }
+        },
+        {
+          "type": "category_tab",
+          "settings": {
+            "title": "Oils",
+            "preset_icon": "oils"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

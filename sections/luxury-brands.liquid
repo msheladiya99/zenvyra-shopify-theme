@@ -1,0 +1,118 @@
+<!-- sections/luxury-brands.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+<section class="lh-brands-section" id="Brands-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="lh-container">
+    <h2 class="lh-brands-title">{{ section.settings.heading | default: 'BRANDS THAT WE CARRY' }}</h2>
+    <div class="lh-brands-slider-wrap">
+      <div class="lh-brands-row">
+        <div class="lh-brand-item"><span class="lh-brand-text">blush</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">GALAKU</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">SVAKOM</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">leten</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">Satisfyer</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">LELO</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">FLESHLIGHT</span></div>
+        <div class="lh-brand-item"><span class="lh-brand-text">TENGA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lh-brands-section {
+    background-color: #121218;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .lh-brands-title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 24px 0;
+  }
+  .lh-brands-slider-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 0;
+  }
+  .lh-brands-slider-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .lh-brands-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+    min-width: max-content;
+    margin: 0 auto;
+  }
+  .lh-brand-item {
+    opacity: 0.6;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+  }
+  .lh-brand-item:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  .lh-brand-text {
+    color: #E2E2EC;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-family: var(--g-font-1), serif;
+  }
+  @media (max-width: 991px) {
+    .lh-brands-row {
+      justify-content: flex-start;
+      padding: 0 16px;
+      gap: 26px;
+    }
+    .lh-brand-text {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 767px) {
+    .lh-brands-section {
+      padding: 24px 0;
+    }
+    .lh-brands-title {
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .lh-brands-row {
+      gap: 22px;
+      padding: 0 14px;
+    }
+    .lh-brand-text {
+      font-size: 16px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Brands That We Carry",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BRANDS THAT WE CARRY"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brands That We Carry"
+    }
+  ]
+}
+{% endschema %}

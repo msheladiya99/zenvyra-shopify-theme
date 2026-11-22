@@ -1,0 +1,81 @@
+{%- liquid
+  assign featured_collection = block.settings.featured_collection
+  assign collection_list = block.settings.collection_list
+  assign columns = block.settings.columns
+  assign image = block.settings.image
+  
+  case columns
+    when 3
+      assign col_class = 'col-lg-4'
+    when 4
+      assign col_class = 'col-lg-3'
+    else
+      assign col_class = 'col-lg-3'
+  endcase
+
+  assign featured_image = image | default: featured_collection.image | default: featured_collection.products.first.featured_image
+-%}
+
+<div class="container">
+  <div class="row">
+    {%- if featured_collection != blank -%}
+      <div class="col-lg-3">
+        <a href="{{ featured_collection.url }}" class="d-block text-decoration-none">
+          <div class="mb-3">
+            {%- if featured_image != blank -%}
+              <img 
+                src="{{ featured_image | image_url: width: 400 }}" 
+                alt="{{ featured_collection.title | escape }}" 
+                loading="lazy" 
+                width="{{ featured_image.width }}"
+                height="{{ featured_image.height }}"
+                class="img-fluid"
+                style="aspect-ratio: 1/1; object-fit: cover;"
+              >
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg img-fluid' }}
+            {%- endif -%}
+          </div>
+          <h5 class="h6 font-weight-bold text-dark">{{ featured_collection.title }}</h5>
+        </a>
+      </div>
+    {%- endif -%}
+
+    <div class="{% if featured_collection != blank %}col-lg-9{% else %}col-12{% endif %}">
+      <div class="row">
+        {%- for collection in collection_list -%}
+          <div class="{{ col_class }} mb-4">
+            <a href="{{ collection.url }}" class="d-block text-decoration-none text-center">
+              <div class="mb-2">
+                {%- if collection.image != blank -%}
+                  <img 
+                    src="{{ collection.image | image_url: width: 300 }}" 
+                    alt="{{ collection.title | escape }}" 
+                    loading="lazy"
+                    width="{{ collection.image.width }}"
+                    height="{{ collection.image.height }}"
+                    class="img-fluid rounded-circle"
+                    style="aspect-ratio: 1/1; object-fit: cover;"
+                  >
+                {%- elsif collection.products.first.featured_image != blank -%}
+                   <img 
+                    src="{{ collection.products.first.featured_image | image_url: width: 300 }}" 
+                    alt="{{ collection.title | escape }}" 
+                    loading="lazy"
+                    width="{{ collection.products.first.featured_image.width }}"
+                    height="{{ collection.products.first.featured_image.height }}"
+                    class="img-fluid rounded-circle"
+                    style="aspect-ratio: 1/1; object-fit: cover;"
+                  >
+                {%- else -%}
+                  {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg img-fluid rounded-circle' }}
+                {%- endif -%}
+              </div>
+              <span class="text-body">{{ collection.title }}</span>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>

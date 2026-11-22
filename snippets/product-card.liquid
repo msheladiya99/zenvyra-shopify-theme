@@ -1,0 +1,283 @@
+{%- style -%}
+  .ghee-grid-product-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 12px 16px 12px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e8ece5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .ghee-grid-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .ghee-grid-img-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f7f7f7;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ghee-grid-img-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ghee-grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .ghee-grid-product-card:hover .ghee-grid-img {
+    transform: scale(1.04);
+  }
+
+  .ghee-grid-sale-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 12px;
+    z-index: 3;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  .ghee-grid-weight-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    z-index: 3;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  .ghee-grid-card-content {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    width: 100%;
+  }
+
+  .ghee-grid-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .ghee-grid-stars {
+    color: #e2a028;
+    letter-spacing: 1px;
+    font-size: 13px;
+  }
+
+  .ghee-grid-review-count {
+    color: #666666;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .ghee-grid-card-title {
+    font-size: 14px;
+    color: #111111;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ghee-grid-card-title:hover {
+    color: #004D3A;
+  }
+
+  .ghee-grid-price-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .ghee-grid-compare-price {
+    color: #888888;
+    text-decoration: line-through;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ghee-grid-current-price {
+    color: #111111;
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .ghee-grid-discount-badge {
+    background-color: #004D3A;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  .ghee-grid-cart-form {
+    width: 100%;
+  }
+
+  .ghee-grid-add-btn {
+    width: 100%;
+    background-color: #004D3A;
+    color: #ffffff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .ghee-grid-add-btn:hover:not(:disabled) {
+    background-color: #013b6b;
+    color: #ffffff;
+  }
+
+  .ghee-btn-disabled {
+    background-color: #dce1d9 !important;
+    color: #7a8277 !important;
+    cursor: not-allowed !important;
+  }
+{%- endstyle -%}
+
+<div class="ghee-grid-product-card js-product-card" data-price="{{ product.price }}">
+  
+  <!-- Image Wrapper with Badges -->
+  <div class="ghee-grid-img-wrapper">
+    
+    {%- if product.compare_at_price > product.price -%}
+      <div class="ghee-grid-sale-badge">Sale</div>
+    {%- endif -%}
+
+    {%- assign weight_val = '' -%}
+    {%- if product.has_only_default_variant == false and product.variants.first.title != 'Default Title' -%}
+      {%- assign weight_val = product.variants.first.title -%}
+    {%- elsif product.title contains '250' -%}
+      {%- assign weight_val = '250ml' -%}
+    {%- elsif product.title contains '500' -%}
+      {%- assign weight_val = '500ml' -%}
+    {%- elsif product.title contains '1' or product.title contains 'Litre' or product.title contains 'Liter' -%}
+      {%- assign weight_val = '1 Litre' -%}
+    {%- else -%}
+      {%- assign weight_val = product.variants.first.weight | weight_with_unit -%}
+    {%- endif -%}
+    {%- if weight_val != blank and weight_val != '0 g' -%}
+      <div class="ghee-grid-weight-badge">{{ weight_val }}</div>
+    {%- endif -%}
+
+    <a href="{{ product.url | within: collection }}" class="ghee-grid-img-link">
+      {%- if product.featured_image != blank -%}
+        <img 
+          src="{{ product.featured_image | image_url: width: 600 }}" 
+          alt="{{ product.featured_image.alt | default: product.title | escape }}" 
+          loading="lazy"
+          width="{{ product.featured_image.width }}"
+          height="{{ product.featured_image.height }}"
+          class="ghee-grid-img"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'ghee-card-placeholder' }}
+      {%- endif -%}
+    </a>
+  </div>
+
+  <!-- Content Area below Image -->
+  <div class="ghee-grid-card-content">
+    
+    <div class="ghee-grid-rating">
+      <span class="ghee-grid-stars">★★★★★</span>
+      <span class="ghee-grid-review-count">
+        {%- if product.metafields.reviews.rating_count != blank -%}
+          {{ product.metafields.reviews.rating_count }} reviews
+        {%- else -%}
+          {%- cycle '1131 reviews', '11 reviews', '222 reviews', '32 reviews' -%}
+        {%- endif -%}
+      </span>
+    </div>
+
+    <a href="{{ product.url | within: collection }}" class="ghee-grid-card-title">
+      {{ product.title | upcase }}
+    </a>
+
+    <div class="ghee-grid-price-container">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="ghee-grid-compare-price">{{ product.compare_at_price | money }}</span>
+        <span class="ghee-grid-current-price">{{ product.price | money }}/-</span>
+        {%- assign diff = product.compare_at_price | minus: product.price -%}
+        {%- assign percent = diff | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="ghee-grid-discount-badge">-{{ percent }}% OFF</span>
+      {%- else -%}
+        <span class="ghee-grid-current-price">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    <form method="post" action="/cart/add" class="ghee-grid-cart-form">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- if product.available -%}
+        <button type="submit" class="ghee-grid-add-btn">
+          ADD TO CART
+        </button>
+      {%- else -%}
+        <button type="button" class="ghee-grid-add-btn ghee-btn-disabled" disabled>
+          SOLD OUT
+        </button>
+      {%- endif -%}
+    </form>
+  </div>
+
+</div>

@@ -1,0 +1,571 @@
+<!-- faq-accordion.liquid -->
+<style>
+  .customstyle{{ section.id }} { 
+    position: relative;
+    z-index: {{ section.settings.zindex | default: 1 }};
+    background-color: {{ section.settings.bgsection | default: '#FAF7F2' }} !important;
+    padding-top: {{ section.settings.padding_top | default: 60 }}px !important;
+    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px !important;
+    background-position: {{ section.settings.e_pos | default: 'center center' }} !important;
+    background-repeat: {{ section.settings.e_repeat | default: 'no-repeat' }} !important;
+    background-size: {{ section.settings.e_size | default: 'cover' }} !important;
+  }
+
+  /* FAQ Title - Centered */
+  .faq-column-title-{{ section.id }} {
+    font-size: {{ section.settings.heading_size_px | default: 36 }}px;
+    font-weight: 800;
+    color: {{ section.settings.heading_color | default: '#23401E' }} !important;
+    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
+    margin-bottom: 8px;
+    margin-top: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: {{ section.settings.align_heading | default: 'center' }} !important;
+  }
+
+  .faq-accent-line-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+  }
+
+  .faq-accent-line-{{ section.id }}::before,
+  .faq-accent-line-{{ section.id }}::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, {{ section.settings.heading_color | default: '#23401E' }});
+  }
+  .faq-accent-line-{{ section.id }}::after {
+    background: linear-gradient(90deg, {{ section.settings.heading_color | default: '#23401E' }}, transparent);
+  }
+
+  .faq-leaf-icon {
+    width: 26px;
+    height: 15px;
+    fill: {{ section.settings.heading_color | default: '#23401E' }};
+  }
+
+  /* Accordion Wrapper Container */
+  .accordion-wrapper-{{ section.id }} {
+    width: 100%;
+  }
+
+  /* Pill-shaped Accordion Card */
+  .card-faqs-item-{{ section.id }} {
+    background-color: {{ section.settings.card_bg | default: '#546445' }} !important;
+    border-radius: {{ section.settings.card_radius | default: 12 }}px !important;
+    margin-bottom: 14px !important;
+    border: none !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+
+  .card-faqs-item-{{ section.id }}:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+  }
+
+  .card-faqs-heading-{{ section.id }} {
+    cursor: pointer;
+    position: relative;
+    padding: {{ section.settings.card_padding_v | default: 18 }}px {{ section.settings.card_padding_h | default: 24 }}px !important;
+  }
+
+  .faq-heading-{{ section.id }} {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    color: {{ section.settings.card_title_color | default: '#FFFFFF' }} !important;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    text-decoration: none !important;
+    margin: 0 !important;
+  }
+
+  .faq-title-text-{{ section.id }} {
+    flex: 1;
+    padding-right: 15px;
+    color: {{ section.settings.card_title_color | default: '#FFFFFF' }} !important;
+  }
+
+  .faq-icon-{{ section.id }} {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px;
+    height: 26px;
+    font-size: 22px;
+    font-weight: 700;
+    color: {{ section.settings.card_title_color | default: '#FFFFFF' }} !important;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .faq-heading-{{ section.id }}.collapsed .faq-icon-{{ section.id }} {
+    transform: rotate(0deg);
+  }
+
+  .faq-heading-{{ section.id }}:not(.collapsed) .faq-icon-{{ section.id }} {
+    transform: rotate(45deg);
+  }
+
+  .card-faqs-item-{{ section.id }} .card-body {
+    padding-left: {{ section.settings.card_padding_h | default: 24 }}px !important;
+    padding-right: {{ section.settings.card_padding_h | default: 24 }}px !important;
+    padding-bottom: {{ section.settings.card_padding_v | default: 18 }}px !important;
+    padding-top: 0 !important;
+    color: {{ section.settings.card_text_color | default: '#F4EFE6' }} !important;
+    font-size: 15px;
+    line-height: 1.6;
+    border-top: none !important;
+  }
+
+  .card-faqs-item-{{ section.id }} .card-body,
+  .card-faqs-item-{{ section.id }} .card-body p,
+  .card-faqs-item-{{ section.id }} .card-body span,
+  .card-faqs-item-{{ section.id }} .card-body div,
+  .card-faqs-item-{{ section.id }} .card-body li {
+    color: {{ section.settings.card_text_color | default: '#F4EFE6' }} !important;
+    margin-bottom: 0;
+  }
+
+  /* Mobile Reordering: Image First (Top), FAQ Second (Bottom) on Mobile (<768px) */
+  @media (max-width: 767px) {
+    .faq-row-grid-{{ section.id }} {
+      display: flex !important;
+      flex-direction: column-reverse !important;
+    }
+
+    .faq-row-grid-{{ section.id }} > div {
+      width: 100% !important;
+    }
+
+    .faq-column-title-{{ section.id }} {
+      font-size: clamp(24px, 6vw, 32px);
+      margin-bottom: 20px;
+    }
+
+    .card-faqs-heading-{{ section.id }} {
+      padding: 14px 18px !important;
+    }
+
+    .card-faqs-item-{{ section.id }} .card-body {
+      padding-left: 18px !important;
+      padding-right: 18px !important;
+      padding-bottom: 14px !important;
+    }
+  }
+</style>
+
+<section class="customstyle{{ section.id }} lazyload" 
+  data-aos="{{ section.settings.animation }}"  
+  data-bgset="{% render 'bgset', image: section.settings.image_bg %}"
+  data-sizes="auto"
+  data-parent-fit="cover" 
+>
+  <div class="{{ section.settings.setwidth }}">
+
+    <div class="row faq-row-grid-{{ section.id }} {% if section.settings.e_reverse %} flex-row-reverse {% endif %} align-items-center justify-content-center">
+      {%- if section.settings.e_small == true -%}
+        <div class="col-lg-10">
+          <div class="row faq-row-grid-{{ section.id }} {% if section.settings.e_reverse %} flex-row-reverse {% endif %} align-items-center">
+      {%- endif -%}
+
+        <!-- Column 1: FAQ Accordion Cards & Title -->
+        <div class="{% if section.settings.e_right == false %} col-md-12 {% else %}col-md-6 {% endif %} col-12" data-aos="{{ section.settings.animation }}" data-aos-duration="500">
+          
+          {%- if section.settings.title != blank -%}
+            <h2 class="faq-column-title-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+          {%- endif -%}
+          
+          {%- if section.settings.left_html != blank -%}
+            <div class="mb-4 {% if section.settings.e_reverse %} pl-lg-4 {% else %} pr-lg-4 {% endif %}">
+              {{ section.settings.left_html }}
+            </div>
+          {%- endif -%}
+
+          <div class="faq-accent-line-{{ section.id }}">
+            <svg class="faq-leaf-icon" viewBox="0 0 32 18" fill="none">
+              <path d="M16 0C16 0 11 6 3 6C1.5 6 0 6.5 0 8C0 9.5 1.5 10 3 10C11 10 16 16 16 16C16 16 21 10 29 10C30.5 10 32 9.5 32 8C32 6.5 30.5 6 29 6C21 6 16 0 16 0Z" />
+            </svg>
+          </div>
+
+          {%- if section.blocks.size > 0 -%}
+            <div id="accordion-faqs-{{ section.id }}" class="accordion-wrapper-{{ section.id }} {% if section.settings.e_right %} {% if section.settings.e_reverse %} pl-lg-4 {% else %} pr-lg-4 {% endif %} {% endif %} mb-5 mb-lg-0">
+              {%- for block in section.blocks -%}
+                <div class="card-faqs-item-{{ section.id }}" {{ block.shopify_attributes }}>
+                  <div class="card-faqs-heading-{{ section.id }}" data-toggle="collapse" data-target="#faq-{{ block.id }}" aria-expanded="{%- if forloop.first == true and section.settings.e_first_open -%} true {%- else -%} false {%- endif -%}" aria-controls="faq-{{ block.id }}">
+                    <h4 class="mb-0">
+                      <span class="faq-heading-{{ section.id }} {% if forloop.first == true and section.settings.e_first_open %}{% else %}collapsed{% endif %}">
+                        <span class="faq-title-text-{{ section.id }}">{{ block.settings.faq_title | escape }}</span>
+                        <span class="faq-icon-{{ section.id }}">+</span>
+                      </span>
+                    </h4>
+                  </div>
+                  <div id="faq-{{ block.id }}" class="collapse {% if forloop.first == true and section.settings.e_first_open %}show{% endif %}" data-parent="#accordion-faqs-{{ section.id }}">
+                    <div class="card-body">
+                      {{ block.settings.faq_des }}
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+        </div>
+
+        <!-- Column 2: Illustration Image -->
+        {% if section.settings.e_right %}
+          <div class="col-12 col-md-6 text-center mb-4 mb-md-0" data-aos="{{ section.settings.animation }}" data-aos-duration="800">
+            {%- if section.settings.image_right == blank -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- else -%}
+              <div class="position-relative d-inline-block w-100">
+                <div class="image-content__image-wrapper" style="padding-top:{{ 1 | divided_by: section.settings.image_right.aspect_ratio | times: 100 }}%;">
+                  {% assign img_url = section.settings.image_right | image_url: width: 1 | replace: 'width=1', 'width={width}' %}
+                  <img class="image-content__image lazyload"
+                    src="{{ section.settings.image_right | image_url: width: 1, height: 1 }}"
+                    data-src="{{ img_url }}"
+                    data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728]"
+                    data-aspectratio="{{ section.settings.image_right.aspect_ratio }}"
+                    data-sizes="auto"
+                    loading="lazy"
+                    width="{{ section.settings.image_right.width }}"
+                    height="{{ section.settings.image_right.height }}"
+                    alt="{{ section.settings.image_right.title | default: 'FAQ Illustration' }}">
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      {%- if section.settings.e_small -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size == 0 -%}
+      {%- render 'no-blocks' -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Faqs Accordion",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "animation",
+      "options": [
+        { "value": "", "label": "None" },
+        { "value": "fade", "label": "Fade" },
+        { "value": "fade-up", "label": "Fade Up" },
+        { "value": "fade-down", "label": "Fade Down" },
+        { "value": "fade-left", "label": "Fade Left" },
+        { "value": "fade-right", "label": "Fade Right" }
+      ],
+      "label": "Select Animation"
+    },
+    {
+      "type": "select",
+      "id": "setwidth",
+      "label": "Full Width",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Box" },
+        { "value": "container-fluid", "label": "Container Fluid" },
+        { "value": "full", "label": "Full" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Title & Alignment"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "FAQ's"
+    },
+    {
+      "type": "select",
+      "id": "align_heading",
+      "label": "Title Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Title Color",
+      "default": "#23401E"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_px",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Font Size",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Accordion Card Color & Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Accordion Card Background Color",
+      "default": "#546445"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Question Title & Icon Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Answer Text Color",
+      "default": "#F4EFE6"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_padding_v",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Top/Bottom Internal Padding",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_padding_h",
+      "min": 12,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Left/Right Internal Padding",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "e_first_open",
+      "label": "Enable First Open",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section Background & Padding"
+    },
+    {
+      "type": "color",
+      "id": "bgsection",
+      "label": "Background Section Color",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_bg",
+      "label": "Background image"
+    },
+    {
+      "type": "select",
+      "id": "e_size",
+      "label": "Background Size",
+      "default": "cover",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "cover", "label": "Cover" },
+        { "value": "contain", "label": "Contain" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "e_repeat",
+      "label": "Background Repeat",
+      "default": "no-repeat",
+      "options": [
+        { "value": "no-repeat", "label": "No-repeat" },
+        { "value": "repeat", "label": "Repeat" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "e_pos",
+      "label": "Background Position",
+      "default": "center center",
+      "options": [
+        { "value": "center center", "label": "Center" },
+        { "value": "top center", "label": "Top Center" },
+        { "value": "bottom center", "label": "Bottom Center" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "m_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "m_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Block Right / Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "e_right",
+      "label": "Enable Right Image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "e_reverse",
+      "label": "Reverse Columns (Image Left, FAQ Right)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "e_small",
+      "label": "Enable Compact Layout Container",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Block Left HTML"
+    },
+    {
+      "type": "textarea",
+      "id": "left_html",
+      "label": "Block left HTML"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Faq Item",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "faq_title",
+          "label": "Faq Question Title",
+          "default": "What is A2 Ghee and how is it different from regular ghee?"
+        },
+        {
+          "type": "richtext",
+          "id": "faq_des",
+          "label": "Faq Answer Description",
+          "default": "<p>A2 Ghee is hand-churned using traditional bilona methods from pure A2 milk of Gir cows, rich in A2 beta-casein proteins and nutrients.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faqs Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What is A2 Ghee and how is it different from regular ghee?"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What is Desi Cow Bilona Ghee?"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "faq_title": "Why is Buffalo Bilona Ghee considered a good choice?"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What are the benefits of using Kachi Ghani Black Mustard Oil?"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What are the health benefits of A2 Ghee?"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+  

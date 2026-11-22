@@ -1,0 +1,291 @@
+<!-- productOption.liquid -->
+
+{%- style -%}
+  .ghee-variant-card-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    width: 100%;
+  }
+
+  .ghee-variant-card-item {
+    position: relative;
+    max-width: 100%;
+    min-width: 170px;
+  }
+
+  .ghee-variant-card-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .ghee-variant-card-label {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    border: 2px solid #E2E8F0;
+    background-color: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin: 0;
+  }
+
+  .ghee-variant-card-header {
+    background-color: #F1F5F9;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 14px;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .ghee-variant-card-body {
+    background-color: #ffffff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .ghee-variant-card-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ghee-variant-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .ghee-variant-compare {
+    font-size: 13px;
+    color: #94A3B8;
+    text-decoration: line-through;
+  }
+
+  .ghee-variant-card-badge {
+    background-color: #94A3B8;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 16px;
+    white-space: nowrap;
+  }
+
+  /* Active / Selected State with #004D3A Color Accent */
+  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label,
+  .ghee-variant-card-item.active .ghee-variant-card-label {
+    border-color: #004D3A !important;
+    box-shadow: 0 4px 14px rgba(0, 77, 58, 0.18);
+  }
+
+  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-card-header,
+  .ghee-variant-card-item.active .ghee-variant-card-header {
+    background-color: #004D3A !important;
+    color: #ffffff !important;
+  }
+
+  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-card-badge,
+  .ghee-variant-card-item.active .ghee-variant-card-badge {
+    background-color: #004D3A !important;
+    color: #ffffff !important;
+  }
+
+  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-price,
+  .ghee-variant-card-item.active .ghee-variant-price {
+    color: #004D3A !important;
+  }
+
+  @media (max-width: 575px) {
+    .ghee-variant-card-item {
+      flex: 1 1 calc(50% - 6px);
+      min-width: 140px;
+    }
+    .ghee-variant-card-header {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+    .ghee-variant-card-body {
+      padding: 8px 10px;
+    }
+    .ghee-variant-price {
+      font-size: 14.5px;
+    }
+    .ghee-variant-compare {
+      font-size: 12px;
+    }
+    .ghee-variant-card-badge {
+      font-size: 10.5px;
+      padding: 2px 8px;
+    }
+  }
+
+  /* Standard Button Swatch Styling with #004D3A Accent */
+  .single-option-radio label {
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    padding: 8px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .single-option-radio input[type="radio"]:checked + label {
+    border-color: #004D3A !important;
+    background-color: #004D3A !important;
+    color: #ffffff !important;
+  }
+{%- endstyle -%}
+
+{%- if product_selector == 'card' -%}
+  <div class="ghee-variant-card-container">
+    {%- for value in option.values -%}
+      {%- liquid
+        assign variant_label_state = true 
+        if product.options.size == 1 
+          unless product.variants[forloop.index0].available 
+            assign variant_label_state = false 
+          endunless 
+        endif 
+
+        assign option_index = loop
+        assign current_v = nil
+        for variant in product.variants
+          assign vOption = 'option' | append: option_index 
+          if value == variant[vOption] 
+            assign current_v = variant 
+            break 
+          endif 
+        endfor 
+
+        if current_v == nil
+          assign current_v = product.variants[forloop.index0]
+        endif
+
+        assign v_price = current_v.price
+        assign v_compare = current_v.compare_at_price
+        assign is_on_sale = false
+        if v_compare > v_price
+          assign is_on_sale = true
+          assign discount_amt = v_compare | minus: v_price | times: 100 | divided_by: v_compare
+        endif
+      -%}
+
+      <div class="ghee-variant-card-item {% if option.selected_value == value %}active{% endif %} {% unless variant_label_state %}disabled{% endunless %}">
+        <input type="radio"
+               {% if option.selected_value == value -%} checked="checked"{%- endif %}
+               {% unless variant_label_state -%} disabled="disabled"{%- endunless %}
+               value="{{ value | escape }}"
+               data-index="option{{ option_index }}"
+               name="{{ option.name | handleize }}"
+               class="single-option-selector-{{ section.id }} single-option-selector__radio{% unless variant_label_state %} disabled{% endunless %}"
+               id="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}">
+
+        <label for="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}" class="ghee-variant-card-label">
+          <!-- Top Header Bar -->
+          <div class="ghee-variant-card-header">
+            {{ value | escape }}
+          </div>
+
+          <!-- Bottom Details Bar -->
+          <div class="ghee-variant-card-body">
+            <div class="ghee-variant-card-prices">
+              <span class="ghee-variant-price">{{ v_price | money }}</span>
+              {%- if is_on_sale -%}
+                <s class="ghee-variant-compare">{{ v_compare | money }}</s>
+              {%- endif -%}
+            </div>
+
+            {%- if is_on_sale -%}
+              <div class="ghee-variant-card-badge">
+                {{ discount_amt }}% Off
+              </div>
+            {%- endif -%}
+          </div>
+        </label>
+      </div>
+    {%- endfor -%}
+  </div>
+
+{%- elsif product_selector == 'radio' -%}
+  {%- liquid
+    assign isColor = false
+    assign optionName = option.name | handleize
+    assign option_index = loop
+  -%}
+  {%- if optionName contains 'colo' -%}
+    {%- assign isColor = true -%}
+  {%- endif -%}
+  <fieldset class="single-option-radio {% if isColor %} {% if siblings_collection != blank and enable_sibling %} d-none {% endif %} single-color {{ size_color }} {% if color_circle %}round-color {% else %} square-color {% endif %} {% endif %} "
+            name="{{ option.name | handleize }}"
+            id="ProductSelect-option-{{ optionName }}-{{ forloop.index0 }}">
+    
+    {%- for value in option.values -%}
+      {%- liquid
+        assign variant_label_state = true 
+        if product.options.size == 1 
+          unless product.variants[forloop.index0].available 
+            assign variant_label_state = false 
+          endunless 
+        endif 
+        for variant in product.variants
+          assign vOption = 'option' | append: option_index 
+          if value == variant[vOption] 
+            assign currenVariant = variant 
+            break 
+          endif 
+        endfor 
+        assign hasImage = false 
+        if isColor and currenVariant.image 
+          assign hasImage = true 
+        endif 
+      -%}
+
+      <input type="radio"
+            {% if option.selected_value == value -%} checked="checked"{%- endif %}
+            {% unless variant_label_state -%} disabled="disabled"{%- endunless %}
+             value="{{ value | escape }}"
+             data-index="option{{ option_index }}"
+             name="{{ option.name | handleize }}"
+             class="single-option-selector-{{ section.id }} single-option-selector__radio{% unless variant_label_state %} disabled{% endunless %}"
+             id="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}">
+        <label {% if hasImage %} title="{{ value | escape }}" 
+        {%- if sw_color_product -%} 
+        class="st-color-{{ value | escape | handle }} st-tooltip-top"
+        style="background-color:{{ value | escape | handle }};"
+        {% else %} 
+        style="background-image:url({{ currenVariant.image.src | image_url: width: 100 }})" 
+        {% endif %}{% endif %}
+              for="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}"{% unless variant_label_state %} class="disabled"{% endunless %}>
+          {%- unless hasImage -%}{{ value | escape }}{%- endunless -%}
+            <span class="st-tooltip__content">{{ value | escape }}</span>
+        </label>
+    {%- endfor -%}
+  </fieldset>
+
+{%- else -%}
+  <select class="single-option-selector single-option-selector-{{ section.id }} product-form__input"
+          id="SingleOptionSelector-{{ forloop.index0 }}"
+          data-name="{{ option.name }}"
+          data-index="option{{ loop }}">
+    {%- for value in option.values -%}
+      <option value="{{ value | escape }}"{% if option.selected_value == value %} selected="selected"{% endif %}>{{ value }}</option>
+    {%- endfor -%}
+  </select>
+{%- endif -%}

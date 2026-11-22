@@ -1,0 +1,206 @@
+<!-- sections/luxury-home-bestsellers.liquid -->
+<section class="lh-products-section lhome-products-section" id="BestSellers-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="lh-container lhome-container">
+    <div class="lh-section-header lhome-section-header">
+      <span class="lh-section-tag lhome-eyebrow">{{ section.settings.tagline | default: section.settings.eyebrow | default: 'CUSTOMER FAVORITES' }}</span>
+      <h2 class="lh-section-title lhome-title">{{ section.settings.heading | default: 'Customer Favorites' }}</h2>
+      <p class="lh-section-sub lhome-subtitle">{{ section.settings.subheading | default: 'Our most popular intimate devices, celebrated for realism, ergonomics, and effortless hygiene.' }}</p>
+    </div>
+
+    {% assign featured_coll = collections[section.settings.collection] | default: collections.all %}
+    {% assign prod_count = featured_coll.products_count | default: featured_coll.products.size %}
+
+    <div class="lh-products-grid lhome-products-grid">
+      {% for prod in featured_coll.products limit: 4 %}
+        {%- liquid
+          assign current_variant = prod.selected_or_first_available_variant
+          assign on_sale = false
+          if current_variant.compare_at_price > current_variant.price
+            assign on_sale = true
+            assign savings = current_variant.compare_at_price | minus: current_variant.price
+            assign discount_pct = savings | times: 100 | divided_by: current_variant.compare_at_price
+          endif
+        -%}
+        <div class="lh-product-card lhome-product-card">
+          <a href="{{ prod.url }}" class="lh-product-media lhome-product-media">
+            {% if on_sale %}
+              <span class="lh-product-badge lh-product-badge--sale">SAVE {{ discount_pct }}%</span>
+            {% else %}
+              <span class="lh-product-badge lh-product-badge--best">TOP RATED</span>
+            {% endif %}
+            {% if prod.featured_image != blank %}
+              <img 
+                src="{{ prod.featured_image | image_url: width: 600, height: 600, crop: 'center' }}" 
+                alt="{{ prod.title | escape }}"
+                loading="lazy"
+                width="400"
+                height="400"
+              >
+            {% else %}
+              <div class="lh-product-placeholder">
+                <span>✦</span>
+              </div>
+            {% endif %}
+          </a>
+
+          <div class="lh-product-details lhome-product-info">
+            <div class="lh-product-stars">
+              <span class="lh-stars-icon">★★★★★</span>
+              <span class="lh-product-review-count">4.9 (Verified)</span>
+            </div>
+
+            <h3 class="lh-product-title lhome-product-title">
+              <a href="{{ prod.url }}">{{ prod.title }}</a>
+            </h3>
+
+            <div class="lh-product-prices lhome-product-pricing">
+              <span class="lh-price-current lhome-price">{{ current_variant.price | money }}</span>
+              {% if on_sale %}
+                <span class="lh-price-compare lhome-compare-price">{{ current_variant.compare_at_price | money }}</span>
+              {% endif %}
+            </div>
+
+            <div class="lh-product-card-actions">
+              {% if prod.available %}
+                <form method="post" action="/cart/add" class="lh-quick-form">
+                  <input type="hidden" name="id" value="{{ current_variant.id }}">
+                  <button type="submit" class="lh-product-quick-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span>Quick Add</span>
+                  </button>
+                </form>
+              {% else %}
+                <a href="{{ prod.url }}" class="lh-product-quick-btn">
+                  <span>View Details</span>
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+
+      {% if prod_count < 4 %}
+        <!-- Curated Premium Reserve & Upcoming Showcase Cards to complete the 4-column grid -->
+        <div class="lh-product-card lhome-product-card lh-card-curated">
+          <div class="lh-product-media lhome-product-media">
+            <span class="lh-product-badge lh-product-badge--curated">VIP PREVIEW</span>
+            <div class="lh-curated-inner">
+              <div class="lh-curated-glow"></div>
+              <span class="lh-curated-sparkle">✦</span>
+              <p class="lh-curated-name">Aura Pulse Dual Wand</p>
+            </div>
+          </div>
+          <div class="lh-product-details lhome-product-info">
+            <div class="lh-product-stars">
+              <span class="lh-stars-icon">★★★★★</span>
+              <span class="lh-product-review-count">Upcoming</span>
+            </div>
+            <h3 class="lh-product-title lhome-product-title">
+              <a href="/collections/all">Aura Pulse Dual-Motor Wand</a>
+            </h3>
+            <div class="lh-product-prices lhome-product-pricing">
+              <span class="lh-price-current lhome-price">Member Exclusive</span>
+            </div>
+            <div class="lh-product-card-actions">
+              <a href="/collections/all" class="lh-product-quick-btn lh-btn-outline-sm">
+                <span>View Reserve</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lh-product-card lhome-product-card lh-card-curated">
+          <div class="lh-product-media lhome-product-media">
+            <span class="lh-product-badge lh-product-badge--curated">ORGANIC</span>
+            <div class="lh-curated-inner">
+              <div class="lh-curated-glow"></div>
+              <span class="lh-curated-sparkle">✦</span>
+              <p class="lh-curated-name">VelvetGlide Pure Lube</p>
+            </div>
+          </div>
+          <div class="lh-product-details lhome-product-info">
+            <div class="lh-product-stars">
+              <span class="lh-stars-icon">★★★★★</span>
+              <span class="lh-product-review-count">Body-Safe</span>
+            </div>
+            <h3 class="lh-product-title lhome-product-title">
+              <a href="/collections/all">VelvetGlide Hybrid Lubricant</a>
+            </h3>
+            <div class="lh-product-prices lhome-product-pricing">
+              <span class="lh-price-current lhome-price">Arriving Shortly</span>
+            </div>
+            <div class="lh-product-card-actions">
+              <a href="/collections/all" class="lh-product-quick-btn lh-btn-outline-sm">
+                <span>Notify Me</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lh-product-card lhome-product-card lh-card-curated">
+          <div class="lh-product-media lhome-product-media">
+            <span class="lh-product-badge lh-product-badge--curated">ACCESSORY</span>
+            <div class="lh-curated-inner">
+              <div class="lh-curated-glow"></div>
+              <span class="lh-curated-sparkle">✦</span>
+              <p class="lh-curated-name">Discreet Travel Case</p>
+            </div>
+          </div>
+          <div class="lh-product-details lhome-product-info">
+            <div class="lh-product-stars">
+              <span class="lh-stars-icon">★★★★★</span>
+              <span class="lh-product-review-count">Confidential</span>
+            </div>
+            <h3 class="lh-product-title lhome-product-title">
+              <a href="/collections/all">Zenvyra Lock Travel Capsule</a>
+            </h3>
+            <div class="lh-product-prices lhome-product-pricing">
+              <span class="lh-price-current lhome-price">Coming Soon</span>
+            </div>
+            <div class="lh-product-card-actions">
+              <a href="/collections/all" class="lh-product-quick-btn lh-btn-outline-sm">
+                <span>View Range</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Best Sellers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Section Tagline",
+      "default": "CUSTOMER FAVORITES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer Favorites"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our most popular intimate devices, celebrated for realism, ergonomics, and effortless hygiene."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Featured Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Best Sellers"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,428 @@
+<!-- sections/luxury-men-products.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+<section class="lh-men-products-section" id="MenProducts-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="lh-container">
+    <div class="lh-section-title-wrap">
+      <h2 class="lh-men-section-title">{{ section.settings.heading | default: 'TOP MEN PRODUCTS' }}</h2>
+    </div>
+
+    {%- liquid
+      assign coll_handle = section.settings.collection
+      if coll_handle != blank and collections[coll_handle] != blank and collections[coll_handle].products.size > 0
+        assign featured_coll = collections[coll_handle]
+      elsif collections['all'] != blank and collections['all'].products.size > 0
+        assign featured_coll = collections['all']
+      else
+        assign featured_coll = nil
+      endif
+      assign prod_limit = section.settings.product_limit | default: 9
+    -%}
+
+    <div class="lh-men-grid">
+      {% if featured_coll != blank and featured_coll.products.size > 0 %}
+        {% for prod in featured_coll.products limit: prod_limit %}
+          {%- liquid
+            assign current_variant = prod.selected_or_first_available_variant
+            assign on_sale = false
+            if current_variant.compare_at_price > current_variant.price
+              assign on_sale = true
+            endif
+          -%}
+          <div class="lh-men-card">
+            <a href="{{ prod.url }}" class="lh-men-card-media">
+              {% if on_sale %}
+                <span class="lh-men-badge lh-men-badge--offer">ON OFFER</span>
+              {% elsif prod.available == false %}
+                <span class="lh-men-badge lh-men-badge--soldout">SOLD OUT</span>
+              {% else %}
+                <span class="lh-men-badge lh-men-badge--offer">BESTSELLER</span>
+              {% endif %}
+              {% if prod.featured_image != blank %}
+                <img src="{{ prod.featured_image | image_url: width: 450, height: 450, crop: 'center' }}" alt="{{ prod.title | escape }}" loading="lazy" width="280" height="280">
+              {% else %}
+                <div class="lh-men-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+              {% endif %}
+            </a>
+            <div class="lh-men-card-info">
+              <span class="lh-men-brand">{{ prod.vendor | default: 'ZENVYRA MEN' }}</span>
+              <h3 class="lh-men-prod-title">
+                <a href="{{ prod.url }}">{{ prod.title }}</a>
+              </h3>
+              <div class="lh-men-stars">★★★★★ <span class="lh-men-reviews">4.9</span></div>
+              <div class="lh-men-pricing">
+                {% if on_sale %}
+                  <span class="lh-men-compare">{{ current_variant.compare_at_price | money }}</span>
+                {% endif %}
+                <span class="lh-men-price">{{ current_variant.price | money }}</span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Curated Reserve Cards shown ONLY when no Shopify products exist yet in the store -->
+        {% assign fallback_men = "Lisa Lite Real-Life Stroker:Rs. 3,999.00:Rs. 2,499.00:ZENVYRA:prod-lisa-lite-kit.jpg,Diamond Grip Textured Stroker:Rs. 4,499.00:Rs. 2,999.00:ZENVYRA:prod-stroker-diamond.jpg,Sasha Malika Fleshlight:Rs. 4,999.00:Rs. 3,499.00:FLESHLIGHT:prod-fleshlight-canister.jpg,Ergonomic Contour Stroker:Rs. 3,999.00:Rs. 2,699.00:ZENVYRA:prod-stroker-angle.jpg,Sasha Signature Series Stroker:Rs. 5,299.00:Rs. 3,799.00:FLESHLIGHT:prod-fleshlight-sasha.jpg,Standing Tower Texture Stroker:Rs. 4,199.00:Rs. 2,899.00:ZENVYRA:prod-stroker-vertical.jpg,Calmras Pure Texture Sleeve:Rs. 2,999.00:Rs. 1,899.00:CALMRAS:prod-stroker-diamond.jpg,Apex Automatic Suction Sleeve:Rs. 5,999.00:Rs. 3,999.00:APEX:prod-lisa-lite-kit.jpg,Beat Strock Ergonomic Masturbator:Rs. 3,499.00:Rs. 2,199.00:BEAT:prod-stroker-angle.jpg" | split: "," %}
+        {% for item in fallback_men limit: prod_limit %}
+          {% assign parts = item | split: ":" %}
+          {% assign card_img = parts[4] %}
+          <div class="lh-men-card">
+            <a href="/collections/all" class="lh-men-card-media">
+              <span class="lh-men-badge lh-men-badge--offer">ON OFFER</span>
+              {% if card_img != blank %}
+                <img src="{{ card_img | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="280" height="280" style="object-fit: cover; width: 100%; height: 100%; display: block;">
+              {% else %}
+                <div class="lh-men-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+              {% endif %}
+            </a>
+            <div class="lh-men-card-info">
+              <span class="lh-men-brand">{{ parts[3] }}</span>
+              <h3 class="lh-men-prod-title">
+                <a href="/collections/all">{{ parts[0] }}</a>
+              </h3>
+              <div class="lh-men-stars">★★★★★ <span class="lh-men-reviews">4.9</span></div>
+              <div class="lh-men-pricing">
+                <span class="lh-men-compare">{{ parts[1] }}</span>
+                <span class="lh-men-price">{{ parts[2] }}</span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- 10th Card: Solid Magenta View All Card (Matching Reference Screenshot) -->
+      <div class="lh-men-card lh-men-card--viewall">
+        <div class="lh-men-viewall-inner">
+          <span class="lh-men-viewall-subtitle">DISCOVER FULL RANGE</span>
+          <h3 class="lh-men-viewall-title">VIEW ALL MEN PRODUCTS</h3>
+          <p class="lh-men-viewall-desc">Explore premium strokers, sleeves, rings & accessories.</p>
+          <a href="{{ section.settings.link | default: featured_coll.url | default: '/collections/all' }}" class="lh-men-viewall-btn">
+            <span>VIEW ALL</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lh-men-products-section {
+    background-color: #0b0b0f;
+    padding: 38px 0 48px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .lh-men-section-title {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 28px 0;
+  }
+  .lh-men-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .lh-men-card {
+    background: #14141a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .lh-men-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 45, 150, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  .lh-men-card-media {
+    position: relative;
+    background: #FFFFFF;
+    padding-top: 100%;
+    display: block;
+    overflow: hidden;
+  }
+  .lh-men-card-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform 0.3s ease;
+  }
+  .lh-men-card:hover .lh-men-card-media img {
+    transform: scale(1.06);
+  }
+  .lh-men-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a1a24;
+  }
+  .lh-men-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .lh-men-badge--offer {
+    background: #10B981;
+    color: #FFFFFF;
+  }
+  .lh-men-card-info {
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+    background: #14141a;
+  }
+  .lh-men-brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #8E8EA0;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .lh-men-prod-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 6px 0;
+    height: 35px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .lh-men-prod-title a {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+  }
+  .lh-men-prod-title a:hover {
+    color: #FF2D96 !important;
+  }
+  .lh-men-stars {
+    color: #F59E0B;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .lh-men-reviews {
+    color: #8E8EA0;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .lh-men-pricing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .lh-men-compare {
+    color: #8E8EA0;
+    font-size: 12px;
+    text-decoration: line-through;
+  }
+  .lh-men-price {
+    color: #FF58AD;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  
+  /* 10th Card - Magenta View All Block */
+  .lh-men-card--viewall {
+    background: linear-gradient(135deg, #7A0A44 0%, #B80F65 50%, #E6007A 100%);
+    border-color: #FF2D96;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 16px;
+    min-height: 280px;
+  }
+  .lh-men-viewall-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lh-men-viewall-subtitle {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .lh-men-viewall-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .lh-men-viewall-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .lh-men-viewall-btn {
+    margin-top: 10px;
+    background: #FFFFFF;
+    color: #111116 !important;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+  }
+  .lh-men-viewall-btn:hover {
+    background: #FF2D96;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 1199px) {
+    .lh-men-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 991px) {
+    .lh-men-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .lh-men-products-section {
+      padding: 26px 0 34px 0;
+    }
+    .lh-men-section-title {
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    .lh-men-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .lh-men-card-media {
+      padding-top: 100%;
+    }
+    .lh-men-card-media img {
+      padding: 8px;
+    }
+    .lh-men-card-info {
+      padding: 10px 8px;
+    }
+    .lh-men-brand {
+      font-size: 9px;
+      margin-bottom: 2px;
+    }
+    .lh-men-prod-title {
+      font-size: 12px;
+      line-height: 1.3;
+      height: 32px;
+      margin-bottom: 4px;
+    }
+    .lh-men-stars {
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+    .lh-men-pricing {
+      flex-wrap: wrap;
+      gap: 2px 6px;
+    }
+    .lh-men-compare {
+      font-size: 11px;
+    }
+    .lh-men-price {
+      font-size: 13px;
+    }
+    .lh-men-card--viewall {
+      min-height: auto;
+      padding: 16px 10px;
+    }
+    .lh-men-viewall-subtitle {
+      font-size: 9px;
+    }
+    .lh-men-viewall-title {
+      font-size: 14px;
+    }
+    .lh-men-viewall-desc {
+      font-size: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .lh-men-viewall-btn {
+      padding: 8px 16px;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Top Men Products",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "TOP MEN PRODUCTS"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Products to Show",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "View All Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Top Men Products"
+    }
+  ]
+}
+{% endschema %}

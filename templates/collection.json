@@ -1,0 +1,214 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "width_breadcrumb": "container-fluid",
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "save_allproducts": true,
+        "img_bannercollection": "shopify://shop_images/e72e1788-b1cf-428d-8545-59007baaac9f.png",
+        "title_all": "",
+        "des_all": "",
+        "style_banner": "full",
+        "heading_size": "h2",
+        "img_height": "450px",
+        "bg_color": "#f4efe9",
+        "image_text_color": "rgba(0,0,0,0)",
+        "image_overlay_color": "#000000",
+        "image_overlay_opacity": 0,
+        "enable_collection": true,
+        "enable_count": true,
+        "link_list_head": ""
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-template",
+      "settings": {
+        "collection_width": "container-fluid",
+        "products_per_page": 12,
+        "collection_perrow": "3",
+        "type_pagination": "pagi",
+        "enable_viewcolumn": true,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "filter_type": "horizontal",
+        "first_group": false,
+        "open_group": true,
+        "enable_color": true,
+        "type_color": true,
+        "style_color": "color_grid",
+        "style_size": "grid",
+        "enable_edit_item": true,
+        "select_item": "product-10",
+        "enable_list_collection": false,
+        "link_list_head": "",
+        "padding_top": 48,
+        "padding_bottom": 0
+      }
+    },
+    "ghee_certifications_EqiLHT": {
+      "type": "ghee-certifications",
+      "blocks": {
+        "certification_iN6Dqp": {
+          "type": "certification",
+          "settings": {
+            "title": "FSSAI Certified",
+            "modal_title": "FSSAI Certificate",
+            "image": "shopify://shop_images/imgi_34_1_1-removebg-preview.png",
+            "icon_svg": "",
+            "description": "Lic. No. 100200000000 | 100% Food Grade Safety Standards",
+            "pdf_url": "https://file:///Users/apple/Downloads/LICENSE-%20DURGA%20ENTERPRISE%20(3).pdf"
+          }
+        },
+        "certification_DyK3AG": {
+          "type": "certification",
+          "settings": {
+            "title": "Lab Tested Pure",
+            "modal_title": "LILABA Certificate",
+            "image": "shopify://shop_images/imgi_35_ChatGPT_Image_Aug_2__2026__11_40_18_AM-removebg-preview.png",
+            "icon_svg": "<svg viewbox=\"0 0 100 100\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"50\" cy=\"50\" r=\"42\" stroke=\"#8B0000\" stroke-width=\"4\" fill=\"#FFFDF9\"></circle><circle cx=\"50\" cy=\"50\" r=\"34\" stroke=\"#8B0000\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"></circle><text x=\"50\" y=\"44\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#8B0000\">100% LAB</text><text x=\"50\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"16\" fill=\"#8B0000\">TESTED</text></svg>",
+            "description": "100% NABL Accredited Lab Tested for Zero Adulteration",
+            "pdf_url": ""
+          }
+        },
+        "certification_Dzfxjj": {
+          "type": "certification",
+          "settings": {
+            "title": "100% Organic",
+            "modal_title": "FSSAI Registration Certificate",
+            "image": "shopify://shop_images/imgi_36_ChatGPT_Image_Aug_2__2026__11_45_34_AM-removebg-preview.png",
+            "icon_svg": "<svg viewbox=\"0 0 100 100\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"20\" width=\"80\" height=\"60\" rx=\"6\" fill=\"#7CB342\"></rect><text x=\"50\" y=\"50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"16\" fill=\"#FFFFFF\">ORGANIC</text><text x=\"50\" y=\"68\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9\" fill=\"#FFFFFF\">CERTIFIED</text></svg>",
+            "description": "Jaivik Bharat & Certified Pure Vedic A2 Goodness",
+            "pdf_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "certification_iN6Dqp",
+        "certification_DyK3AG",
+        "certification_Dzfxjj"
+      ],
+      "name": "Certifications Banner",
+      "settings": {
+        "setwidth": "container-fluid",
+        "show_tree_decor": true,
+        "custom_tree_image": "shopify://shop_images/imgi_33_branch.png",
+        "heading": "Globally Certified & Trust Marks",
+        "subheading": "COWBERRY products are pure, chemical-free, lab-tested, and naturally crafted for honest, healthy nutrition.",
+        "columns_desktop": 3,
+        "columns_tablet": 3,
+        "columns_mobile": 1,
+        "grid_gap": 28,
+        "bg_color": "rgba(0,0,0,0)",
+        "container_bg": "#faf6ee",
+        "container_border": "#ebe5da",
+        "heading_color": "#002b20",
+        "subheading_color": "#1f332b",
+        "card_bg": "#f8faf6",
+        "card_border": "#e6efe3",
+        "card_topbar_color": "#004d3a",
+        "card_title_color": "#002b20",
+        "modal_bg": "#faf9f5",
+        "modal_title_color": "#002b20",
+        "modal_accent_color": "#004d3a",
+        "modal_btn_bg": "#f4f2e6",
+        "modal_btn_color": "#004d3a",
+        "padding_top": 50,
+        "padding_bottom": 50
+      }
+    },
+    "faq_accordion_A3jAqR": {
+      "type": "faq-accordion",
+      "blocks": {
+        "faq_HMxQDq": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What are the health benefits of A2 Ghee?",
+            "faq_des": "<p><strong>A2 Ghee is rich in Omega-3 fatty acids, vitamins (A, D, E, and K), antioxidants, and essential nutrients. It aids digestion, boosts immunity, promotes heart health, improves brain function, and enhances skin glow.</strong></p>"
+          }
+        },
+        "faq_fyFT9h": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What is Desi Cow Bilona Ghee?",
+            "faq_des": "<p><strong>Desi Cow Bilona Ghee is made using traditional Bilona churning methods from the milk of desi cows. The milk is first turned into curd, and then the butter is hand-churned and boiled on a low flame to produce ghee with superior taste and aroma.</strong></p>"
+          }
+        },
+        "faq_YkqJFR": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "What is A2 Ghee and how is it different from regular ghee?",
+            "faq_des": "<p><strong>A2 Ghee is made exclusively from the milk of indigenous desi cow breeds (like Gir, Sahiwal) that produce A2 beta-casein protein. Unlike regular ghee made from A1 milk (from crossbred or foreign breeds), A2 Ghee is easier to digest, richer in Omega-3 fatty acids, CLA (Conjugated Linoleic Acid), and fat-soluble vitamins like A, D, E & K. It is considered more nourishing and closer to what our ancestors consumed for centuries.</strong></p>"
+          }
+        },
+        "faq_T74hic": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "Is your ghee made using the traditional Bilona method?",
+            "faq_des": "<p><strong>Yes! Our ghee is crafted using the ancient Bilona (hand-churned) method. The A2 milk is first converted into curd, then hand-churned to extract white butter (makhan), and finally slow-cooked on a low flame to produce pure, grainy, aromatic ghee. This traditional process preserves all the natural nutrients, enzymes, and goodness that make our ghee truly special and superior to commercially produced ghee.</strong></p>"
+          }
+        },
+        "faq_eAdk3n": {
+          "type": "faq",
+          "settings": {
+            "faq_title": "Is your A2 Ghee 100% pure and natural?",
+            "faq_des": "<p><strong>Absolutely! Our A2 Ghee is 100% pure, natural, and free from any additives, preservatives, artificial colours, or chemicals. It is made solely from the milk of grass-fed indigenous desi cows using the traditional Bilona method. No shortcuts, no compromises — just pure, wholesome ghee the way nature intended. Each batch is carefully crafted to retain its natural golden colour, rich aroma, and full nutritional value.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_HMxQDq",
+        "faq_fyFT9h",
+        "faq_YkqJFR",
+        "faq_T74hic",
+        "faq_eAdk3n"
+      ],
+      "name": "Faqs Accordion",
+      "settings": {
+        "animation": "fade-up",
+        "setwidth": "container-fluid",
+        "title": "Title FAQ",
+        "align_heading": "center",
+        "heading_color": "#002b20",
+        "heading_size_px": 36,
+        "card_bg": "#004d3a",
+        "card_title_color": "#ffffff",
+        "card_text_color": "#ffffff",
+        "card_radius": 12,
+        "card_padding_v": 18,
+        "card_padding_h": 24,
+        "e_first_open": false,
+        "bgsection": "#ffffff",
+        "e_size": "auto",
+        "e_repeat": "no-repeat",
+        "e_pos": "center center",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "m_padding_top": 40,
+        "m_padding_bottom": 40,
+        "e_right": true,
+        "image_right": "shopify://shop_images/b37d455a-628b-4627-a682-43b9145e17b2.png",
+        "e_reverse": true,
+        "e_small": true,
+        "left_html": ""
+      }
+    }
+  },
+  "order": [
+    "collection-banner",
+    "product-grid",
+    "ghee_certifications_EqiLHT",
+    "faq_accordion_A3jAqR"
+  ]
+}

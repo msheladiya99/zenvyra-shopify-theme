@@ -1,0 +1,238 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "49b0a5ba-1ebd-493b-ae50-1ec847159046": {
+      "type": "image-content",
+      "blocks": {
+        "template--21250050228504__49b0a5ba-1ebd-493b-ae50-1ec847159046-text_block-1": {
+          "type": "text_block",
+          "settings": {
+            "width": "75%",
+            "bgtext": "#FAF6EE",
+            "title_color": "rgba(0,0,0,0)",
+            "subtitle": "OUR STORY",
+            "title": "Legacy of Natural Goodness",
+            "size_text": "h2",
+            "text": "",
+            "answer_content": "<p>Every great brand begins with a purpose.<br/>Ours began with a simple question...</p><p>\"Why is it becoming so difficult to find truly pure A2 Bilona Ghee?\"<br/><br/>Founded by \"<strong>Hiren Vaghasiya\"</strong> and \"<strong>Ajay Miyani\" </strong>, A2 Origins was created with one clear mission: to bring back the purity, authenticity, and trust that traditional Indian food once represented.<br/><br/>With years of experience in the dairy industry, we witnessed a growing concern. While the demand for pure ghee was increasing, genuinely authentic A2 Bilona Ghee was becoming difficult to find. Many products in the market lacked transparency, making it hard for families to know what they were truly consuming.<br/><br/>That realization became the foundation of \"A2 Origins\".<br/></p>",
+            "style_btn": "btn-underline btn-underline-white",
+            "button": "",
+            "link": "",
+            "enable_padding": true,
+            "align": "left"
+          }
+        },
+        "template--21250050228504__49b0a5ba-1ebd-493b-ae50-1ec847159046-image_block-2": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/Origin_A2_Ghee_Owner.png"
+          }
+        }
+      },
+      "block_order": [
+        "template--21250050228504__49b0a5ba-1ebd-493b-ae50-1ec847159046-text_block-1",
+        "template--21250050228504__49b0a5ba-1ebd-493b-ae50-1ec847159046-image_block-2"
+      ],
+      "settings": {
+        "animation": "fade",
+        "setwidth": "full",
+        "bgsection": "#ffffff",
+        "rangebg": 0,
+        "bgbefore": "rgba(0,0,0,0)",
+        "bg_pos": "left",
+        "enable_padding": false,
+        "align_center": true,
+        "paddingsection": "0px 0px 0px 0px",
+        "paddingmobile": "40px 0px 0px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "f172e7b1-989c-4feb-a20b-ac2934933476": {
+      "type": "rich-text",
+      "blocks": {
+        "41e5d7ef-7845-4f6d-85a2-ae6b277ad52b": {
+          "type": "image",
+          "settings": {
+            "img-in-hero": 180,
+            "image": "shopify://shop_images/A2_Origins_Logo_FInal-01.png",
+            "image_link": ""
+          }
+        },
+        "42255752-8074-4177-83cb-67736834a954": {
+          "type": "spacer",
+          "settings": {
+            "hero-spacer": 16
+          }
+        },
+        "a114a493-fb4e-4f52-9dba-52eacd1564d2": {
+          "type": "sub_title",
+          "disabled": true,
+          "settings": {
+            "subtitle": "Activewear"
+          }
+        },
+        "02d7795e-308f-44d9-b007-aa374d77dbcb": {
+          "type": "heading",
+          "settings": {
+            "title": "We believe in design that inspires and solves problems.",
+            "size_text": "h2"
+          }
+        },
+        "5b0f48ed-12f4-43e7-a7fd-3e3ea948966e": {
+          "type": "paragraph",
+          "settings": {
+            "subtext": "When you need answers, advice, or just a little bit of inspiration, we’re always here to help with our free design services – in person, online, or over the phone – to make it even easier to a create a space you’ll love coming home to."
+          }
+        }
+      },
+      "block_order": [
+        "41e5d7ef-7845-4f6d-85a2-ae6b277ad52b",
+        "42255752-8074-4177-83cb-67736834a954",
+        "a114a493-fb4e-4f52-9dba-52eacd1564d2",
+        "02d7795e-308f-44d9-b007-aa374d77dbcb",
+        "5b0f48ed-12f4-43e7-a7fd-3e3ea948966e"
+      ],
+      "settings": {
+        "animation": "fade-up",
+        "setwidth": "container-fluid",
+        "bgsection": "#004D3A",
+        "gradient_bg": "",
+        "title_color": "#ffffff",
+        "title_top": "",
+        "title": "",
+        "text": "",
+        "align-heading": "center",
+        "align-content": "center",
+        "paddingsection": "50px 0px 50px 0px",
+        "paddingmobile": "40px 0px 0px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "559f6024-64db-446e-a9dc-976582972dce": {
+      "type": "quotes",
+      "blocks": {
+        "quote_pNe7nd": {
+          "type": "quote",
+          "settings": {
+            "title": "Truly Natural and Pure!",
+            "author": "Meera Nair",
+            "info": "Kochi, Kerala",
+            "rate": 5,
+            "quote": "Wonderful product! The ghee has a very authentic taste and smell — you can immediately tell it is made the traditional way. I use it daily for cooking and also apply a little on my skin as per Ayurvedic practice. Truly natural and pure. Will definitely order again!"
+          }
+        },
+        "quote_AmdVPn": {
+          "type": "quote",
+          "settings": {
+            "title": "Natural and Preservative-Free!",
+            "author": "Sunita Agarwal",
+            "info": "Jaipur, Rajasthan",
+            "rate": 5,
+            "quote": "Bahut hi achha ghee hai! Bilona process se bana hone ke karan yeh ghee poori tarah se natural aur preservative-free hai. Iske regular use se mujhe energy mein fark mehsoos hua hai. Packaging bhi bahut achhi thi, product safe pahuncha. Zaroor try karein!"
+          }
+        },
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-0": {
+          "type": "quote",
+          "settings": {
+            "title": "Pure and Traditional!",
+            "author": "Priya Sharma",
+            "info": "Mumbai, Maharashtra",
+            "rate": 5,
+            "quote": "I have been using this A2 Bilona Ghee for the past 3 months and the difference is incredible! The aroma is so pure and traditional — just like my grandmother used to make. My family loves it on rotis and dal. Completely natural, no artificial smell. Highly recommended!"
+          }
+        },
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-1": {
+          "type": "quote",
+          "settings": {
+            "title": "100% Genuine Product!",
+            "author": "Rajesh Patel",
+            "info": "Ahmedabad, Gujarat",
+            "rate": 5,
+            "quote": "Ekdum shuddh ane natural ghee! Maine pehle bahut saare brands try kiye the, lekin yeh ghee sabse alag hai. Bilona method se bana hone ki wajah se iska taste aur texture dono hi lajawaab hain. Meri sehat mein bhi sudhar aaya hai. 100% genuine product!"
+          }
+        },
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-2": {
+          "type": "quote",
+          "settings": {
+            "title": "Pure and Authentic!",
+            "author": "Ananya Krishnan",
+            "info": "Bengaluru, Karnataka",
+            "rate": 5,
+            "quote": "This ghee is absolutely pure and authentic! I was skeptical at first but after using it for cooking, I can clearly taste the difference from regular ghee. It has a beautiful golden color and rich nutty flavor. My kids also love it. Great quality and fast delivery too!"
+          }
+        }
+      },
+      "block_order": [
+        "quote_pNe7nd",
+        "quote_AmdVPn",
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-0",
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-1",
+        "template--16716887458110__559f6024-64db-446e-a9dc-976582972dce-16666891474b2efc36-2"
+      ],
+      "settings": {
+        "animation": "fade-up",
+        "setwidth": "container-fluid",
+        "bgsection": "#ffffff",
+        "title_color": "#002B20",
+        "title_top": "",
+        "title": "We Love Our Clients",
+        "des": "We are very fortunate to have formed excellent \npartnerships with many of our clients.",
+        "align-heading": "center",
+        "aligntext": "text-left",
+        "style": "style-1",
+        "color_rate": "#FAF6EE",
+        "color_rated": "#D4AF37",
+        "size_text": "txt-body",
+        "bg_item": "#FAF6EE",
+        "widthcolumn": 100,
+        "enable_padding_inner": true,
+        "show": 3,
+        "arrows": true,
+        "draggable": true,
+        "dots": false,
+        "infinite": true,
+        "paddingsection": "100px 0px 50px 0px",
+        "paddingmobile": "60px 0px 60px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "e07a205a-2023-4ca5-b589-a46cd70b3237": {
+      "type": "contact-form",
+      "settings": {
+        "animation": "fade-up",
+        "bgsection": "#ffffff",
+        "title_top": "Questions?",
+        "title": "Send us an email",
+        "des": "",
+        "align-heading": "center",
+        "answer_content": "<p>This site is protected by reCAPTCHA and the Google <a href=\"https://policies.google.com/privacy\">Privacy Policy</a> and <a href=\"https://policies.google.com/terms\">Terms of Service</a> apply.</p>",
+        "paddingsection": "50px 0px 50px 0px",
+        "paddingmobile": "40px 0px 40px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "49b0a5ba-1ebd-493b-ae50-1ec847159046",
+    "f172e7b1-989c-4feb-a20b-ac2934933476",
+    "559f6024-64db-446e-a9dc-976582972dce",
+    "e07a205a-2023-4ca5-b589-a46cd70b3237"
+  ]
+}

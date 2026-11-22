@@ -1,0 +1,313 @@
+<!-- ghee-our-story.liquid -->
+{%- render 'style-section' -%}
+
+<style>
+  .ghee-story-wrapper-{{ section.id }} {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+  }
+
+  .ghee-story-grid-{{ section.id }} {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* Left Column */
+  .ghee-story-left-{{ section.id }} {
+    flex: 1 1 50%;
+    min-width: 320px;
+    background-color: {{ section.settings.bg_left | default: '#FFFDF0' }};
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .ghee-story-heading-{{ section.id }} {
+    font-size: clamp(32px, 4vw, 48px);
+    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
+    font-weight: 800;
+    color: {{ section.settings.heading_color | default: '#004D3A' }};
+    margin: 0 0 30px 0;
+    line-height: 1.25;
+  }
+
+  .ghee-story-img-container-{{ section.id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 20px 0;
+  }
+
+  /* Subtle Brush Splash behind image */
+  .ghee-story-img-container-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.6) 0%, rgba(253, 230, 138, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .ghee-story-img-{{ section.id }} {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08));
+    transition: transform 0.4s ease;
+  }
+
+  .ghee-story-img-{{ section.id }}:hover {
+    transform: scale(1.02);
+  }
+
+  /* Right Column */
+  .ghee-story-right-{{ section.id }} {
+    flex: 1 1 50%;
+    min-width: 320px;
+    background-color: {{ section.settings.bg_right | default: '#FCFBF7' }};
+    padding: 60px 60px 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ghee-story-divider-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    width: 100%;
+  }
+
+  .ghee-story-divider-svg-{{ section.id }} {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    color: {{ section.settings.divider_color | default: '#004D3A' }};
+  }
+
+  .ghee-story-content-{{ section.id }} {
+    color: {{ section.settings.text_color | default: '#334155' }};
+    font-size: 15.5px;
+    line-height: 1.85;
+    font-weight: 500;
+  }
+
+  .ghee-story-content-{{ section.id }} p {
+    margin-bottom: 22px;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .ghee-story-content-{{ section.id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 991px) {
+    .ghee-story-left-{{ section.id }} {
+      padding: 40px 30px;
+      flex: 1 1 100%;
+    }
+    .ghee-story-right-{{ section.id }} {
+      padding: 40px 30px;
+      flex: 1 1 100%;
+    }
+    .ghee-story-img-{{ section.id }} {
+      max-width: 300px;
+    }
+  }
+</style>
+
+<div class="customstyle{{ section.id }}">
+  <div class="container">
+    <div class="ghee-story-wrapper-{{ section.id }}">
+      <div class="ghee-story-grid-{{ section.id }}">
+        
+        <!-- Left Side: Heading + Founder Illustration -->
+        <div class="ghee-story-left-{{ section.id }}">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="ghee-story-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+
+          <div class="ghee-story-img-container-{{ section.id }}">
+            {%- if section.settings.story_image != blank -%}
+              <img src="{{ section.settings.story_image | image_url: width: 800 }}" 
+                   alt="{{ section.settings.heading | escape }}" 
+                   class="ghee-story-img-{{ section.id }}" 
+                   loading="lazy"
+                   width="{{ section.settings.story_image.width }}"
+                   height="{{ section.settings.story_image.height }}">
+            {%- else -%}
+              <div class="text-center py-4">
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg ghee-story-img-' | append: section.id }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Right Side: Decorative Divider + Story Text -->
+        <div class="ghee-story-right-{{ section.id }}">
+          
+          <!-- Ornate Center Diamond Divider -->
+          <div class="ghee-story-divider-{{ section.id }}">
+            <svg class="ghee-story-divider-svg-{{ section.id }}" viewBox="0 0 400 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 10 H180 L188 5 L196 10 L200 2 L204 10 L212 5 L220 10 H400" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <polygon points="200,2 205,10 200,18 195,10" fill="currentColor"/>
+              <circle cx="185" cy="10" r="2" fill="currentColor"/>
+              <circle cx="215" cy="10" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <!-- Paragraphs / Story Content -->
+          <div class="ghee-story-content-{{ section.id }}">
+            {%- if section.settings.paragraph_1 != blank -%}
+              {{ section.settings.paragraph_1 }}
+            {%- endif -%}
+
+            {%- if section.settings.paragraph_2 != blank -%}
+              {{ section.settings.paragraph_2 }}
+            {%- endif -%}
+
+            {%- if section.settings.paragraph_3 != blank -%}
+              {{ section.settings.paragraph_3 }}
+            {%- endif -%}
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ghee Our Story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left Column Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Our Story"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#004D3A"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Founder / Story Illustration Image"
+    },
+    {
+      "type": "color",
+      "id": "bg_left",
+      "label": "Left Column Background",
+      "default": "#FFFDF0"
+    },
+    {
+      "type": "header",
+      "content": "Right Column Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_right",
+      "label": "Right Column Background",
+      "default": "#FCFBF7"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Ornament Color",
+      "default": "#004D3A"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_1",
+      "label": "Story Paragraph 1",
+      "default": "<p>Kasutam was born from the journey of Bhavesh Choudhry, a young founder who chose a different path when most people around him were preparing for secure jobs. Coming from a village background, Bhavesh had seen the value of real homemade ghee from close quarters. During his early days, people who lived away from villages would often ask him to bring pure ghee from home ... and that simple demand made him realise something important: while cities had everything, they were slowly losing access to the kind of honest, traditional ghee that Indian homes once trusted.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_2",
+      "label": "Story Paragraph 2",
+      "default": "<p>With the support of his mother, Bhavesh started making ghee the traditional way ... slowly, carefully, and with respect for the old methods. What began with a few jars, limited money, and a lot of self-belief slowly became Kasutam, a brand built to bring village-made purity to modern Indian families. For us, ghee is not just a product. It is a memory of home, a spoonful of tradition, and a promise that purity should never feel out of reach.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "paragraph_3",
+      "label": "Story Paragraph 3 (Optional)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body Text Color",
+      "default": "#334155"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "text",
+      "id": "paddingsection",
+      "label": "Padding Section",
+      "default": "60px 0px 60px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "paddingmobile",
+      "label": "Padding Section Mobile",
+      "default": "40px 0px 40px 0px",
+      "info": "Padding: Top Right Bottom Left"
+    },
+    {
+      "type": "header",
+      "content": "Section Margin"
+    },
+    {
+      "type": "text",
+      "id": "marginsection",
+      "label": "Margin Section",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    },
+    {
+      "type": "text",
+      "id": "marginmobile",
+      "label": "Margin Mobile",
+      "default": "0px 0px 0px 0px",
+      "info": "Margin: Top Right Bottom Left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ghee Our Story"
+    }
+  ]
+}
+{% endschema %}

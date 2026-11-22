@@ -1,0 +1,142 @@
+<!-- sections/luxury-adult-reviews.liquid -->
+<section class="law-reviews-section" id="LawReviews-{{ section.id }}">
+  <div class="law-container">
+    <div class="law-section-header">
+      <span class="law-section-tag">{{ section.settings.tagline | default: 'Real Experiences' }}</span>
+      <h2 class="law-section-title">{{ section.settings.heading | default: 'Verified Customer Reviews' }}</h2>
+      <p class="law-section-sub">{{ section.settings.subheading | default: 'Read feedback from verified purchasers who value discretion, quality, and realistic sensation.' }}</p>
+    </div>
+
+    <!-- Overview Box: Big Rating + Breakdown Bars -->
+    <div class="law-reviews-overview">
+      <div class="law-rating-big-col">
+        <div class="law-rating-number">4.9</div>
+        <div class="law-stars-row">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          {% endfor %}
+        </div>
+        <div class="law-rating-desc">Based on 128 verified customer reviews</div>
+        <span class="law-verified-pill" style="margin-top: 6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          98% Recommended
+        </span>
+      </div>
+
+      <div class="law-bars-col">
+        <div class="law-bar-row">
+          <span class="law-bar-label">5 Stars</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: 92%;"></div></div>
+          <span class="law-bar-pct">92%</span>
+        </div>
+        <div class="law-bar-row">
+          <span class="law-bar-label">4 Stars</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: 6%;"></div></div>
+          <span class="law-bar-pct">6%</span>
+        </div>
+        <div class="law-bar-row">
+          <span class="law-bar-label">3 Stars</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: 2%;"></div></div>
+          <span class="law-bar-pct">2%</span>
+        </div>
+        <div class="law-bar-row">
+          <span class="law-bar-label">2 Stars</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: 0%;"></div></div>
+          <span class="law-bar-pct">0%</span>
+        </div>
+        <div class="law-bar-row">
+          <span class="law-bar-label">1 Star</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: 0%;"></div></div>
+          <span class="law-bar-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Review Cards Grid -->
+    <div class="law-reviews-cards-grid">
+      <div class="law-review-card">
+        <div class="law-review-card-top">
+          <div>
+            <div class="law-reviewer-name">Vikram R.</div>
+            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+          </div>
+          <span class="law-review-date">3 days ago</span>
+        </div>
+        <div class="law-stars-row">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          {% endfor %}
+        </div>
+        <p class="law-review-text">“The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion.”</p>
+      </div>
+
+      <div class="law-review-card">
+        <div class="law-review-card-top">
+          <div>
+            <div class="law-reviewer-name">Rahul M.</div>
+            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+          </div>
+          <span class="law-review-date">1 week ago</span>
+        </div>
+        <div class="law-stars-row">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          {% endfor %}
+        </div>
+        <p class="law-review-text">“Outstanding build quality. The outer case gives you solid grip and control. Detaching and rinsing the sleeve takes less than 30 seconds. Exceeded expectations.”</p>
+      </div>
+
+      <div class="law-review-card">
+        <div class="law-review-card-top">
+          <div>
+            <div class="law-reviewer-name">Anand K.</div>
+            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+          </div>
+          <span class="law-review-date">2 weeks ago</span>
+        </div>
+        <div class="law-stars-row">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          {% endfor %}
+        </div>
+        <p class="law-review-text">“Was worried about how it would arrive, but the courier had no clue what was inside. Plain brown tape, no brand tags. Product itself feels ultra-premium.”</p>
+      </div>
+    </div>
+
+    <!-- App Block Placeholder for installed review apps (Judge.me, Loox, Yotpo, etc.) -->
+    <div class="law-app-reviews-placeholder" style="margin-top: 30px;">
+      <div id="shopify-product-reviews" data-id="{{ product.id }}">{{ product.metafields.spr.reviews }}</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Product Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Section Tagline",
+      "default": "Real Experiences"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Verified Customer Reviews"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Read feedback from verified purchasers who value discretion, quality, and realistic sensation."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Product Reviews"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,116 @@
+<!-- sections/luxury-press-buzz.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+<section class="lh-buzz-section" id="Buzz-{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="lh-container">
+    <h2 class="lh-buzz-title">{{ section.settings.heading | default: 'LOTS OF BUZZ ABOUT US' }}</h2>
+    <div class="lh-buzz-slider-wrap">
+      <div class="lh-buzz-row">
+        <div class="lh-buzz-item"><span class="lh-buzz-text">mid-day</span></div>
+        <div class="lh-buzz-item"><span class="lh-buzz-text">LATEST LY</span></div>
+        <div class="lh-buzz-item"><span class="lh-buzz-text">INDIA TODAY</span></div>
+        <div class="lh-buzz-item"><span class="lh-buzz-text">THE WEEK</span></div>
+        <div class="lh-buzz-item"><span class="lh-buzz-text">YOURSTORY</span></div>
+        <div class="lh-buzz-item"><span class="lh-buzz-text">MensXP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lh-buzz-section {
+    background-color: #121218;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .lh-buzz-title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 24px 0;
+  }
+  .lh-buzz-slider-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 0;
+  }
+  .lh-buzz-slider-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .lh-buzz-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    min-width: max-content;
+    margin: 0 auto;
+  }
+  .lh-buzz-item {
+    opacity: 0.5;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+  }
+  .lh-buzz-item:hover {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  .lh-buzz-text {
+    color: #C0C0D0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-family: var(--g-font-2), sans-serif;
+  }
+  @media (max-width: 991px) {
+    .lh-buzz-row {
+      justify-content: flex-start;
+      padding: 0 16px;
+      gap: 26px;
+    }
+    .lh-buzz-text {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 767px) {
+    .lh-buzz-section {
+      padding: 24px 0;
+    }
+    .lh-buzz-title {
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .lh-buzz-row {
+      gap: 22px;
+      padding: 0 14px;
+    }
+    .lh-buzz-text {
+      font-size: 16px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Press & Media Buzz",
+  "class": "index-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "LOTS OF BUZZ ABOUT US"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press & Media Buzz"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,96 @@
+{%- comment -%}
+  snippets/age-verification.liquid
+  Premium 18+ Age Verification Modal for Adult Wellness & Intimate E-Commerce
+{%- endcomment -%}
+
+{%- liquid
+  assign enable_gate = true
+  if settings.age_gate_enable == false
+    assign enable_gate = false
+  endif
+
+  assign eyebrow = settings.age_gate_eyebrow | default: '🔞 AGE VERIFICATION'
+  assign title = settings.age_gate_title | default: 'Welcome to Zenvyra'
+  assign description = settings.age_gate_description | default: 'This website contains adult-oriented products intended for individuals aged 18 years or older. By entering this website, you confirm that you are at least 18 years old and legally permitted to view adult products in your location.'
+  assign question = settings.age_gate_question | default: 'Are you 18 years of age or older?'
+  assign confirm_text = settings.age_gate_confirm_btn | default: 'YES, I AM 18+'
+  assign reject_text = settings.age_gate_reject_btn | default: 'NO, I AM UNDER 18'
+  assign redirect_url = settings.age_gate_redirect_url | default: 'https://www.google.com'
+  assign expire_days = settings.age_gate_expire_days | default: 30
+  assign footer_text = settings.age_gate_footer_text | default: 'By continuing, you acknowledge that you meet the minimum legal age requirement.'
+  assign privacy_url = settings.age_gate_privacy_url | default: '/policies/privacy-policy'
+  assign terms_url = settings.age_gate_terms_url | default: '/policies/terms-of-service'
+  assign editor_preview = settings.age_gate_editor_preview | default: false
+-%}
+
+{%- if enable_gate -%}
+  {{ 'age-verification.css' | asset_url | stylesheet_tag }}
+
+  <div 
+    id="AgeGateModal" 
+    class="age-gate-overlay" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="AgeGateTitle" 
+    aria-describedby="AgeGateDesc"
+    data-redirect-url="{{ redirect_url | escape }}"
+    data-expire-days="{{ expire_days }}"
+    data-editor-preview="{% if editor_preview %}true{% else %}false{% endif %}"
+    style="display: none;"
+  >
+    <div class="age-gate-card">
+      
+      <!-- 18+ Visual Badge -->
+      <div class="age-gate-badge" aria-hidden="true">
+        <span>18+</span>
+      </div>
+
+      <!-- Category / Eyebrow -->
+      <div class="age-gate-eyebrow">
+        {{ eyebrow }}
+      </div>
+
+      <!-- Main Title -->
+      <h2 id="AgeGateTitle" class="age-gate-title">
+        {{ title }}
+      </h2>
+
+      <!-- Disclaimer / Description -->
+      <p id="AgeGateDesc" class="age-gate-description">
+        {{ description }}
+      </p>
+
+      <!-- Question Box -->
+      <div class="age-gate-question">
+        {{ question }}
+      </div>
+
+      <!-- Actions -->
+      <div class="age-gate-actions">
+        <!-- BUTTON 1: YES, I AM 18+ -->
+        <button type="button" id="AgeGateConfirmBtn" class="age-gate-btn-confirm" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>{{ confirm_text }}</span>
+        </button>
+
+        <!-- BUTTON 2: NO, I AM UNDER 18 -->
+        <button type="button" id="AgeGateRejectBtn" class="age-gate-btn-reject">
+          <span>{{ reject_text }}</span>
+        </button>
+      </div>
+
+      <!-- Footer Disclaimer & Legal Links -->
+      <p class="age-gate-footer">
+        {{ footer_text }}
+      </p>
+      <div class="age-gate-links">
+        <a href="{{ privacy_url }}">Privacy Policy</a>
+        <span style="color:#34343D;">•</span>
+        <a href="{{ terms_url }}">Terms & Conditions</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{{ 'age-verification.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

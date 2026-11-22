@@ -1,0 +1,464 @@
+{%- liquid
+  assign mob_phone = section.settings.mobile_phone | default: settings.mobile_phone | default: '+91 98765 43210'
+  assign mob_phone_sub = section.settings.mobile_phone_subtext | default: 'Confidential Support • 10 AM - 8 PM'
+  assign mob_email = section.settings.mobile_email | default: settings.mobile_email | default: 'support@zenvyra.com'
+  assign mob_email_sub = section.settings.mobile_email_subtext | default: '100% Discreet Response within 24h'
+-%}
+
+<style>
+  /* ==========================================================================
+     ZENVYRA LUXURY MOBILE NAVIGATION DRAWER
+     Midnight Obsidian & Electric Rose Theme
+     ========================================================================== */
+
+  /* Drawer Container & Background */
+  #NavDrawer,
+  #NavDrawer .drawer__inner,
+  #NavDrawer .mobile-nav-panel,
+  #NavDrawer .modal-header {
+    background-color: #0D0D12 !important;
+  }
+
+  #NavDrawer {
+    top: var(--header-height, 60px) !important;
+    height: calc(100vh - var(--header-height, 60px)) !important;
+    height: calc(100dvh - var(--header-height, 60px)) !important;
+    max-height: calc(100dvh - var(--header-height, 60px)) !important;
+    width: 86vw !important;
+    max-width: 360px !important;
+    position: fixed !important;
+    z-index: 999999 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 15px 0 45px rgba(0, 0, 0, 0.8) !important;
+  }
+
+  /* Drawer Top Search Bar */
+  .zen-mobile-search-bar {
+    padding: 14px 16px;
+    background: #14141B;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .zen-mobile-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .zen-mobile-search-input {
+    width: 100%;
+    height: 42px;
+    background: #1A1A24;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0 42px 0 14px;
+    color: #FFFFFF;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .zen-mobile-search-input:focus {
+    border-color: #FF2D96;
+    box-shadow: 0 0 0 2px rgba(255, 45, 150, 0.25);
+  }
+  .zen-mobile-search-input::placeholder {
+    color: #7E7E8E;
+  }
+  .zen-mobile-search-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    color: #FF2D96;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  /* Text & Link Colors */
+  #NavDrawer,
+  #NavDrawer a,
+  #NavDrawer button,
+  #NavDrawer span,
+  #NavDrawer p,
+  #NavDrawer li,
+  #NavDrawer .drawer__nav-link,
+  #NavDrawer .mobile-nav-trigger,
+  #NavDrawer .mobile-nav-title,
+  #NavDrawer .mobile-collection-title,
+  #NavDrawer .account-text {
+    color: #FFFFFF !important;
+  }
+
+  /* SVGs / Icons */
+  #NavDrawer svg,
+  #NavDrawer .icon {
+    stroke: #FFFFFF !important;
+  }
+
+  #NavDrawer svg.icon-chevron-right path,
+  #NavDrawer .icon-chevron-right-path {
+    stroke: #8E8EA0 !important;
+  }
+
+  /* Menu Links Styling */
+  #NavDrawer .drawer__nav-link,
+  #NavDrawer .mobile-nav-trigger {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 1rem 1.25rem !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    outline: none;
+  }
+
+  #NavDrawer .drawer__nav-link:active,
+  #NavDrawer .mobile-nav-trigger:active,
+  #NavDrawer .drawer__nav-link:hover,
+  #NavDrawer .mobile-nav-trigger:hover {
+    background-color: rgba(255, 45, 150, 0.08) !important;
+    color: #FF2D96 !important;
+  }
+
+  #NavDrawer .drawer__nav-item {
+    border-color: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  /* Headers */
+  #NavDrawer .mobile-nav-header {
+    background: #14141B !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #NavDrawer .mobile-nav-title {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    color: #FFFFFF !important;
+    text-transform: uppercase !important;
+  }
+
+  #NavDrawer .mobile-nav-back {
+    color: #FF2D96 !important;
+    background: rgba(255, 45, 150, 0.1) !important;
+    border: 1px solid rgba(255, 45, 150, 0.25) !important;
+    border-radius: 6px !important;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  #NavDrawer .mobile-nav-back svg {
+    stroke: #FF2D96 !important;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Chevron styling */
+  #NavDrawer .icon-chevron-right {
+    width: 10px;
+    height: 10px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  /* Discreet Trust Strip in Drawer */
+  .zen-mobile-trust-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    background: rgba(255, 45, 150, 0.05);
+    border-top: 1px solid rgba(255, 45, 150, 0.15);
+    border-bottom: 1px solid rgba(255, 45, 150, 0.15);
+    margin: 12px 0;
+  }
+  .zen-trust-badge-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #FFB6D9;
+  }
+  .zen-trust-badge-item svg {
+    stroke: #FF2D96 !important;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Contact Badges Box at Bottom of Drawer */
+  .zen-mobile-contact-wrapper {
+    background: #111116;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px;
+    margin-top: auto;
+  }
+
+  .zen-mobile-contact-header {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #FF2D96;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .zen-mobile-contact-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 45, 150, 0.2);
+  }
+
+  .zen-mobile-contact-card {
+    background: #171720;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .zen-mobile-contact-card:active {
+    transform: scale(0.98);
+    border-color: #FF2D96;
+    background: #1E1E2A;
+  }
+
+  .zen-mobile-contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+  }
+
+  .zen-mobile-contact-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: rgba(255, 45, 150, 0.12);
+    border: 1px solid rgba(255, 45, 150, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zen-mobile-contact-icon svg {
+    stroke: #FF2D96 !important;
+  }
+
+  .zen-mobile-contact-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zen-mobile-contact-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8E8EA0;
+    font-weight: 700;
+  }
+
+  .zen-mobile-contact-val {
+    font-size: 13px;
+    color: #FFFFFF !important;
+    font-weight: 700;
+  }
+
+  .zen-mobile-contact-sub {
+    font-size: 10.5px;
+    color: #8E8EA0;
+    margin-top: 1px;
+  }
+
+  /* Panel Scroll & Layout */
+  #NavDrawer .mobile-nav-panel {
+    height: 100% !important;
+    z-index: 10;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: hidden !important;
+  }
+
+  #NavDrawer .mobile-nav-panel > ul,
+  #NavDrawer .meganav__nav,
+  #NavDrawer .mobile-mega-menu-content {
+    margin: 0px;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+  }
+</style>
+
+<div id="NavDrawer" class="drawer drawer--left">
+  <div class="drawer__inner">
+    <div class="mobile-nav-panel active" data-depth="0">
+
+      <!-- Drawer Search Box -->
+      <div class="zen-mobile-search-bar">
+        <form action="/search" method="get" role="search" class="zen-mobile-search-form">
+          <input 
+            type="search" 
+            name="q" 
+            class="zen-mobile-search-input" 
+            placeholder="Search luxury novelties..." 
+            autocomplete="off"
+            aria-label="Search store"
+          >
+          <input type="hidden" name="type" value="product">
+          <button type="submit" class="zen-mobile-search-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="drawer__nav menu-mobile-footer-content p-0 m-0">
+        {%- assign menu_handle = section.settings.main_linklist | default: 'main-menu' -%}
+        {%- for link in linklists[menu_handle].links -%}
+          {%- assign child_list_handle = link.title | handleize -%}
+          {%- liquid
+            assign mega_block = null
+            for block in section.blocks
+              if block.type == 'latest-mega-menu' or block.type == 'collection-hub' or block.type == 'featured-collection-menu' or block.type == 'shop-by-category'
+                assign menu_title_handle = block.settings.menu_title | handleize
+                if menu_title_handle == child_list_handle
+                  assign mega_block = block
+                  break
+                endif
+              endif
+            endfor
+          -%}
+          {%- if link.links != blank or mega_block != blank -%}
+            <li class="drawer__nav-item">
+              <button
+                type="button"
+                class="mobile-nav-trigger drawer__nav-link drawer__nav-link--top-level w-100 text-left d-flex align-items-center justify-content-between p-3 border-bottom"
+                data-target="#DrawerPanel-{{ child_list_handle }}"
+                aria-expanded="false"
+              >
+                <span class="font-weight-bold">
+                  {%- render 'processMenuTitle', itemName: link.title -%}
+                  {%- render 'processMenuLabel', itemName: link.title -%}
+                </span>
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  role="presentation"
+                  class="icon icon-chevron-right"
+                  viewBox="0 0 10 10"
+                  height="10"
+                  width="10"
+                >
+                  <path d="M2.5 1L6.5 5L2.5 9" stroke="currentColor" stroke-width="1.5" fill="none" class="icon-chevron-right-path" />
+                </svg>
+              </button>
+
+              <div class="mobile-nav-panel hidden" id="DrawerPanel-{{ child_list_handle }}" data-depth="1">
+                <div class="mobile-nav-header">
+                  <button type="button" class="mobile-nav-back">{%- render 'icon-arrow-left' -%}</button>
+                  <span class="mobile-nav-title">{{ link.title }}</span>
+                </div>
+                <ul class="meganav__nav p-0">
+                  {%- render 'drawer-nav', link: link, block: mega_block -%}
+                </ul>
+              </div>
+            </li>
+          {%- else -%}
+            <li class="drawer__nav-item">
+              <a
+                href="{{ link.url }}"
+                class="drawer__nav-link drawer__nav-link--top-level d-block p-3 border-bottom"
+                {% if link.active %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {%- render 'processMenuTitle', itemName: link.title -%}
+                {%- render 'processMenuLabel', itemName: link.title -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      <!-- Discreet Trust Badges Strip -->
+      <div class="zen-mobile-trust-badges">
+        <div class="zen-trust-badge-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>100% Plain Packaging • No Brand Mention</span>
+        </div>
+        <div class="zen-trust-badge-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Body-Safe Medical Grade Silicone</span>
+        </div>
+        <div class="zen-trust-badge-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <span>Cash on Delivery (COD) Available</span>
+        </div>
+      </div>
+
+      <!-- Contact Badges at Bottom of Drawer -->
+      <div class="zen-mobile-contact-wrapper">
+        <div class="zen-mobile-contact-header">Confidential Care & Support</div>
+
+        {%- if mob_phone != blank -%}
+          <div class="zen-mobile-contact-card">
+            <a href="tel:{{ mob_phone | remove: ' ' }}" class="zen-mobile-contact-link">
+              <div class="zen-mobile-contact-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="zen-mobile-contact-info">
+                <span class="zen-mobile-contact-label">Discreet Call & WhatsApp</span>
+                <strong class="zen-mobile-contact-val">{{ mob_phone }}</strong>
+                {%- if mob_phone_sub != blank -%}
+                  <small class="zen-mobile-contact-sub">{{ mob_phone_sub }}</small>
+                {%- endif -%}
+              </div>
+            </a>
+          </div>
+        {%- endif -%}
+
+        {%- if mob_email != blank -%}
+          <div class="zen-mobile-contact-card">
+            <a href="mailto:{{ mob_email }}" class="zen-mobile-contact-link">
+              <div class="zen-mobile-contact-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="zen-mobile-contact-info">
+                <span class="zen-mobile-contact-label">Confidential Email</span>
+                <strong class="zen-mobile-contact-val">{{ mob_email }}</strong>
+                {%- if mob_email_sub != blank -%}
+                  <small class="zen-mobile-contact-sub">{{ mob_email_sub }}</small>
+                {%- endif -%}
+              </div>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>

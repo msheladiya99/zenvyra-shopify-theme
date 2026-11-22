@@ -1,0 +1,602 @@
+{% comment %}
+  Global Floating Shoppable Video - Data Section
+  This section provides settings and video data to the global window object.
+  It does NOT render UI directly.
+{% endcomment %}
+
+{%- liquid
+  assign st = section.settings
+  assign videos = section.blocks | where: 'type', 'video_item'
+-%}
+
+{%- if st.enable_floating_video -%}
+  <style>
+    .shoppable-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(5px);
+      padding: 30px 0;
+      overflow: hidden;
+    }
+
+    .shoppable-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .shoppable-modal__close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 36px;
+      cursor: pointer;
+      z-index: 10005;
+      line-height: 1;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 14px;
+    }
+
+    .shoppable-modal__container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .shoppable-modal__track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .shoppable-modal__slide {
+      position: absolute;
+      width: 90vw;
+      max-width: 420px;
+      height: auto;
+      max-height: calc(100vh - 100px);
+      display: none;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @media (max-height: 700px) {
+      .shoppable-modal__slide {
+        max-width: 350px;
+        max-height: calc(100vh - 60px);
+      }
+    }
+
+    .shoppable-modal__slide.active {
+      display: flex;
+      opacity: 1;
+      z-index: 10;
+      transform: translateX(0) scale(1.05);
+      pointer-events: auto;
+    }
+
+    .shoppable-modal__slide.prev,
+    .shoppable-modal__slide.next {
+      display: flex;
+      opacity: 0.5;
+      z-index: 5;
+      pointer-events: auto;
+    }
+
+    .shoppable-modal__slide.prev {
+      transform: translateX(calc(-100% - 40px)) scale(0.85);
+    }
+
+    .shoppable-modal__slide.next {
+      transform: translateX(calc(100% + 40px)) scale(0.85);
+    }
+
+    .vertical-layout .shoppable-modal__slide.prev {
+      transform: translateY(calc(-100% - 40px)) scale(1);
+    }
+
+    .vertical-layout .shoppable-modal__slide.next {
+      transform: translateY(calc(100% + 40px)) scale(1);
+    }
+
+    .shoppable-modal__card {
+      background: #fff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      position: relative;
+      border-radius: 14px;
+      max-height: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .shoppable-modal__card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .vertical-layout .shoppable-modal__card {
+      height: auto;
+      width: 420px;
+      max-width: 90vw;
+      border-radius: 16px;
+      margin: 0 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .shoppable-modal__video {
+      width: 100%;
+      position: relative;
+      aspect-ratio: 8 / 11;
+      max-height: 55vh;
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .shoppable-modal__video video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vertical-layout .shoppable-modal__video {
+      aspect-ratio: 2.2 / 4;
+      max-height: 60vh;
+    }
+
+    @media (max-height: 700px) {
+      .shoppable-modal__video {
+        max-height: 45vh;
+      }
+      .vertical-layout .shoppable-modal__video {
+        max-height: 50vh;
+      }
+    }
+
+    .shoppable-modal__info {
+      padding: 20px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vertical-layout .shoppable-modal__info {
+      position: absolute;
+      bottom: 20px;
+      left: 15px;
+      right: 15px;
+      width: calc(100% - 30px);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 15px;
+      backdrop-filter: blur(10px);
+      z-index: 20;
+      border-radius: 12px;
+    }
+
+    .shoppable-modal__product {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .shoppable-modal__thumb {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .shoppable-modal__details {
+      flex: 1;
+    }
+
+    .shoppable-modal__title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      color: #000;
+      text-transform: capitalize;
+    }
+
+    .shoppable-modal__price {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .shoppable-modal__btn {
+      background: {{ st.button_bg_color | default: '#8B572A' }};
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .shoppable-modal__arrows {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      pointer-events: none;
+      transform: translateY(-50%);
+      z-index: 10002;
+    }
+
+    .vertical-layout .shoppable-modal__arrows {
+      display: none;
+    }
+
+    .vertical-nav-buttons {
+      display: none;
+      position: absolute;
+      right: 30%;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      gap: 15px;
+      z-index: 10010;
+    }
+
+    .vertical-layout .vertical-nav-buttons {
+      display: flex;
+    }
+
+    .v-nav-btn {
+      width: 44px;
+      height: 44px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border: none;
+      transition: transform 0.2s ease;
+      padding: 0;
+      flex-shrink: 0;
+      min-width: 44px;
+    }
+
+    .v-nav-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #000;
+    }
+
+    .shoppable-modal__arrow {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      color: #000;
+      border: none;
+      transition: transform 0.2s;
+      padding: 0;
+      flex-shrink: 0;
+      min-width: 50px;
+    }
+
+    .shoppable-modal__arrow svg {
+      width: 24px;
+      height: 24px;
+      fill: #000;
+    }
+
+    @media (max-width: 767px) {
+      .shoppable-modal__slide.prev,
+      .shoppable-modal__slide.next {
+        display: none;
+      }
+      .shoppable-modal .shoppable-modal__arrow {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+      }
+      .shoppable-modal__arrows{
+        display: none;
+      }
+      .vertical-nav-buttons {
+        display: none !important;
+      }
+      .vertical-layout .shoppable-modal__video{
+        aspect-ratio: 1 / 2;
+      }
+      .shoppable-modal__slide.active{
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .shoppable-modal__video{
+        aspect-ratio: 9 / 13;
+      }
+      .shoppable-modal__slide{
+        max-width: 350px;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .vertical-nav-buttons{
+        right: 16%;
+      }
+      .vertical-layout .shoppable-modal__slide.next {
+        transform: translateY(calc(100% + 40px)) scale(0.95);
+      }
+      .vertical-layout .shoppable-modal__slide.prev {
+        transform: translateY(calc(-100% - 40px)) scale(0.95);
+      }
+      .vertical-layout .shoppable-modal__slide.active {
+        transform: translateY(0) scale(1.10);
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1200px) {
+      .shoppable-modal__slide{
+        max-width: 320px;
+      }
+      .vertical-nav-buttons{
+        right: 26%;
+      }
+      .vertical-layout .shoppable-modal__slide.prev{
+        transform: translateY(calc(-100% - 40px)) scale(0.85);
+      }
+      .vertical-layout .shoppable-modal__slide.next{
+        transform: translateY(calc(100% + 40px)) scale(0.85);
+      }
+      .vertical-layout .shoppable-modal__slide.active{
+        transform: translateY(0) scale(1.20);
+      }
+    }
+
+    @media (min-width: 1441px) and (max-width: 1920px) {
+      .vertical-nav-buttons{
+        right: 33%;
+      }
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+
+  <script>
+    window.GlobalFloatingVideo = {
+      enabled: {{ st.enable_floating_video | json }},
+      width: {{ st.width | json }},
+      position: {{ st.position | json }},
+      aspect_ratio: {{ st.aspect_ratio | json }},
+      visibility: {
+        home: {{ st.show_on_home | json }},
+        product: {{ st.show_on_product | json }},
+        collection: {{ st.show_on_collection | json }},
+        page: {{ st.show_on_page | json }}
+      },
+      videos: [
+        {%- for block in videos -%}
+          {%- liquid
+             assign video_url = block.settings.video.sources | where: 'format', 'mp4' | first | default: block.settings.video.sources[0]
+          -%}
+          {
+            "id": {{ block.id | json }},
+            "video_src": {{ video_url.url | json }},
+            "product": {
+              "title": {{ all_products[block.settings.product].title | json }},
+              "price": {{ all_products[block.settings.product].price | money | json }},
+              "url": {{ all_products[block.settings.product].url | json }},
+              "featured_image": {{ all_products[block.settings.product].featured_media | image_url: width: 200 | json }}
+            },
+            "button_text": {{ block.settings.button_text | default: 'Shop Now' | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+      mobile_enabled: {{ st.enable_floating_video_mobile | default: false | json }},
+      mobile_width: {{ st.width_mobile | default: 120 | json }}
+    };
+  </script>
+
+  <style>
+    @media (max-width: 767px) {
+      #GlobalFloatingWrapper {
+        width: {{ st.width_mobile | default: 120 }}px !important;
+        display: {% if st.enable_floating_video_mobile %} block {% else %} none {% endif %} !important;
+      }
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Global Floating Video",
+  "tag": "section",
+  "class": "global-floating-video-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_floating_video",
+      "label": "Enable Floating Video",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Video Width",
+      "default": 180
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_floating_video_mobile",
+      "label": "Enable Floating Video on Mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "width_mobile",
+      "min": 80,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Video Width (Mobile)",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "right", "label": "Bottom Right" },
+        { "value": "left", "label": "Bottom Left" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect Ratio",
+      "options": [
+        { "value": "1/1", "label": "1:1 (Square)" },
+        { "value": "3/4", "label": "3:4 (Portrait)" },
+        { "value": "9/16", "label": "9:16 (Reels/Recommended)" }
+      ],
+      "default": "9/16"
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "Modal Layout Style",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal (Carousel)" },
+        { "value": "vertical", "label": "Vertical (Reel Style)" }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "header",
+      "content": "Page Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_page",
+      "label": "Show on All Pages",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Other pages"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_home",
+      "label": "Show on Home Page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_product",
+      "label": "Show on Product Pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_collection",
+      "label": "Show on Collection Pages",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Aesthetics"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Shop Button Background",
+      "default": "#8B572A"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_item",
+      "name": "Shoppable Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked Product"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

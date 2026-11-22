@@ -1,0 +1,1389 @@
+{%- liquid
+  assign section_id = section.id
+  assign container_type = section.settings.container_type | default: 'container-fluid'
+  if section.settings.full_width
+    assign container_type = 'full-width'
+  endif
+
+  assign border_enable = section.settings.enable_border
+  assign border_color = section.settings.border_color
+  assign border_width = section.settings.border_width
+  assign border_radius = section.settings.border_radius
+  assign border_radius_mobile = section.settings.border_radius_mobile
+  assign desktop_height = section.settings.desktop_height
+  assign mobile_height = section.settings.mobile_height
+  assign autoplay = section.settings.autoplay
+  assign autoplay_speed = section.settings.autoplay_speed | times: 1000
+  assign show_dots = section.settings.show_dots
+  assign show_arrows = section.settings.show_arrows
+  assign transition_effect = section.settings.transition_effect
+
+  assign first_block = section.blocks.first
+  assign aspect_ratio = 2.35
+  assign aspect_ratio_mb = 1.33
+
+  if first_block != blank
+    if first_block.settings.image_desktop != blank
+      assign aspect_ratio = first_block.settings.image_desktop.aspect_ratio
+    endif
+
+    if first_block.settings.image_mobile != blank
+      assign aspect_ratio_mb = first_block.settings.image_mobile.aspect_ratio
+    elsif first_block.settings.image_desktop != blank
+      assign aspect_ratio_mb = first_block.settings.image_desktop.aspect_ratio
+    endif
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section_id }} {
+    --kasutam-padding-top: {{ section.settings.padding_top }}px;
+    --kasutam-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --kasutam-padding-top-mb: {{ section.settings.padding_top_mobile }}px;
+    --kasutam-padding-bottom-mb: {{ section.settings.padding_bottom_mobile }}px;
+    --kasutam-bg-color: {{ section.settings.section_bg_color | default: 'transparent' }};
+    --kasutam-card-bg: {{ section.settings.card_bg_color | default: '#FAF6EE' }};
+    --kasutam-border-color: {{ border_color | default: '#4A602C' }};
+    --kasutam-border-width: {{ border_width }}px;
+    --kasutam-border-radius: {{ border_radius }}px;
+    --kasutam-border-radius-mb: {{ border_radius_mobile }}px;
+    --kasutam-dot-color: {{ section.settings.dot_color | default: '#4A602C' }};
+    --kasutam-dot-active: {{ section.settings.dot_active_color | default: '#4A602C' }};
+    --kasutam-arrow-color: {{ section.settings.arrow_color | default: '#4A602C' }};
+    --kasutam-arrow-bg: {{ section.settings.arrow_bg_color | default: 'rgba(255, 255, 255, 0.85)' }};
+    --kasutam-aspect-ratio: {{ aspect_ratio }};
+    --kasutam-aspect-ratio-mb: {{ aspect_ratio_mb }};
+  }
+
+  .kasutam-slideshow-section {
+    padding-top: var(--kasutam-padding-top-mb);
+    padding-bottom: var(--kasutam-padding-bottom-mb);
+    background-color: var(--kasutam-bg-color);
+  }
+
+  @media screen and (min-width: 750px) {
+    .kasutam-slideshow-section {
+      padding-top: var(--kasutam-padding-top);
+      padding-bottom: var(--kasutam-padding-bottom);
+    }
+  }
+
+  .kasutam-slideshow-container {
+    margin: 0 auto;
+    position: relative;
+    width: 100%;
+  }
+
+  .kasutam-slideshow-container.container-container-fluid {
+    width: 100%;
+    max-width: 1600px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kasutam-slideshow-container.container-container-fluid {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .kasutam-slideshow-container.container-full-width {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .kasutam-slideshow-container.container-page-width {
+    width: 100%;
+    max-width: var(--page-width, 1200px);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .kasutam-slideshow-card {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--kasutam-card-bg);
+    border-radius: var(--kasutam-border-radius-mb);
+    {% if border_enable %}
+      border: var(--kasutam-border-width) solid var(--kasutam-border-color);
+    {% endif %}
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+  }
+
+  .container-full-width .kasutam-slideshow-card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kasutam-slideshow-card {
+      border-radius: var(--kasutam-border-radius);
+    }
+    .container-full-width .kasutam-slideshow-card {
+      border-radius: 0;
+    }
+  }
+
+  .kasutam-slider-track {
+    display: flex;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: transform;
+  }
+
+  .kasutam-slideshow-card.effect-fade .kasutam-slider-track {
+    display: block;
+    transform: none !important;
+  }
+
+  /* Slide Item */
+  .kasutam-slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kasutam-slideshow-card.effect-fade .kasutam-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease-in-out, visibility 0.7s ease-in-out;
+    z-index: 1;
+  }
+
+  .kasutam-slideshow-card.effect-fade .kasutam-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  /* Slide Heights */
+  .kasutam-slideshow-card.kasutam-adapt-mobile {
+    height: auto;
+    aspect-ratio: var(--kasutam-aspect-ratio-mb);
+  }
+  .kasutam-mb-height-small { height: 280px; }
+  .kasutam-mb-height-medium { height: 380px; }
+  .kasutam-mb-height-large { height: 480px; }
+  .kasutam-mb-height-full_screen { height: 75vh; }
+
+  @media screen and (min-width: 750px) {
+    .kasutam-slideshow-card.kasutam-adapt-desktop {
+      height: auto;
+      aspect-ratio: var(--kasutam-aspect-ratio);
+    }
+    .kasutam-height-small { height: 450px; }
+    .kasutam-height-medium { height: 550px; }
+    .kasutam-height-large { height: 700px; }
+    .kasutam-height-full_screen { height: 90vh; }
+  }
+
+  /* Media wrapper */
+  .kasutam-slide-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .kasutam-slide-media img,
+  .kasutam-slide-media video,
+  .kasutam-slide-media iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: none;
+  }
+
+  .kasutam-media-desktop {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kasutam-media-mobile {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kasutam-has-mobile-media .kasutam-media-desktop {
+      display: none;
+    }
+    .kasutam-has-mobile-media .kasutam-media-mobile {
+      display: block;
+    }
+  }
+
+  /* Overlay */
+  .kasutam-slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Slide Content Box */
+  .kasutam-slide-content-wrapper {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kasutam-slide-content-wrapper {
+      padding: 4rem 3.5rem;
+    }
+  }
+
+  /* Content Positions */
+  .pos-top-left { align-items: flex-start; justify-content: flex-start; }
+  .pos-top-center { align-items: flex-start; justify-content: center; }
+  .pos-top-right { align-items: flex-start; justify-content: flex-end; }
+  .pos-middle-left { align-items: center; justify-content: flex-start; }
+  .pos-center { align-items: center; justify-content: center; }
+  .pos-middle-right { align-items: center; justify-content: flex-end; }
+  .pos-bottom-left { align-items: flex-end; justify-content: flex-start; }
+  .pos-bottom-center { align-items: flex-end; justify-content: center; }
+  .pos-bottom-right { align-items: flex-end; justify-content: flex-end; }
+
+  .kasutam-slide-content {
+    max-width: 600px;
+    width: 100%;
+    color: #ffffff;
+  }
+
+  .text-align-left { text-align: left; }
+  .text-align-center { text-align: center; }
+  .text-align-right { text-align: right; }
+
+  .kasutam-subheading {
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .kasutam-heading {
+    margin: 0 0 1rem 0;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .heading-small { font-size: 1.75rem; }
+  .heading-medium { font-size: 2.5rem; }
+  .heading-large { font-size: 3.5rem; }
+
+  @media screen and (max-width: 749px) {
+    .heading-small { font-size: 1.4rem; }
+    .heading-medium { font-size: 1.8rem; }
+    .heading-large { font-size: 2.2rem; }
+  }
+
+  .kasutam-description {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    opacity: 0.95;
+  }
+
+  .kasutam-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .text-align-center .kasutam-buttons { justify-content: center; }
+  .text-align-right .kasutam-buttons { justify-content: flex-end; }
+
+  .kasutam-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .kasutam-btn-primary {
+    background-color: var(--kasutam-border-color);
+    color: #ffffff;
+    border: 2px solid var(--kasutam-border-color);
+  }
+  .kasutam-btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  .kasutam-btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .kasutam-btn-secondary:hover {
+    background-color: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+  }
+
+  .kasutam-slide-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+  }
+
+  /* Custom Pagination Dots (Matching Screenshot 2 UI) */
+  .kasutam-dots-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .kasutam-dot {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 0 !important;
+    min-height: 0 !important;
+    line-height: 1 !important;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .kasutam-dot:focus,
+  .kasutam-dot:active,
+  .kasutam-dot:hover {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  /* Inactive dot: Soft filled circle */
+  .kasutam-dot span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--kasutam-dot-color, #4A602C);
+    opacity: 0.4;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    border: none !important;
+  }
+
+  .kasutam-dot:hover span {
+    opacity: 0.75;
+    transform: scale(1.15);
+  }
+
+  /* Active dot: Smooth expanded pill indicator */
+  .kasutam-dot.is-active span {
+    width: 30px;
+    height: 10px;
+    border-radius: 10px;
+    background-color: var(--kasutam-dot-active, #4A602C);
+    opacity: 1;
+  }
+
+  /* Navigation Arrows */
+  .kasutam-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--kasutam-arrow-bg);
+    color: var(--kasutam-arrow-color);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  .kasutam-arrow:hover {
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+  .kasutam-arrow-prev { left: 16px; }
+  .kasutam-arrow-next { right: 16px; }
+
+  @media screen and (max-width: 749px) {
+    .kasutam-arrow {
+      width: 34px;
+      height: 34px;
+    }
+    .kasutam-arrow-prev { left: 8px; }
+    .kasutam-arrow-next { right: 8px; }
+  }
+
+  .kasutam-arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+
+<div class="kasutam-slideshow-section" id="kasutam-slideshow-{{ section_id }}">
+  <div class="kasutam-slideshow-container container-{{ container_type }}">
+    <div
+      class="kasutam-slideshow-card effect-{{ transition_effect }} {% if desktop_height == 'adapt_to_first' %}kasutam-adapt-desktop{% else %}kasutam-height-{{ desktop_height }}{% endif %} {% if mobile_height == 'adapt_to_first' %}kasutam-adapt-mobile{% else %}kasutam-mb-height-{{ mobile_height }}{% endif %}"
+      data-autoplay="{{ autoplay }}"
+      data-speed="{{ autoplay_speed }}"
+      data-effect="{{ transition_effect }}"
+    >
+      <div class="kasutam-slider-track">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign media_type = block.settings.media_type
+            assign img_desktop = block.settings.image_desktop
+            assign img_mobile = block.settings.image_mobile
+            assign video_desktop = block.settings.video_desktop
+            assign video_mobile = block.settings.video_mobile
+            assign video_url_desktop = block.settings.video_url_desktop
+            assign video_url_mobile = block.settings.video_url_mobile
+            assign has_mobile = false
+            if img_mobile != blank or video_mobile != blank or video_url_mobile != blank
+              assign has_mobile = true
+            endif
+          -%}
+
+          <div
+            class="kasutam-slide {% if forloop.first %}is-active{% endif %} {% if has_mobile %}kasutam-has-mobile-media{% endif %}"
+            data-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <!-- Media Layer -->
+            <div class="kasutam-slide-media">
+              {%- if media_type == 'video' -%}
+                <!-- Desktop Video -->
+                <div class="kasutam-media-desktop">
+                  {%- if video_desktop != blank -%}
+                    {{
+                      video_desktop
+                      | video_tag:
+                        autoplay: true,
+                        loop: block.settings.video_loop,
+                        muted: block.settings.video_mute,
+                        controls: block.settings.video_controls,
+                        playsinline: true,
+                        poster: block.settings.poster_image
+                    }}
+                  {%- elsif video_url_desktop != blank -%}
+                    {%- if video_url_desktop contains '.mp4' or video_url_desktop contains '.webm' -%}
+                      <video
+                        src="{{ video_url_desktop }}"
+                        {% if block.settings.video_autoplay %}autoplay{% endif %}
+                        {% if block.settings.video_loop %}loop{% endif %}
+                        {% if block.settings.video_mute %}muted{% endif %}
+                        playsinline
+                        {% if block.settings.poster_image %}poster="{{ block.settings.poster_image | image_url: width: 1400 }}"{% endif %}
+                      ></video>
+                    {%- elsif video_url_desktop contains 'youtube.com' or video_url_desktop contains 'youtu.be' -%}
+                      {%- assign yt_id = video_url_desktop | split: 'v=' | last | split: '&' | first -%}
+                      <iframe
+                        src="https://www.youtube.com/embed/{{ yt_id }}?autoplay=1&mute=1&loop=1&playlist={{ yt_id }}&controls=0&showinfo=0"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                      ></iframe>
+                    {%- elsif video_url_desktop contains 'vimeo.com' -%}
+                      {%- assign vm_id = video_url_desktop | split: '/' | last -%}
+                      <iframe
+                        src="https://player.vimeo.com/video/{{ vm_id }}?autoplay=1&muted=1&loop=1&background=1"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen
+                      ></iframe>
+                    {%- endif -%}
+                  {%- elsif img_desktop != blank -%}
+                    {{ img_desktop | image_url: width: 2000 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+
+                <!-- Mobile Video -->
+                <div class="kasutam-media-mobile">
+                  {%- if video_mobile != blank -%}
+                    {{
+                      video_mobile
+                      | video_tag:
+                        autoplay: true,
+                        loop: block.settings.video_loop,
+                        muted: block.settings.video_mute,
+                        controls: block.settings.video_controls,
+                        playsinline: true,
+                        poster: block.settings.poster_image
+                    }}
+                  {%- elsif video_url_mobile != blank -%}
+                    {%- if video_url_mobile contains '.mp4' or video_url_mobile contains '.webm' -%}
+                      <video
+                        src="{{ video_url_mobile }}"
+                        {% if block.settings.video_autoplay %}autoplay{% endif %}
+                        {% if block.settings.video_loop %}loop{% endif %}
+                        {% if block.settings.video_mute %}muted{% endif %}
+                        playsinline
+                      ></video>
+                    {%- endif -%}
+                  {%- elsif img_mobile != blank -%}
+                    {{ img_mobile | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+                  {%- elsif video_desktop != blank -%}
+                    {{
+                      video_desktop
+                      | video_tag:
+                        autoplay: true,
+                        loop: block.settings.video_loop,
+                        muted: block.settings.video_mute,
+                        playsinline: true
+                    }}
+                  {%- endif -%}
+                </div>
+
+              {%- else -%}
+                <!-- Image Slide -->
+                <div class="kasutam-media-desktop">
+                  {%- if img_desktop != blank -%}
+                    {{ img_desktop | image_url: width: 2000 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+
+                <div class="kasutam-media-mobile">
+                  {%- if img_mobile != blank -%}
+                    {{ img_mobile | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+                  {%- elsif img_desktop != blank -%}
+                    {{ img_desktop | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.heading }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Overlay -->
+            {%- if block.settings.overlay_opacity > 0 -%}
+              {%- assign opacity_dec = block.settings.overlay_opacity | divided_by: 100.0 -%}
+              <div
+                class="kasutam-slide-overlay"
+                style="background-color: {{ block.settings.overlay_color }}; opacity: {{ opacity_dec }};"
+              ></div>
+            {%- endif -%}
+
+            <!-- Content -->
+            {%- if block.settings.heading != blank or block.settings.subheading != blank or block.settings.description != blank or block.settings.button_1_label != blank -%}
+              <div class="kasutam-slide-content-wrapper pos-{{ block.settings.content_position }}">
+                <div class="kasutam-slide-content text-align-{{ block.settings.text_alignment }}">
+                  {%- if block.settings.subheading != blank -%}
+                    <div class="kasutam-subheading" style="color: {{ block.settings.subheading_color }};">
+                      {{ block.settings.subheading }}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.heading != blank -%}
+                    <h2 class="kasutam-heading heading-{{ block.settings.heading_size }}" style="color: {{ block.settings.heading_color }};">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {%- endif -%}
+
+                  {%- if block.settings.description != blank -%}
+                    <div class="kasutam-description" style="color: {{ block.settings.description_color }};">
+                      {{ block.settings.description }}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.button_1_label != blank or block.settings.button_2_label != blank -%}
+                    <div class="kasutam-buttons">
+                      {%- if block.settings.button_1_label != blank -%}
+                        <a
+                          href="{{ block.settings.button_1_link | default: '#' }}"
+                          class="kasutam-btn {{ block.settings.button_1_style }}"
+                        >
+                          {{ block.settings.button_1_label }}
+                        </a>
+                      {%- endif -%}
+
+                      {%- if block.settings.button_2_label != blank -%}
+                        <a
+                          href="{{ block.settings.button_2_link | default: '#' }}"
+                          class="kasutam-btn {{ block.settings.button_2_style }}"
+                        >
+                          {{ block.settings.button_2_label }}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+            <!-- Entire Slide Link -->
+            {%- if block.settings.slide_link != blank and block.settings.button_1_label == blank -%}
+              <a href="{{ block.settings.slide_link }}" class="kasutam-slide-link" aria-label="{{ block.settings.heading | default: 'Slide link' }}"></a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Custom Dots Pagination -->
+      {%- if show_dots and section.blocks.size > 1 -%}
+        <div class="kasutam-dots-container" role="tablist">
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="kasutam-dot {% if forloop.first %}is-active{% endif %}"
+              data-slide="{{ forloop.index0 }}"
+              role="tab"
+              aria-label="Go to slide {{ forloop.index }}"
+            >
+              <span></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <!-- Navigation Arrows -->
+      {%- if show_arrows and section.blocks.size > 1 -%}
+        <button type="button" class="kasutam-arrow kasutam-arrow-prev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="kasutam-arrow kasutam-arrow-next" aria-label="Next slide">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    class KasutamSlideshow {
+      constructor(container) {
+        this.container = container;
+        this.card = container.querySelector('.kasutam-slideshow-card');
+        this.track = container.querySelector('.kasutam-slider-track');
+        this.slides = Array.from(container.querySelectorAll('.kasutam-slide'));
+        this.dots = Array.from(container.querySelectorAll('.kasutam-dot'));
+        this.prevBtn = container.querySelector('.kasutam-arrow-prev');
+        this.nextBtn = container.querySelector('.kasutam-arrow-next');
+
+        if (!this.slides.length) return;
+
+        this.currentIndex = 0;
+        this.totalSlides = this.slides.length;
+        this.autoplay = this.card.dataset.autoplay === 'true';
+        this.speed = parseInt(this.card.dataset.speed) || 5000;
+        this.effect = this.card.dataset.effect || 'slide';
+        this.timer = null;
+        this.touchStartX = 0;
+        this.touchEndX = 0;
+
+        this.init();
+      }
+
+      init() {
+        this.bindEvents();
+        this.updateSlide(0);
+
+        if (this.autoplay && this.totalSlides > 1) {
+          this.startAutoplay();
+        }
+      }
+
+      bindEvents() {
+        if (this.prevBtn) {
+          this.prevBtn.addEventListener('click', () => {
+            this.prev();
+            this.resetAutoplay();
+          });
+        }
+
+        if (this.nextBtn) {
+          this.nextBtn.addEventListener('click', () => {
+            this.next();
+            this.resetAutoplay();
+          });
+        }
+
+        this.dots.forEach((dot) => {
+          dot.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.slide);
+            this.goTo(index);
+            this.resetAutoplay();
+          });
+        });
+
+        // Touch swipe support
+        this.card.addEventListener('touchstart', (e) => {
+          this.touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        this.card.addEventListener('touchend', (e) => {
+          this.touchEndX = e.changedTouches[0].screenX;
+          this.handleSwipe();
+        }, { passive: true });
+
+        // Pause autoplay on mouse enter / resume on leave
+        this.card.addEventListener('mouseenter', () => this.stopAutoplay());
+        this.card.addEventListener('mouseleave', () => {
+          if (this.autoplay) this.startAutoplay();
+        });
+      }
+
+      handleSwipe() {
+        const threshold = 40;
+        if (this.touchEndX < this.touchStartX - threshold) {
+          this.next();
+          this.resetAutoplay();
+        } else if (this.touchEndX > this.touchStartX + threshold) {
+          this.prev();
+          this.resetAutoplay();
+        }
+      }
+
+      goTo(index) {
+        if (index < 0) {
+          this.currentIndex = this.totalSlides - 1;
+        } else if (index >= this.totalSlides) {
+          this.currentIndex = 0;
+        } else {
+          this.currentIndex = index;
+        }
+        this.updateSlide(this.currentIndex);
+      }
+
+      next() {
+        this.goTo(this.currentIndex + 1);
+      }
+
+      prev() {
+        this.goTo(this.currentIndex - 1);
+      }
+
+      updateSlide(index) {
+        // Track movement for slide effect
+        if (this.effect === 'slide') {
+          this.track.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        // Active class update
+        this.slides.forEach((slide, i) => {
+          if (i === index) {
+            slide.classList.add('is-active');
+            this.playMedia(slide);
+          } else {
+            slide.classList.remove('is-active');
+            this.pauseMedia(slide);
+          }
+        });
+
+        // Update pagination dots
+        this.dots.forEach((dot, i) => {
+          if (i === index) {
+            dot.classList.add('is-active');
+            dot.setAttribute('aria-selected', 'true');
+          } else {
+            dot.classList.remove('is-active');
+            dot.setAttribute('aria-selected', 'false');
+          }
+        });
+      }
+
+      playMedia(slide) {
+        const videos = slide.querySelectorAll('video');
+        videos.forEach((vid) => {
+          if (vid.autoplay) {
+            vid.play().catch(() => {});
+          }
+        });
+      }
+
+      pauseMedia(slide) {
+        const videos = slide.querySelectorAll('video');
+        videos.forEach((vid) => vid.pause());
+      }
+
+      startAutoplay() {
+        this.stopAutoplay();
+        this.timer = setInterval(() => this.next(), this.speed);
+      }
+
+      stopAutoplay() {
+        if (this.timer) clearInterval(this.timer);
+      }
+
+      resetAutoplay() {
+        if (this.autoplay) {
+          this.startAutoplay();
+        }
+      }
+    }
+
+    // Initialize on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      const section = document.getElementById('kasutam-slideshow-{{ section_id }}');
+      if (section) new KasutamSlideshow(section);
+    });
+
+    // Theme Customizer event handling
+    document.addEventListener('shopify:section:load', (e) => {
+      if (e.detail.sectionId === '{{ section_id }}') {
+        const section = document.getElementById('kasutam-slideshow-{{ section_id }}');
+        if (section) new KasutamSlideshow(section);
+      }
+    });
+
+    document.addEventListener('shopify:block:select', (e) => {
+      const slide = e.target.closest('.kasutam-slide');
+      if (slide) {
+        const index = parseInt(slide.dataset.index);
+        const section = document.getElementById('kasutam-slideshow-{{ section_id }}');
+        if (section && section._slideshowInstance) {
+          section._slideshowInstance.goTo(index);
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Kasutam Hero Slideshow",
+  "tag": "section",
+  "class": "kasutam-hero-slideshow-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "container_type",
+      "label": "Container Width",
+      "options": [
+        { "value": "container-fluid", "label": "Container Fluid (Wide)" },
+        { "value": "full-width", "label": "Full Width (100% Edge-to-Edge)" },
+        { "value": "page-width", "label": "Page Width (Contained 1200px)" }
+      ],
+      "default": "container-fluid"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width layout (100%)",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        { "value": "adapt_to_first", "label": "Adapt to first image" },
+        { "value": "small", "label": "Small (450px)" },
+        { "value": "medium", "label": "Medium (550px)" },
+        { "value": "large", "label": "Large (700px)" },
+        { "value": "full_screen", "label": "Full Screen (90vh)" }
+      ],
+      "default": "adapt_to_first"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile Height",
+      "options": [
+        { "value": "adapt_to_first", "label": "Adapt to first image" },
+        { "value": "small", "label": "Small (280px)" },
+        { "value": "medium", "label": "Medium (380px)" },
+        { "value": "large", "label": "Large (480px)" },
+        { "value": "full_screen", "label": "Full Screen (75vh)" }
+      ],
+      "default": "adapt_to_first"
+    },
+    {
+      "type": "header",
+      "content": "Card Border & Styling"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "label": "Enable outer card border",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#4A602C"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Width",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Border Radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile Border Radius",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background",
+      "default": "#FAF6EE"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background",
+      "default": "#FAF6EE"
+    },
+    {
+      "type": "header",
+      "content": "Slideshow Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Speed",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "transition_effect",
+      "label": "Transition Effect",
+      "options": [
+        { "value": "slide", "label": "Slide" },
+        { "value": "fade", "label": "Fade" }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Navigation Dots",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Inactive Dot Color",
+      "default": "#4A602C"
+    },
+    {
+      "type": "color",
+      "id": "dot_active_color",
+      "label": "Active Dot Color",
+      "default": "#4A602C"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Navigation Arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Icon Color",
+      "default": "#4A602C"
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg_color",
+      "label": "Arrow Background Color",
+      "default": "rgba(255, 255, 255, 0.85)"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Top Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop Bottom Padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Top Padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Bottom Padding",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Media Configuration"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media Type",
+          "options": [
+            { "value": "image", "label": "Image" },
+            { "value": "video", "label": "Video" }
+          ],
+          "default": "image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image (Optional)"
+        },
+        {
+          "type": "video",
+          "id": "video_desktop",
+          "label": "Desktop Shopify Video (MP4)"
+        },
+        {
+          "type": "video",
+          "id": "video_mobile",
+          "label": "Mobile Shopify Video (MP4 - Optional)"
+        },
+        {
+          "type": "text",
+          "id": "video_url_desktop",
+          "label": "Desktop External Video URL",
+          "info": "Direct MP4 link or YouTube / Vimeo URL"
+        },
+        {
+          "type": "text",
+          "id": "video_url_mobile",
+          "label": "Mobile External Video URL",
+          "info": "Direct MP4 link or YouTube / Vimeo URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Video Fallback Poster Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_autoplay",
+          "label": "Video Autoplay",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_loop",
+          "label": "Video Loop",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_mute",
+          "label": "Video Mute (Required for Autoplay)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_controls",
+          "label": "Show Video Controls",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Slide Overlay & Colors"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay Color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay Opacity",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Content Settings"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content Position",
+          "options": [
+            { "value": "top-left", "label": "Top Left" },
+            { "value": "top-center", "label": "Top Center" },
+            { "value": "top-right", "label": "Top Right" },
+            { "value": "middle-left", "label": "Middle Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "middle-right", "label": "Middle Right" },
+            { "value": "bottom-left", "label": "Bottom Left" },
+            { "value": "bottom-center", "label": "Bottom Center" },
+            { "value": "bottom-right", "label": "Bottom Right" }
+          ],
+          "default": "bottom-left"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading / Tagline"
+        },
+        {
+          "type": "color",
+          "id": "subheading_color",
+          "label": "Subheading Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading Size",
+          "options": [
+            { "value": "small", "label": "Small" },
+            { "value": "medium", "label": "Medium" },
+            { "value": "large", "label": "Large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "Description Color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "header",
+          "content": "Button 1"
+        },
+        {
+          "type": "text",
+          "id": "button_1_label",
+          "label": "Button 1 Label"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "Button 1 Link"
+        },
+        {
+          "type": "select",
+          "id": "button_1_style",
+          "label": "Button 1 Style",
+          "options": [
+            { "value": "kasutam-btn-primary", "label": "Primary" },
+            { "value": "kasutam-btn-secondary", "label": "Secondary" }
+          ],
+          "default": "kasutam-btn-primary"
+        },
+        {
+          "type": "header",
+          "content": "Button 2"
+        },
+        {
+          "type": "text",
+          "id": "button_2_label",
+          "label": "Button 2 Label"
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Button 2 Link"
+        },
+        {
+          "type": "select",
+          "id": "button_2_style",
+          "label": "Button 2 Style",
+          "options": [
+            { "value": "kasutam-btn-primary", "label": "Primary" },
+            { "value": "kasutam-btn-secondary", "label": "Secondary" }
+          ],
+          "default": "kasutam-btn-secondary"
+        },
+        {
+          "type": "url",
+          "id": "slide_link",
+          "label": "Whole Slide Link (Used if no buttons)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kasutam Hero Slideshow",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "media_type": "image"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "media_type": "image"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

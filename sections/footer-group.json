@@ -1,0 +1,78 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "newsletter-footer": {
+      "type": "newsletter-footer",
+      "settings": {
+        "enable_newletter_footer": false,
+        "animation": "",
+        "setwidth": "container",
+        "bgsection": "#101014",
+        "newletter_color": "#FF2D96",
+        "colorborder": "#34343D",
+        "e_size": "cover",
+        "e_repeat": "no-repeat",
+        "title_top": "",
+        "title": "Subscribe & Get <span class=\"text-theme\">10% </span> Off",
+        "des": "",
+        "html_left": false,
+        "html_left_block": "",
+        "paddingsection": "60px 0px 0px 0px",
+        "paddingmobile": "30px 0px 30px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu_1": {
+          "type": "menu",
+          "settings": {
+            "link_list": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "menu_1"
+      ],
+      "settings": {
+        "social_instagram": "https://instagram.com",
+        "social_facebook": "https://facebook.com",
+        "social_x": "https://x.com",
+        "social_linkedin": "https://linkedin.com",
+        "social_youtube": "https://youtube.com",
+        "social_reddit": "https://reddit.com",
+        "phone_number": "+919876543210",
+        "email_address": "support@zenvyra.com",
+        "whatsapp_number": "919876543210",
+        "link_about": "/pages/about-us",
+        "link_story": "/pages/our-story",
+        "link_promise": "/pages/our-promise",
+        "link_media": "/pages/press",
+        "link_wholesale": "/pages/affiliates-wholesale",
+        "link_careers": "/pages/careers",
+        "link_service": "/pages/contact",
+        "link_deals": "/collections/all",
+        "link_reviews": "/pages/reviews",
+        "link_faq": "#faq-section",
+        "link_blog": "/blogs/news",
+        "link_news": "/pages/in-the-news",
+        "link_track": "/pages/track-order",
+        "link_callback": "/pages/contact",
+        "link_vip": "/pages/vip-support",
+        "link_returns": "/policies/refund-policy",
+        "link_cancel": "/pages/contact",
+        "link_sitemap": "/pages/sitemap",
+        "link_privacy": "/policies/privacy-policy",
+        "link_terms": "/policies/terms-of-service",
+        "operated_by": "Site Owned & Operated by Happy Exports, India"
+      }
+    }
+  },
+  "order": [
+    "newsletter-footer",
+    "footer"
+  ]
+}

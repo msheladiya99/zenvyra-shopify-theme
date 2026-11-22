@@ -1,0 +1,150 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "topbar": {
+      "type": "topbar",
+      "disabled": true,
+      "settings": {
+        "enable": true,
+        "animation": "fade",
+        "setwidth": "container-fluid",
+        "background": "#101014",
+        "gradient_bg": "",
+        "text_color": "#FF2D96",
+        "font_size_topbar": 13,
+        "enable_image": true,
+        "enable_name": false,
+        "enable_money_topbar": true,
+        "enable_language_topbar": true,
+        "enable_social_topbar": false,
+        "enable_login_topbar": false,
+        "text_topbar": "100% Discreet Packaging & Confidential Billing",
+        "buttonall_topbar": "Shop now",
+        "buttonall_link_topbar": "shopify://collections/all"
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "item_discreet": {
+          "type": "Item",
+          "settings": {
+            "code": "🔒 100% Discreet Packaging — Plain & Confidential Delivery",
+            "button_text": "Explore All",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "item_safety": {
+          "type": "Item",
+          "settings": {
+            "code": "🔞 18+ Adult Wellness — Medical-Grade Hypoallergenic Silicone",
+            "button_text": "Shop Novelties",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "item_shipping": {
+          "type": "Item",
+          "settings": {
+            "code": "⚡ Free Discreet Express Shipping on Eligible Orders",
+            "button_text": "View Specials",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "item_discreet",
+        "item_safety",
+        "item_shipping"
+      ],
+      "disabled": false,
+      "settings": {
+        "enable": true,
+        "animation": "fade",
+        "size_text": "small",
+        "announ_type": "carousel",
+        "scroll_dot": "dot",
+        "size_icon": 24,
+        "speed": 10,
+        "scroll_type": "from-right",
+        "background": "#101014",
+        "gradient_bg": "",
+        "text": "#FFB6D9"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "logo_max_width": 120,
+        "enable_transparent": false,
+        "hover_transparent": false,
+        "enable_white": false,
+        "setwidth": "container-fluid",
+        "layout_header": "logo-center-navigation-left",
+        "type_sticky": "sticky",
+        "height_header": "small",
+        "background": "#0D0D12",
+        "textcolor": "#FFFFFF",
+        "linkcolor": "#FFFFFF",
+        "linkhover": "#FF2D96",
+        "color_indicator": "#FF2D96",
+        "menutext": "#FFFFFF",
+        "menutexthover": "#FF2D96",
+        "menudroptexttitle": "#FFFFFF",
+        "menudroptext": "#B8B8C2",
+        "menudropbg": "#17171E",
+        "menudropborder": "#34343D",
+        "main_linklist": "main-menu",
+        "font_family_menu": "--g-font-2",
+        "font_sizemenu": "14px",
+        "font_weight": "600",
+        "menu_spacing": 0,
+        "menu_space": 1,
+        "type_menu": "capitalize",
+        "menu_active": "thick-line",
+        "menu_label_text": "#FFFFFF",
+        "menu_label_new": "#FF2D96",
+        "menu_label_hot": "#FF58AD",
+        "menu_label_sale": "#FF2D96",
+        "menu_label_other": "#848484",
+        "enable_menu_vertical": false,
+        "sl_menu_vertical": "click-menu",
+        "main_linklist_vertical": "",
+        "link_list_search": "",
+        "sidebar_search": true,
+        "e_hd_currency": true,
+        "enable_image": true,
+        "enable_name": false,
+        "enable_language_selector": false,
+        "icon_cart": "icon",
+        "svg_cart": "cart-5",
+        "icon_wishlist": "icon",
+        "icon_login": "icon",
+        "e_link_login": "link",
+        "icon_search": "icon"
+      }
+    },
+    "store-messages": {
+      "type": "store-messages",
+      "settings": {
+        "enable": false,
+        "enable_homepage": false,
+        "background": "#0D0D12",
+        "gradient_bg": "",
+        "text": "#ffffff",
+        "paddingsection": "8px 0px 8px 0px",
+        "paddingmobile": "8px 0px 8px 0px",
+        "marginsection": "0px 0px 0px 0px",
+        "marginmobile": "0px 0px 0px 0px"
+      }
+    }
+  },
+  "order": [
+    "topbar",
+    "announcement-bar",
+    "header",
+    "store-messages"
+  ]
+}

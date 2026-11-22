@@ -1,0 +1,186 @@
+{
+  "sections": {
+    "luxury_hero": {
+      "type": "luxury-home-hero",
+      "settings": {
+        "eyebrow": "PREMIUM 18+ ADULT WELLNESS & INTIMATE NOVELTIES",
+        "heading": "Discover Pleasure. <span class=\"lh-highlight\">Embrace Confidence.</span>",
+        "description": "Explore premium intimate wellness essentials for men, women, and couples.",
+        "image_desktop": "",
+        "image_mobile": "",
+        "btn_1_text": "SHOP FOR HER",
+        "btn_1_link": "shopify:\/\/collections\/all",
+        "btn_2_text": "SHOP FOR HIM",
+        "btn_2_link": "shopify:\/\/collections\/all"
+      }
+    },
+    "luxury_category_icons": {
+      "type": "luxury-category-icons",
+      "blocks": {
+        "cat_1": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Masturbator",
+            "icon_type": "masturbator",
+            "link": "/collections/all"
+          }
+        },
+        "cat_2": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Sex Doll",
+            "icon_type": "sex_doll",
+            "link": "/collections/all"
+          }
+        },
+        "cat_3": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Vibrator",
+            "icon_type": "vibrator",
+            "link": "/collections/all"
+          }
+        },
+        "cat_4": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Dildo",
+            "icon_type": "dildo",
+            "link": "/collections/all"
+          }
+        },
+        "cat_5": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Penis Sleeve",
+            "icon_type": "penis_sleeve",
+            "link": "/collections/all"
+          }
+        },
+        "cat_6": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Cock Ring",
+            "icon_type": "cock_ring",
+            "link": "/collections/all"
+          }
+        },
+        "cat_7": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Anal Toy",
+            "icon_type": "anal_toy",
+            "link": "/collections/all"
+          }
+        },
+        "cat_8": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Butt Plug",
+            "icon_type": "butt_plug",
+            "link": "/collections/all"
+          }
+        },
+        "cat_9": {
+          "type": "category_icon",
+          "settings": {
+            "title": "BDSM",
+            "icon_type": "bdsm",
+            "link": "/collections/all"
+          }
+        },
+        "cat_10": {
+          "type": "category_icon",
+          "settings": {
+            "title": "Lubricant",
+            "icon_type": "lubricant",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5",
+        "cat_6",
+        "cat_7",
+        "cat_8",
+        "cat_9",
+        "cat_10"
+      ],
+      "settings": {
+        "show_trust_bar": true,
+        "heading": "POPULAR CATEGORIES"
+      }
+    },
+    "luxury_men_products": {
+      "type": "luxury-men-products",
+      "settings": {
+        "heading": "TOP MEN PRODUCTS"
+      }
+    },
+    "luxury_brands": {
+      "type": "luxury-brands",
+      "settings": {
+        "heading": "BRANDS THAT WE CARRY"
+      }
+    },
+    "luxury_women_products": {
+      "type": "luxury-women-products",
+      "settings": {
+        "heading": "TOP WOMEN PRODUCTS"
+      }
+    },
+    "luxury_press_buzz": {
+      "type": "luxury-press-buzz",
+      "settings": {
+        "heading": "LOTS OF BUZZ ABOUT US"
+      }
+    },
+    "luxury_seo_text": {
+      "type": "luxury-seo-text",
+      "settings": {
+        "heading": "BUY INTIMATE WELLNESS & ADULT NOVELTIES ONLINE IN INDIA - ZENVYRA"
+      }
+    },
+    "luxury_trust_pillars": {
+      "type": "luxury-trust-pillars",
+      "settings": {}
+    },
+    "luxury_faq": {
+      "type": "luxury-faq",
+      "settings": {
+        "heading": "FAQ's"
+      }
+    },
+    "luxury_journal": {
+      "type": "luxury-home-journal",
+      "settings": {
+        "heading": "Latest Story"
+      }
+    },
+    "luxury_newsletter": {
+      "type": "luxury-home-newsletter",
+      "settings": {
+        "eyebrow": "VIP ACCESS & PRIVILEGES",
+        "heading": "Unlock 10% Off Your First Order",
+        "subheading": "Subscribe to receive confidential product drop announcements, VIP member discounts, and intimate wellness tips."
+      }
+    }
+  },
+  "order": [
+    "luxury_hero",
+    "luxury_category_icons",
+    "luxury_men_products",
+    "luxury_brands",
+    "luxury_women_products",
+    "luxury_press_buzz",
+    "luxury_seo_text",
+    "luxury_trust_pillars",
+    "luxury_faq",
+    "luxury_journal",
+    "luxury_newsletter"
+  ]
+}

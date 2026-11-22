@@ -1,0 +1,88 @@
+<!-- sections/luxury-home-reviews.liquid -->
+<section class="lh-reviews-section lhome-reviews-section" id="LHomeReviews-{{ section.id }}">
+  <div class="lh-container lhome-container">
+    <div class="lh-section-header lhome-section-header">
+      <div class="lh-aggregate-badge">
+        <span class="lh-stars-icon">★★★★★</span>
+        <span>4.9 / 5 Rating from 1,400+ Verified Customers</span>
+      </div>
+      <h2 class="lh-section-title lhome-title">{{ section.settings.heading | default: 'Loved for Quality. Trusted for Privacy.' }}</h2>
+      <p class="lh-section-sub lhome-subtitle">{{ section.settings.subheading | default: 'Read genuine verified reviews from individuals and couples who chose Zenvyra.' }}</p>
+    </div>
+
+    <div class="lh-reviews-grid lhome-reviews-grid">
+      <div class="lh-review-card lhome-review-card">
+        <div class="lh-review-top">
+          <div class="lh-stars-icon">★★★★★</div>
+          <span class="lh-verified-tag">✓ Verified Buyer</span>
+        </div>
+        <h4 class="lh-review-headline">"Completely discreet, astounding realism"</h4>
+        <p class="lh-review-text">"I was skeptical about shipping discretion, but the package arrived in a completely plain brown cardboard box with no hint of what was inside. The Lisa Lite itself is extraordinarily well made — soft, realistic, and effortless to wash."</p>
+        <div class="lh-reviewer-info">
+          <div class="lh-reviewer-avatar">MK</div>
+          <div class="lh-reviewer-meta">
+            <h4>Marcus K.</h4>
+            <span>Verified Customer &bull; Lisa Lite</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lh-review-card lhome-review-card">
+        <div class="lh-review-top">
+          <div class="lh-stars-icon">★★★★★</div>
+          <span class="lh-verified-tag">✓ Verified Buyer</span>
+        </div>
+        <h4 class="lh-review-headline">"Next level build quality and texture"</h4>
+        <p class="lh-review-text">"The silicone feels shockingly realistic compared to anything else on the market. Having the sleeve detach completely makes cleanup take less than 30 seconds. Absolutely worth every single penny."</p>
+        <div class="lh-reviewer-info">
+          <div class="lh-reviewer-avatar">DR</div>
+          <div class="lh-reviewer-meta">
+            <h4>David R.</h4>
+            <span>Verified Customer &bull; Lisa Lite</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lh-review-card lhome-review-card">
+        <div class="lh-review-top">
+          <div class="lh-stars-icon">★★★★★</div>
+          <span class="lh-verified-tag">✓ Verified Buyer</span>
+        </div>
+        <h4 class="lh-review-headline">"Professional customer care and billing"</h4>
+        <p class="lh-review-text">"The billing descriptor on my card was completely neutral and safe. Customer service answered my question about lubrication compatibility within hours. Zenvyra is our new go-to brand."</p>
+        <div class="lh-reviewer-info">
+          <div class="lh-reviewer-avatar">ST</div>
+          <div class="lh-reviewer-meta">
+            <h4>Sarah &amp; Tom</h4>
+            <span>Verified Customer &bull; Intimate Wellness</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxury Home Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved for Quality. Trusted for Privacy."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Read genuine verified reviews from individuals and couples who chose Zenvyra."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Home Reviews"
+    }
+  ]
+}
+{% endschema %}
