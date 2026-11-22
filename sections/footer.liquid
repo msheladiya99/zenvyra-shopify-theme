@@ -23,11 +23,11 @@
         <div class="bf-brand-badge-box">
           <img 
             src="{{ 'footer-brand-badge.png' | asset_url }}" 
-            alt="Besharam - Play More Shame Less" 
+            alt="Zenvyra - Designed For Pleasure" 
             class="bf-brand-badge-image" 
             loading="lazy" 
-            width="102" 
-            height="40"
+            width="120" 
+            height="46"
           >
         </div>
 
@@ -84,7 +84,7 @@
               <li><a href="{{ section.settings.link_service | default: '/pages/contact' }}">Customer Service</a></li>
               <li><a href="{{ section.settings.link_deals | default: '/collections/all' }}">Discounts &amp; Deals</a></li>
               <li><a href="{{ section.settings.link_reviews | default: '/pages/reviews' }}">Reviews &amp; Testimonials</a></li>
-              <li><a href="{{ section.settings.link_faq | default: '#faq-section' }}">FAQ's (start here)</a></li>
+              <li><a href="{{ section.settings.link_faq | default: '/pages/faqs' }}">FAQ's (start here)</a></li>
               <li><a href="{{ section.settings.link_blog | default: '/blogs/news' }}">Blog (IMB Sex Guide)</a></li>
               <li><a href="{{ section.settings.link_news | default: '/pages/in-the-news' }}">In The News</a></li>
             </ul>
@@ -130,9 +130,9 @@
           <div class="bf-pill-groups">
             <!-- Row 1: 3 Pills -->
             <div class="bf-pill-row bf-pill-row-1">
-              <a href="{{ section.settings.link_faq | default: '#faq-section' }}" class="bf-pill-button">FAQ'S</a>
+              <a href="{{ section.settings.link_faq | default: '/pages/faqs' }}" class="bf-pill-button">FAQ'S</a>
               <a href="{{ section.settings.link_track | default: '/pages/track-order' }}" class="bf-pill-button">TRACK ORDER</a>
-              <a href="{{ section.settings.link_callback | default: '/pages/contact' }}" class="bf-pill-button">SCHEDULE CALL BACK</a>
+              <a href="{{ section.settings.link_callback | default: '/pages/schedule-call-back' }}" class="bf-pill-button">SCHEDULE CALL BACK</a>
             </div>
 
             <!-- Row 2: 4 Pills -->
@@ -145,8 +145,8 @@
 
             <!-- Row 3: 2 Pills -->
             <div class="bf-pill-row bf-pill-row-3">
-              <a href="{{ section.settings.link_returns | default: '/policies/refund-policy' }}" class="bf-pill-button">RETURNS &amp; EXCHANGE</a>
-              <a href="{{ section.settings.link_cancel | default: '/pages/contact' }}" class="bf-pill-button">CANCEL MY ORDER</a>
+              <a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}" class="bf-pill-button">RETURNS &amp; EXCHANGE</a>
+              <a href="{{ section.settings.link_cancel | default: '/pages/cancel-order' }}" class="bf-pill-button">CANCEL MY ORDER</a>
             </div>
           </div>
 
@@ -166,7 +166,7 @@
               <span class="bf-contact-txt">CALL US</span>
             </a>
 
-            <a href="{{ section.settings.link_callback | default: '/pages/contact' }}" class="bf-contact-btn">
+            <a href="{{ section.settings.link_callback | default: '/pages/schedule-call-back' }}" class="bf-contact-btn">
               <span class="bf-contact-ico">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </span>
@@ -788,8 +788,8 @@
 
 {% schema %}
 {
-  "name": "Besharam Footer",
-  "class": "section-besharam-footer",
+  "name": "Zenvyra Footer",
+  "class": "section-zenvyra-footer",
   "settings": [
     {
       "type": "header",
@@ -998,7 +998,7 @@
   ],
   "presets": [
     {
-      "name": "Besharam Reference Footer"
+      "name": "Zenvyra Reference Footer"
     }
   ]
 }

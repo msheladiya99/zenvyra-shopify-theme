@@ -1,10 +1,26 @@
 <!-- site-logo.liquid -->
 {%- liquid
-  assign logo_max_width = section.settings.logo_max_width
+  assign logo_max_width = section.settings.logo_max_width | default: 180
   assign logodark = section.settings.logo
-  assign logowhite= section.settings.logo_white
+  assign logowhite = section.settings.logo_white
 -%}
-<style>.site-header__logo img {width: {{ logo_max_width | append: 'px' }};}.site-header__logo.has-logo{font-size: 0;line-height: 0;}.site-header__logo.has-logo a{font-size: 0;line-height: 0;}</style>
+<style>
+  .site-header__logo img {
+    width: {{ logo_max_width | append: 'px' }};
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  .site-header__logo.has-logo {
+    font-size: 0;
+    line-height: 0;
+  }
+  .site-header__logo.has-logo a {
+    font-size: 0;
+    line-height: 0;
+    display: inline-block;
+  }
+</style>
 
 {%- if template.name == 'index' -%}
   {%- assign logo_tag = 'h1' -%}
@@ -12,33 +28,30 @@
   {%- assign logo_tag = 'div' -%}
 {%- endif -%}
 
-<{{ logo_tag }} class="site-header__logo {% if logodark != blank %} has-logo {% endif %}" itemscope itemtype="http://schema.org/Organization">
-    {%- if logodark != blank -%}
-    {%- capture image_size -%}{{ logo_max_width }}x{%- endcapture -%}
-    <a href="{{ routes.root_url }}" itemprop="url" class="site-header__logo-link">
-           {%-liquid
-            assign maxlogo =  logo_max_width | times: 2   
-          -%}
-           {{ logodark | image_url: width: maxlogo | image_tag:
-            class: 'logo-dark',
-            widths: '50, 100, 150, 200, 250, 300, 400, 500',
-            height: logodark.height,
-            width: logodark.width,
-            alt: shop.name
-          }}
-          {%- if logowhite != blank -%}
-            {{ logowhite | image_url: width: maxlogo | image_tag:
-              class: 'logo-white d-none',
-              widths: '50, 100, 150, 200, 250, 300, 400, 500',
-              height: logowhite.height,
-              width: logowhite.width,
-              alt: shop.name
-            }}
-        {%- endif -%}
-
-    </a>
+<{{ logo_tag }} class="site-header__logo has-logo" itemscope itemtype="http://schema.org/Organization">
+  <a href="{{ routes.root_url }}" itemprop="url" class="site-header__logo-link">
+    {%- if logowhite != blank -%}
+      {{ logowhite | image_url: width: 450 | image_tag:
+        class: 'logo-white',
+        alt: shop.name,
+        loading: 'eager'
+      }}
+    {%- elsif logodark != blank -%}
+      {{ logodark | image_url: width: 450 | image_tag:
+        class: 'logo-dark',
+        alt: shop.name,
+        loading: 'eager'
+      }}
     {%- else -%}
-    {%- assign shop_name_length = shop.name.size -%}
-    <a href="{{ routes.root_url }}" itemprop="url" {% if shop_name_length > 10 %} class="site-header__shop-name--small"{% endif %}>{{ shop.name }}</a>
+      <img 
+        src="{{ 'zenvyra-logo-white.png' | asset_url }}" 
+        alt="Zenvyra - Designed For Pleasure" 
+        class="logo-white" 
+        width="{{ logo_max_width }}" 
+        height="50" 
+        style="width: {{ logo_max_width }}px; height: auto; max-height: 54px; object-fit: contain;"
+        loading="eager"
+      >
     {%- endif -%}
+  </a>
 </{{ logo_tag }}>

@@ -1,66 +1,57 @@
+<!-- sections/main-404.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
-  <section id="columns" class="columns-container page_404">
-    <div class="container-fluid">
-      <div class=" text-center">
-        <div class="page-404 d-flex flex-column align-items-center justify-content-center">
-          {%- if section.settings.image_404 != blank -%}
-          <img class="lazyload mb-5" src="{{ section.settings.image_404 | image_url: width: 1, height: 1 }}" loading="lazy" width="{{ section.settings.image_404.width }}" 
-            height="{{ section.settings.image_404.height }}"
-             data-src="{{ section.settings.image_404 | image_url: width: 1920 }}" alt="404 Image" />
-          {%- endif -%}
-          {%- if section.settings.found_html != blank -%}
-          <h4 class="page-404--title h3 mb-2" style="color:{{ section.settings.found_text_color }}">{{ section.settings.found_html }}</h4>
-          {%- endif -%}
-          {%- if section.settings.sub_404 != blank -%}
-          <p class="page-404--sub">{{ section.settings.sub_404 }}</p>
-          {%- endif -%}
-          <div class="text-center btn_404 mt-4">
-            {%- if section.settings.found_btnleft_text != blank -%}
-            <a href="{{ section.settings.found_btnleft_link }}" class="btn btn-theme gradient-theme btn-404">
-              {{ section.settings.found_btnleft_text }}
-            </a>
-            {%- endif -%}
-          </div>                      	
+{%- liquid
+  assign is_page_path = false
+  if request.path contains '/pages/'
+    assign is_page_path = true
+  endif
+-%}
+
+{%- if is_page_path -%}
+  {%- render 'zenvyra-page-content' -%}
+{%- else -%}
+  <div id="zenvyraPageInterceptor" style="display: none;">
+    {%- render 'zenvyra-page-content' -%}
+  </div>
+
+  <section id="columns" class="columns-container page_404" style="background-color: #0b0b0f; color: #ffffff; min-height: 60vh; padding: 80px 20px;">
+    <div class="container text-center">
+      <div class="page-404 d-flex flex-column align-items-center justify-content-center">
+        <h1 style="font-size: 72px; font-weight: 900; color: #FF2D96; margin: 0 0 10px 0;">404</h1>
+        <h2 style="font-size: 24px; font-weight: 700; color: #ffffff; margin-bottom: 12px;">Oops! That page can’t be found.</h2>
+        <p style="color: #9c9cae; max-width: 480px; margin: 0 auto 24px auto;">The page you are looking for may have moved or no longer exists. Explore our luxury collection below.</p>
+        <div class="text-center mt-3">
+          <a href="/collections/all" class="btn btn-theme gradient-theme btn-404" style="background: #FF2D96; color: #fff; padding: 12px 28px; border-radius: 999px; text-decoration: none; font-weight: 700; letter-spacing: 0.5px;">
+            CONTINUE SHOPPING
+          </a>
         </div>
       </div>
     </div>
   </section>
-  {% schema %}
+
+  <script>
+    // Client-side fallback if Shopify served 404 for a /pages/ URL
+    if (window.location.pathname.indexOf('/pages/') !== -1) {
+      var interceptor = document.getElementById('zenvyraPageInterceptor');
+      var std404 = document.getElementById('columns');
+      if (interceptor && std404) {
+        interceptor.style.display = 'block';
+        std404.style.display = 'none';
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
 {
   "name": "404 Page",
   "settings": [
     {
-      "type": "image_picker",
-      "id": "image_404",
-      "label": "404 image"
-    },
-    {
       "type": "color",
-      "id": "found_text_color",
-      "label": "Text color",
-      "default": "#ff847b"
-    },
-    {
-      "type": "text",
-      "id": "found_html",
-      "label": "Title 404",
-      "default": "404 Error"
-    },
-    {
-      "type": "textarea",
-      "id": "sub_404",
-      "label": "Description",
-      "default": "Oops, This Page Could Not Be Found!"
-    },
-    {
-      "type": "text",
-      "id": "found_btnleft_text",
-      "label": "Button Text"
-    },
-    {
-      "type": "url",
-      "id": "found_btnleft_link",
-      "label": "Button Link"
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0b0b0f"
     }
   ]
 }

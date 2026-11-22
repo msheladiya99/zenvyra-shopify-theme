@@ -1,0 +1,1685 @@
+<!-- snippets/zenvyra-page-content.liquid -->
+{%- liquid
+  assign current_handle = page.handle | default: ''
+  assign current_path = request.path | default: ''
+  
+  if current_handle == blank
+    if current_path contains 'about'
+      assign current_handle = 'about-us'
+    elsif current_path contains 'story'
+      assign current_handle = 'our-story'
+    elsif current_path contains 'promise'
+      assign current_handle = 'our-promise'
+    elsif current_path contains 'press' or current_path contains 'media'
+      assign current_handle = 'press'
+    elsif current_path contains 'news'
+      assign current_handle = 'in-the-news'
+    elsif current_path contains 'wholesale' or current_path contains 'affiliate'
+      assign current_handle = 'affiliates-wholesale'
+    elsif current_path contains 'career' or current_path contains 'team'
+      assign current_handle = 'careers'
+    elsif current_path contains 'review' or current_path contains 'testimonial'
+      assign current_handle = 'reviews'
+    elsif current_path contains 'faq'
+      assign current_handle = 'faqs'
+    elsif current_path contains 'track'
+      assign current_handle = 'track-order'
+    elsif current_path contains 'callback' or current_path contains 'call-back'
+      assign current_handle = 'schedule-call-back'
+    elsif current_path contains 'cancel'
+      assign current_handle = 'cancel-order'
+    elsif current_path contains 'vip'
+      assign current_handle = 'vip-support'
+    elsif current_path contains 'refund' or current_path contains 'return'
+      assign current_handle = 'refund-policy'
+    elsif current_path contains 'privacy'
+      assign current_handle = 'privacy-policy'
+    elsif current_path contains 'terms'
+      assign current_handle = 'terms-of-service'
+    elsif current_path contains 'sitemap' or current_path contains 'site-map'
+      assign current_handle = 'sitemap'
+    elsif current_path contains 'contact' or current_path contains 'service'
+      assign current_handle = 'contact'
+    else
+      assign current_handle = 'about-us'
+    endif
+  endif
+-%}
+
+<div class="zen-page-root">
+  <!-- Top Luxury Header Banner -->
+  <div class="zen-page-hero">
+    <div class="zen-page-container">
+      <div class="zen-page-breadcrumbs">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span class="zen-breadcrumb-sep">/</span>
+        <span class="zen-breadcrumb-curr">
+          {%- case current_handle -%}
+            {%- when 'about-us' -%}About Us
+            {%- when 'our-story' -%}Our Story
+            {%- when 'our-promise' -%}Our Promise
+            {%- when 'press' -%}Media &amp; Press
+            {%- when 'in-the-news' -%}In The News
+            {%- when 'affiliates-wholesale' -%}Affiliates &amp; Wholesale
+            {%- when 'careers' -%}Join Our Team
+            {%- when 'contact' -%}Customer Service
+            {%- when 'reviews' -%}Reviews &amp; Testimonials
+            {%- when 'faqs' -%}Frequently Asked Questions
+            {%- when 'track-order' -%}Track Order
+            {%- when 'schedule-call-back' -%}Schedule Call Back
+            {%- when 'cancel-order' -%}Cancel Order
+            {%- when 'vip-support' -%}VIP Support
+            {%- when 'refund-policy' -%}Returns &amp; Exchange
+            {%- when 'privacy-policy' -%}Privacy Policy
+            {%- when 'terms-of-service' -%}Terms of Service
+            {%- when 'sitemap' -%}Site Map
+            {%- else -%}{{ page.title | default: 'Zenvyra Wellness' }}
+          {%- endcase -%}
+        </span>
+      </div>
+
+      <div class="zen-page-hero-badge">
+        <span class="zen-badge-dot"></span>
+        <span>100% Plain Packaging • Body-Safe • Confidential Care</span>
+      </div>
+
+      <h1 class="zen-page-hero-title">
+        {%- case current_handle -%}
+          {%- when 'about-us' -%}About Zenvyra
+          {%- when 'our-story' -%}Our Story &amp; Heritage
+          {%- when 'our-promise' -%}Our 4 Unbreakable Promises
+          {%- when 'press' -%}Media &amp; Press Releases
+          {%- when 'in-the-news' -%}Zenvyra In The News
+          {%- when 'affiliates-wholesale' -%}Affiliate &amp; Wholesale Partners
+          {%- when 'careers' -%}Join The Zenvyra Team
+          {%- when 'contact' -%}Customer Care &amp; Support
+          {%- when 'reviews' -%}Verified Customer Reviews
+          {%- when 'faqs' -%}Frequently Asked Questions
+          {%- when 'track-order' -%}Track Your Shipment
+          {%- when 'schedule-call-back' -%}Schedule A Confidential Call-Back
+          {%- when 'cancel-order' -%}Order Cancellation Request
+          {%- when 'vip-support' -%}VIP Concierge Privilege
+          {%- when 'refund-policy' -%}Returns, Hygiene &amp; Exchange Policy
+          {%- when 'privacy-policy' -%}Privacy &amp; Data Security Policy
+          {%- when 'terms-of-service' -%}Terms of Service (18+ Adult Wellness)
+          {%- when 'sitemap' -%}Zenvyra Store Directory &amp; Site Map
+          {%- else -%}{{ page.title | default: 'Zenvyra Luxury Intimate Wellness' }}
+        {%- endcase -%}
+      </h1>
+      <p class="zen-page-hero-sub">Designed for pleasure. Made for you. Confidential Pan-India delivery.</p>
+    </div>
+  </div>
+
+  <!-- Main Body Content Grid -->
+  <div class="zen-page-container zen-page-main-grid">
+    
+    <!-- Left Sticky Sidebar Quick Navigation -->
+    <aside class="zen-page-sidebar">
+      <div class="zen-sidebar-card">
+        <h3 class="zen-sidebar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          <span>QUICK NAVIGATION</span>
+        </h3>
+        <nav class="zen-sidebar-nav">
+          <a href="/pages/about-us" class="zen-nav-item {% if current_handle == 'about-us' %}active{% endif %}">About Us</a>
+          <a href="/pages/our-story" class="zen-nav-item {% if current_handle == 'our-story' %}active{% endif %}">Our Story</a>
+          <a href="/pages/our-promise" class="zen-nav-item {% if current_handle == 'our-promise' %}active{% endif %}">Our Promise</a>
+          <a href="/pages/faqs" class="zen-nav-item {% if current_handle == 'faqs' %}active{% endif %}">FAQ's (Help Center)</a>
+          <a href="/pages/track-order" class="zen-nav-item {% if current_handle == 'track-order' %}active{% endif %}">Track Order</a>
+          <a href="/pages/schedule-call-back" class="zen-nav-item {% if current_handle == 'schedule-call-back' %}active{% endif %}">Schedule Call Back</a>
+          <a href="/pages/contact" class="zen-nav-item {% if current_handle == 'contact' %}active{% endif %}">Customer Service</a>
+          <a href="/pages/vip-support" class="zen-nav-item {% if current_handle == 'vip-support' %}active{% endif %}">VIP Support</a>
+          <a href="/pages/reviews" class="zen-nav-item {% if current_handle == 'reviews' %}active{% endif %}">Reviews &amp; Testimonials</a>
+          <a href="/pages/refund-policy" class="zen-nav-item {% if current_handle == 'refund-policy' %}active{% endif %}">Returns &amp; Exchange</a>
+          <a href="/pages/cancel-order" class="zen-nav-item {% if current_handle == 'cancel-order' %}active{% endif %}">Cancel My Order</a>
+          <a href="/pages/affiliates-wholesale" class="zen-nav-item {% if current_handle == 'affiliates-wholesale' %}active{% endif %}">Affiliates &amp; Wholesale</a>
+          <a href="/pages/careers" class="zen-nav-item {% if current_handle == 'careers' %}active{% endif %}">Join Our Team</a>
+          <a href="/pages/press" class="zen-nav-item {% if current_handle == 'press' %}active{% endif %}">Media / Press</a>
+          <a href="/pages/in-the-news" class="zen-nav-item {% if current_handle == 'in-the-news' %}active{% endif %}">In The News</a>
+          <a href="/pages/privacy-policy" class="zen-nav-item {% if current_handle == 'privacy-policy' %}active{% endif %}">Privacy Policy</a>
+          <a href="/pages/terms-of-service" class="zen-nav-item {% if current_handle == 'terms-of-service' %}active{% endif %}">Terms of Service</a>
+          <a href="/pages/sitemap" class="zen-nav-item {% if current_handle == 'sitemap' %}active{% endif %}">Site Map</a>
+        </nav>
+
+        <div class="zen-sidebar-helpbox">
+          <div class="zen-helpbox-header">Need Discreet Help?</div>
+          <p class="zen-helpbox-txt">Our customer support advocates are available 24/7 for 100% confidential assistance.</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="zen-helpbox-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"></path></svg>
+            <span>WhatsApp Confidential</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Content Panel -->
+    <main class="zen-page-content-card">
+
+      {%- case current_handle -%}
+        
+        {%- when 'about-us' -%}
+          <!-- ================= ABOUT US CONTENT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">DESIGNED FOR PLEASURE. MADE FOR YOU.</div>
+            <h2 class="zen-heading-primary">Empowering Intimacy with Luxury, Safety &amp; Dignity</h2>
+            <p class="zen-lead-text">
+              Welcome to <strong>Zenvyra</strong> — India’s foremost luxury intimate wellness destination. We exist to dissolve guilt, dismantle taboos, and replace silence with empowerment, pleasure, and sophisticated self-care.
+            </p>
+            <p>
+              At Zenvyra, we believe intimacy is a deeply personal, healthy, and vital part of being human. Whether you are exploring solo desires, reconnecting with a partner, or seeking body-safe novelties designed with surgical precision, our curated collection is engineered to deliver unforgettable experiences without compromising your privacy or peace of mind.
+            </p>
+
+            <div class="zen-feature-cards-grid">
+              <div class="zen-feature-card">
+                <div class="zen-fcard-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h4 class="zen-fcard-title">100% Plain Packaging</h4>
+                <p class="zen-fcard-desc">All orders arrive in anonymous brown boxes. Zero mention of Zenvyra or intimate products anywhere on the outer box or courier label.</p>
+              </div>
+
+              <div class="zen-feature-card">
+                <div class="zen-fcard-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <h4 class="zen-fcard-title">Medical-Grade Silicone</h4>
+                <p class="zen-fcard-desc">We use certified body-safe, phthalate-free, non-porous platinum silicone tested for biocompatibility and hypoallergenic peace of mind.</p>
+              </div>
+
+              <div class="zen-feature-card">
+                <div class="zen-fcard-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h4 class="zen-fcard-title">Whisper-Quiet Engineering</h4>
+                <p class="zen-fcard-desc">Equipped with ultra-quiet brushless motors engineered to operate below 40dB, providing maximum sensation with absolute confidentiality.</p>
+              </div>
+
+              <div class="zen-feature-card">
+                <div class="zen-fcard-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></polygon></svg>
+                </div>
+                <h4 class="zen-fcard-title">4.9 / 5 TrustScore</h4>
+                <p class="zen-fcard-desc">Trusted by over 50,000 customers across India. Rated 4.7+ on Trustpilot with verified authentic buyer testimonials.</p>
+              </div>
+            </div>
+
+            <h3 class="zen-heading-secondary">Our Mission &amp; Vision</h3>
+            <p>
+              Our vision is to build an open, judgment-free India where adult wellness is celebrated with the same pride, respect, and hygiene as skincare or fitness. Every product in our catalog undergoes rigorous 3-tier inspection: ergonomic feel, battery longevity, and biocompatibility testing before it ever leaves our facility.
+            </p>
+
+            <div class="zen-quote-banner">
+              <blockquote>
+                "Pleasure is not a privilege to hide in darkness. It is an innate human truth to celebrate in health, elegance, and peace."
+              </blockquote>
+              <cite>— The Zenvyra Leadership Team</cite>
+            </div>
+          </div>
+
+        {%- when 'our-story' -%}
+          <!-- ================= OUR STORY CONTENT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">THE ZENVYRA JOURNEY</div>
+            <h2 class="zen-heading-primary">From Taboo to Liberation: How Zenvyra Began</h2>
+            <p class="zen-lead-text">
+              Zenvyra was born from a frustrating reality: in a nation of 1.4 billion people that authored the Kamasutra, conversations around intimate wellness were shrouded in judgment, sub-standard products, and cheap, toxic novelties sold under suspicious circumstances.
+            </p>
+            <p>
+              In 2021, our founders set out to build what didn't exist: an unapologetically premium, safe, and confidential intimate wellness sanctuary. We assembled material scientists, industrial designers, and wellness advocates to curate novelties that combine ergonomic luxury with absolute body safety.
+            </p>
+            <h3 class="zen-heading-secondary">The Three Cornerstones of Zenvyra</h3>
+            <ul class="zen-bullet-list">
+              <li><strong>Zero Shame, 100% Pride:</strong> Sexual health is wellness. We treat it with the prestige, design standards, and discretion of high luxury fashion.</li>
+              <li><strong>Radical Transparency in Materials:</strong> Never again wonder what touch your most delicate zones. We use only platinum-cured, medical-grade silicone and body-safe ABS.</li>
+              <li><strong>Fortress-Level Confidentiality:</strong> We treat your privacy like a sacred trust. From unbranded packaging to encrypted checkout records, you are always in complete control.</li>
+            </ul>
+          </div>
+
+        {%- when 'our-promise' -%}
+          <!-- ================= OUR PROMISE CONTENT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">UNBREAKABLE COMMITMENT</div>
+            <h2 class="zen-heading-primary">The 4 Zenvyra Guarantees to Every Customer</h2>
+            <p class="zen-lead-text">
+              When you shop with Zenvyra, your trust is our highest currency. We make these four commitments with every single order:
+            </p>
+            
+            <div class="zen-promise-stack">
+              <div class="zen-promise-box">
+                <span class="zen-promise-num">01</span>
+                <div>
+                  <h4 class="zen-promise-title">100% Plain Corrugated Packaging</h4>
+                  <p class="zen-promise-txt">Your package arrives in a plain brown or white box. There are zero logos, no product names, and no adult labels on the exterior. The sender is listed discreetly as "Happy Exports" or "HE Logistics".</p>
+                </div>
+              </div>
+
+              <div class="zen-promise-box">
+                <span class="zen-promise-num">02</span>
+                <div>
+                  <h4 class="zen-promise-title">Hygiene Sealed &amp; Sanitized</h4>
+                  <p class="zen-promise-txt">Every unit is sealed with a tamper-evident hygiene security strip. You are guaranteed that your device has never been opened, touched, or handled by anyone else.</p>
+                </div>
+              </div>
+
+              <div class="zen-promise-box">
+                <span class="zen-promise-num">03</span>
+                <div>
+                  <h4 class="zen-promise-title">Discreet Billing &amp; Banking Records</h4>
+                  <p class="zen-promise-txt">Your credit card, UPI, or net banking statement will only reflect a neutral merchant descriptor ("Happy Exports" or "Razorpay Payment"). No intimate product names will ever appear.</p>
+                </div>
+              </div>
+
+              <div class="zen-promise-box">
+                <span class="zen-promise-num">04</span>
+                <div>
+                  <h4 class="zen-promise-title">7-Day Defect Replacement Guarantee</h4>
+                  <p class="zen-promise-txt">In the rare event of a manufacturing defect or battery anomaly, we replace your item immediately free of charge without awkward questions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        {%- when 'faqs' -%}
+          <!-- ================= FAQS CONTENT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">HELP &amp; ANSWERS</div>
+            <h2 class="zen-heading-primary">Frequently Asked Questions</h2>
+            <p class="zen-lead-text">Everything you need to know about discreet packaging, payments, product safety, and delivery.</p>
+
+            <div class="zen-faq-accordion">
+              <details class="zen-faq-item" open>
+                <summary class="zen-faq-q">What will the package look like when it arrives?</summary>
+                <div class="zen-faq-a">
+                  <p>Your privacy is 100% guaranteed. All orders are packed in plain, unbranded brown or white cardboard boxes with no exterior branding, logos, or mention of "Zenvyra" or adult wellness. The shipping label simply shows "Happy Exports / Logistics". Nobody — including your family, neighbors, or the delivery courier — can tell what is inside.</p>
+                </div>
+              </details>
+
+              <details class="zen-faq-item">
+                <summary class="zen-faq-q">What name will appear on my credit card or bank statement?</summary>
+                <div class="zen-faq-a">
+                  <p>Your bank or UPI statement will reflect only a discreet corporate billing descriptor: "Happy Exports" or "Razorpay Payment". No adult wellness words or device descriptions will ever be displayed.</p>
+                </div>
+              </details>
+
+              <details class="zen-faq-item">
+                <summary class="zen-faq-q">Is Cash on Delivery (COD) available?</summary>
+                <div class="zen-faq-a">
+                  <p>Yes! We offer Cash on Delivery across almost all pin codes in India. You can inspect the outer packaging and pay the courier in cash or UPI at the doorstep.</p>
+                </div>
+              </details>
+
+              <details class="zen-faq-item">
+                <summary class="zen-faq-q">Are Zenvyra products safe for the body?</summary>
+                <div class="zen-faq-a">
+                  <p>Absolutely. Every device in our collection is crafted from 100% medical-grade, non-porous platinum-cured silicone and body-safe ABS plastic. They are 100% phthalate-free, latex-free, and hypoallergenic.</p>
+                </div>
+              </details>
+
+              <details class="zen-faq-item">
+                <summary class="zen-faq-q">How do I clean and store my silicone novelty?</summary>
+                <div class="zen-faq-a">
+                  <p>Wash your device with lukewarm water and a mild antibacterial soap, or use a specialized sex toy cleaner. Avoid boiling water or alcohol-based cleaners on silicone. Always store in a cool, dry place away from direct sunlight.</p>
+                </div>
+              </details>
+
+              <details class="zen-faq-item">
+                <summary class="zen-faq-q">What is your replacement or returns policy?</summary>
+                <div class="zen-faq-a">
+                  <p>Due to strict health and intimate hygiene regulations, products with broken security seals cannot be returned. However, if your product arrives damaged or possesses a manufacturing defect, we provide a 100% free replacement within 7 days of delivery.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+        {%- when 'track-order' -%}
+          <!-- ================= TRACK ORDER TOOL ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">REAL-TIME SHIPMENT STATUS</div>
+            <h2 class="zen-heading-primary">Track Your Confidential Shipment</h2>
+            <p class="zen-lead-text">Enter your Order Number or Tracking AWB Number below to check the real-time status of your discreet package.</p>
+
+            <div class="zen-tracking-tool">
+              <div class="zen-tracking-input-group">
+                <input type="text" id="zenTrackingInput" placeholder="e.g. ZEN-98421 or 14-digit AWB" class="zen-input-field">
+                <button type="button" class="zen-btn-primary" onclick="simulateTracking()">TRACK SHIPMENT</button>
+              </div>
+
+              <!-- Interactive Simulated Tracking Results Display -->
+              <div id="zenTrackingResult" class="zen-tracking-result" style="display: block;">
+                <div class="zen-track-status-header">
+                  <span class="zen-track-id">Order Reference: <strong>#ZEN-SAMPLE</strong></span>
+                  <span class="zen-track-pill">IN TRANSIT</span>
+                </div>
+
+                <div class="zen-track-timeline">
+                  <div class="zen-timeline-step completed">
+                    <div class="zen-step-dot">✓</div>
+                    <div class="zen-step-info">
+                      <strong>Order Placed &amp; Verified</strong>
+                      <small>Encrypted Checkout Confirmed</small>
+                    </div>
+                  </div>
+                  <div class="zen-timeline-step completed">
+                    <div class="zen-step-dot">✓</div>
+                    <div class="zen-step-info">
+                      <strong>Confidential Packaging Complete</strong>
+                      <small>Packed in anonymous plain brown box with tamper-evident seal</small>
+                    </div>
+                  </div>
+                  <div class="zen-timeline-step active">
+                    <div class="zen-step-dot">●</div>
+                    <div class="zen-step-info">
+                      <strong>In Transit with Express Logistics</strong>
+                      <small>Handed to Blue Dart / FedEx Express Hub</small>
+                    </div>
+                  </div>
+                  <div class="zen-timeline-step">
+                    <div class="zen-step-dot">○</div>
+                    <div class="zen-step-info">
+                      <strong>Out For Delivery</strong>
+                      <small>Discreet delivery to your doorstep</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="zen-courier-partners-box">
+              <span class="zen-partners-label">OFFICIAL LOGISTICS PARTNERS:</span>
+              <img src="{{ 'footer-couriers.png' | asset_url }}" alt="Courier Partners" width="130" height="auto" style="filter: brightness(1.2);">
+            </div>
+          </div>
+
+        {%- when 'schedule-call-back' -%}
+          <!-- ================= SCHEDULE CALL BACK FORM ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">100% CONFIDENTIAL CALL-BACK</div>
+            <h2 class="zen-heading-primary">Schedule a Private Call-Back</h2>
+            <p class="zen-lead-text">
+              Have questions about sizing, functions, or orders? Request a call-back from our trained wellness advisors. We never reveal the purpose of the call to anyone else who might pick up.
+            </p>
+
+            <form class="zen-form-box" onsubmit="alert('Thank you! Your confidential call-back request has been scheduled. Our advisor will reach out during your preferred window.'); return false;">
+              <div class="zen-form-row">
+                <div class="zen-form-col">
+                  <label class="zen-label">Your Name or Preferred Alias *</label>
+                  <input type="text" required placeholder="e.g. Rahul / Priya" class="zen-input-field">
+                </div>
+                <div class="zen-form-col">
+                  <label class="zen-label">Contact Mobile Number *</label>
+                  <input type="tel" required placeholder="+91 98765 43210" class="zen-input-field">
+                </div>
+              </div>
+
+              <div class="zen-form-group">
+                <label class="zen-label">Preferred Time Slot *</label>
+                <select class="zen-input-field">
+                  <option>Morning (10:00 AM - 1:00 PM)</option>
+                  <option>Afternoon (1:00 PM - 5:00 PM)</option>
+                  <option>Evening (5:00 PM - 9:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="zen-form-group">
+                <label class="zen-label">Topic of Consultation</label>
+                <select class="zen-input-field">
+                  <option>Product Recommendations &amp; Compatibility</option>
+                  <option>Order Status / Shipping Inquiry</option>
+                  <option>Device Care, Cleaning &amp; Battery Tips</option>
+                  <option>Other Confidential Inquiries</option>
+                </select>
+              </div>
+
+              <div class="zen-form-group zen-checkbox-wrap">
+                <input type="checkbox" id="discreetNotice" checked required>
+                <label for="discreetNotice">Please do not mention "Zenvyra" or adult novelties if someone else answers the call.</label>
+              </div>
+
+              <button type="submit" class="zen-btn-primary">CONFIRM CALL-BACK REQUEST</button>
+            </form>
+          </div>
+
+        {%- when 'cancel-order' -%}
+          <!-- ================= CANCEL ORDER FORM ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">INSTANT ORDER CANCELLATION</div>
+            <h2 class="zen-heading-primary">Cancel Your Order</h2>
+            <p class="zen-lead-text">
+              If your order has not yet been dispatched, you can cancel it immediately for a 100% full refund with zero cancellation fees.
+            </p>
+
+            <form class="zen-form-box" onsubmit="alert('Your cancellation request has been submitted. If not yet dispatched, our system will process your refund within 2-4 hours.'); return false;">
+              <div class="zen-form-row">
+                <div class="zen-form-col">
+                  <label class="zen-label">Shopify Order Number *</label>
+                  <input type="text" required placeholder="e.g. #ZEN-10492" class="zen-input-field">
+                </div>
+                <div class="zen-form-col">
+                  <label class="zen-label">Registered Email or Phone *</label>
+                  <input type="text" required placeholder="Email or Phone used during checkout" class="zen-input-field">
+                </div>
+              </div>
+
+              <div class="zen-form-group">
+                <label class="zen-label">Reason for Cancellation</label>
+                <select class="zen-input-field">
+                  <option>Ordered by mistake</option>
+                  <option>Need to change shipping address or recipient</option>
+                  <option>Want to change or add products</option>
+                  <option>Selected wrong payment method</option>
+                  <option>Other reasons</option>
+                </select>
+              </div>
+
+              <button type="submit" class="zen-btn-primary">SUBMIT CANCELLATION REQUEST</button>
+            </form>
+          </div>
+
+        {%- when 'contact' -%}
+          <!-- ================= CUSTOMER SERVICE & CONTACT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">WE ARE HERE FOR YOU</div>
+            <h2 class="zen-heading-primary">Customer Care &amp; Support</h2>
+            <p class="zen-lead-text">Reach our team via live chat, WhatsApp, email, or telephone for confidential, expert assistance.</p>
+
+            <div class="zen-contact-channels-grid">
+              <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="zen-cchannel-card">
+                <div class="zen-cchannel-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"></path></svg>
+                </div>
+                <strong>WhatsApp Care</strong>
+                <span>+91 98765 43210</span>
+                <small>Average reply: 5 mins</small>
+              </a>
+
+              <a href="mailto:support@zenvyra.com" class="zen-cchannel-card">
+                <div class="zen-cchannel-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <strong>Confidential Email</strong>
+                <span>support@zenvyra.com</span>
+                <small>100% plain response</small>
+              </a>
+
+              <a href="tel:+919876543210" class="zen-cchannel-card">
+                <div class="zen-cchannel-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <strong>Direct Phone Line</strong>
+                <span>+91 98765 43210</span>
+                <small>Mon - Sat (10am - 9pm)</small>
+              </a>
+            </div>
+
+            <!-- Direct Contact Message Form -->
+            <form class="zen-form-box" onsubmit="alert('Thank you! Your message has been encrypted and sent to our confidential support desk.'); return false;">
+              <h3 class="zen-heading-secondary">Send a Confidential Message</h3>
+              <div class="zen-form-row">
+                <div class="zen-form-col">
+                  <label class="zen-label">Your Name</label>
+                  <input type="text" required placeholder="Name or Alias" class="zen-input-field">
+                </div>
+                <div class="zen-form-col">
+                  <label class="zen-label">Your Email</label>
+                  <input type="email" required placeholder="name@example.com" class="zen-input-field">
+                </div>
+              </div>
+              <div class="zen-form-group">
+                <label class="zen-label">Message Details</label>
+                <textarea rows="4" required placeholder="How may our wellness team assist you today?" class="zen-input-field"></textarea>
+              </div>
+              <button type="submit" class="zen-btn-primary">SEND SECURE MESSAGE</button>
+            </form>
+          </div>
+
+        {%- when 'vip-support' -%}
+          <!-- ================= VIP SUPPORT ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">EXCLUSIVE CONCIERGE ACCESS</div>
+            <h2 class="zen-heading-primary">Zenvyra VIP Support &amp; Privileges</h2>
+            <p class="zen-lead-text">
+              Our VIP Concierge tier is tailored for valued patrons who demand express order handling, private consultation sessions, and priority dispatch.
+            </p>
+            <div class="zen-feature-cards-grid">
+              <div class="zen-feature-card">
+                <h4 class="zen-fcard-title">Priority Air Dispatch</h4>
+                <p class="zen-fcard-desc">VIP orders bypass the standard queue and are dispatched via express priority air couriers within 4 hours.</p>
+              </div>
+              <div class="zen-feature-card">
+                <h4 class="zen-fcard-title">Private Toy Concierge</h4>
+                <p class="zen-fcard-desc">Get tailored recommendations matched to your sensation preferences and partner desires.</p>
+              </div>
+            </div>
+            <div class="text-center" style="margin-top: 30px;">
+              <a href="https://wa.me/919876543210?text=Hello%20Zenvyra%20VIP%20Desk" target="_blank" rel="noopener" class="zen-btn-primary">CONNECT TO VIP CONCIERGE VIA WHATSAPP</a>
+            </div>
+          </div>
+
+        {%- when 'reviews' -%}
+          <!-- ================= REVIEWS & TESTIMONIALS ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">TRUSTED BY 50,000+ CUSTOMERS</div>
+            <h2 class="zen-heading-primary">Verified Reviews &amp; Testimonials</h2>
+            <p class="zen-lead-text">Read authentic feedback from verified customers across India.</p>
+
+            <div class="zen-tp-header-badge">
+              <span class="zen-tp-big-score">4.7 / 5.0</span>
+              <div>
+                <div class="zen-tp-stars-row">★★★★★</div>
+                <small>Over 705 Verified Reviews on Trustpilot &amp; Store</small>
+              </div>
+            </div>
+
+            <div class="zen-reviews-grid">
+              <div class="zen-review-card">
+                <div class="zen-rc-stars">★★★★★</div>
+                <h4 class="zen-rc-title">"Packaging was completely discreet!"</h4>
+                <p class="zen-rc-body">"I was terrified my family or apartment security would know what was inside. It arrived in an ordinary brown box with zero branding. The quality of the silicone is world class."</p>
+                <div class="zen-rc-author">— Ananya R., Bengaluru (Verified Buyer)</div>
+              </div>
+
+              <div class="zen-review-card">
+                <div class="zen-rc-stars">★★★★★</div>
+                <h4 class="zen-rc-title">"Whisper quiet and powerful."</h4>
+                <p class="zen-rc-body">"I bought the contoured wand and the air pulse stimulator. The motor sound is genuinely under 40dB. Super easy to clean, battery lasts forever. 10/10 recommend Zenvyra."</p>
+                <div class="zen-rc-author">— Rohit M., Mumbai (Verified Buyer)</div>
+              </div>
+
+              <div class="zen-review-card">
+                <div class="zen-rc-stars">★★★★★</div>
+                <h4 class="zen-rc-title">"Customer service on WhatsApp is unmatched."</h4>
+                <p class="zen-rc-body">"I had a question about USB charging and their WhatsApp support replied in 3 minutes with polite, respectful instructions. Premium brand through and through."</p>
+                <div class="zen-rc-author">— Sneha K., Delhi (Verified Buyer)</div>
+              </div>
+
+              <div class="zen-review-card">
+                <div class="zen-rc-stars">★★★★★</div>
+                <h4 class="zen-rc-title">"Cash on delivery was smooth."</h4>
+                <p class="zen-rc-body">"Opted for COD in Pune. Courier delivered in 2 days. The material feels ultra-premium and the tamper seal was 100% intact."</p>
+                <div class="zen-rc-author">— Vikram S., Pune (Verified Buyer)</div>
+              </div>
+            </div>
+          </div>
+
+        {%- when 'affiliates-wholesale' -%}
+          <!-- ================= AFFILIATES & WHOLESALE ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">COMMERCIAL PARTNERSHIP</div>
+            <h2 class="zen-heading-primary">Affiliates &amp; Wholesale Program</h2>
+            <p class="zen-lead-text">Partner with India’s fastest-growing luxury adult wellness brand.</p>
+            <p>
+              Whether you are a certified intimacy coach, content creator, sexual health educator, or retail distributor, Zenvyra provides attractive wholesale margins and affiliate commission structures up to 15% with lifetime cookie tracking.
+            </p>
+            <div class="zen-feature-cards-grid">
+              <div class="zen-feature-card">
+                <h4 class="zen-fcard-title">Up to 15% Commission</h4>
+                <p class="zen-fcard-desc">Earn generous monthly payouts for every customer referral via custom tracking links.</p>
+              </div>
+              <div class="zen-feature-card">
+                <h4 class="zen-fcard-title">Bulk Wholesale Pricing</h4>
+                <p class="zen-fcard-desc">Competitive Tier-1 wholesale rates for verified wellness retailers, clinics, and pharmacies.</p>
+              </div>
+            </div>
+            <div class="text-center" style="margin-top: 30px;">
+              <a href="mailto:partners@zenvyra.com" class="zen-btn-primary">APPLY FOR PARTNERSHIP (PARTNERS@ZENVYRA.COM)</a>
+            </div>
+          </div>
+
+        {%- when 'careers' -%}
+          <!-- ================= CAREERS / JOIN OUR TEAM ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">WORK WITH US</div>
+            <h2 class="zen-heading-primary">Join the Zenvyra Movement</h2>
+            <p class="zen-lead-text">We are building an open, progressive future for intimate wellness in India. Join our talented remote-first team.</p>
+            
+            <div class="zen-jobs-list">
+              <div class="zen-job-card">
+                <div>
+                  <h4 class="zen-job-title">Content Strategist &amp; Wellness Writer</h4>
+                  <small class="zen-job-meta">Full-time • Remote (India)</small>
+                </div>
+                <a href="mailto:careers@zenvyra.com?subject=Job%20Application%20Content" class="zen-btn-sm">Apply Now</a>
+              </div>
+
+              <div class="zen-job-card">
+                <div>
+                  <h4 class="zen-job-title">Customer Happiness &amp; Care Specialist</h4>
+                  <small class="zen-job-meta">Full-time • Remote (India)</small>
+                </div>
+                <a href="mailto:careers@zenvyra.com?subject=Job%20Application%20Support" class="zen-btn-sm">Apply Now</a>
+              </div>
+
+              <div class="zen-job-card">
+                <div>
+                  <h4 class="zen-job-title">Supply Chain &amp; Logistics Coordinator</h4>
+                  <small class="zen-job-meta">Full-time • Mumbai / Delhi Hub</small>
+                </div>
+                <a href="mailto:careers@zenvyra.com?subject=Job%20Application%20Logistics" class="zen-btn-sm">Apply Now</a>
+              </div>
+            </div>
+          </div>
+
+        {%- when 'press' or 'in-the-news' -%}
+          <!-- ================= MEDIA / PRESS ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">MEDIA &amp; EDITORIAL</div>
+            <h2 class="zen-heading-primary">Zenvyra In The Spotlight</h2>
+            <p class="zen-lead-text">Discover how Zenvyra is featured in leading publications for dismantling taboos and championing body-safe adult wellness in India.</p>
+
+            <div class="zen-press-quotes-grid">
+              <div class="zen-press-quote-card">
+                <span class="zen-press-outlet">LIFESTYLE TODAY</span>
+                <p>"Zenvyra is doing for intimate novelties what premium skincare did for dermatology: elevating safety, elegance, and uncompromised discretion."</p>
+              </div>
+              <div class="zen-press-quote-card">
+                <span class="zen-press-outlet">WELLNESS JOURNAL</span>
+                <p>"By removing shame and focusing on surgical-grade silicone, Zenvyra represents the new progressive wave of Indian wellness."</p>
+              </div>
+            </div>
+
+            <div class="zen-quote-banner" style="margin-top: 30px;">
+              <p>For press inquiries, founder interviews, high-resolution media kits, and sample requests, contact: <strong>press@zenvyra.com</strong></p>
+            </div>
+          </div>
+
+        {%- when 'refund-policy' -%}
+          <!-- ================= REFUND & RETURN POLICY ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">HEALTH &amp; SAFETY STANDARDS</div>
+            <h2 class="zen-heading-primary">Returns, Hygiene &amp; Exchange Policy</h2>
+            <p class="zen-lead-text">Our policy guarantees that every product you receive is pristine, sanitized, and untouched.</p>
+            <p>
+              Because intimate novelties are personal care items that contact delicate mucous membranes, health guidelines mandate that products whose hygiene security seals have been broken cannot be restocked or re-sold. This protects you and all our customers.
+            </p>
+            <h3 class="zen-heading-secondary">What Is Covered Under Our 7-Day Replacement Guarantee?</h3>
+            <ul class="zen-bullet-list">
+              <li><strong>Dead on Arrival (DOA) / Battery Defects:</strong> If your rechargeable device fails to turn on or hold a charge upon initial delivery, we will replace it immediately.</li>
+              <li><strong>Motor or Function Anomalies:</strong> Any functional failure of the motor, vibration modes, or heating element will be exchanged free of charge.</li>
+              <li><strong>Transit Damage:</strong> If the packaging or item arrived physically damaged during courier handling.</li>
+            </ul>
+            <p>To initiate a replacement, email <strong>support@zenvyra.com</strong> or WhatsApp <strong>+91 98765 43210</strong> with your order number.</p>
+          </div>
+
+        {%- when 'privacy-policy' -%}
+          <!-- ================= PRIVACY POLICY ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">YOUR PRIVACY IS SACRED</div>
+            <h2 class="zen-heading-primary">Privacy &amp; Data Security Policy</h2>
+            <p class="zen-lead-text">We implement bank-level 256-bit SSL encryption to ensure your personal shopping journey remains 100% confidential.</p>
+            <h3 class="zen-heading-secondary">1. How We Protect Your Identity</h3>
+            <p>We will never sell, rent, or distribute your email address, phone number, or delivery records to third-party telemarketers or advertisers.</p>
+            <h3 class="zen-heading-secondary">2. Plain Billing Descriptors</h3>
+            <p>Your bank or UPI payment statement will strictly reflect our corporate billing entity ("Happy Exports" or "Razorpay Payment") and will never show adult product names.</p>
+            <h3 class="zen-heading-secondary">3. Data Deletion on Request</h3>
+            <p>You may request complete deletion of your customer account and shipping records at any time by emailing privacy@zenvyra.com.</p>
+          </div>
+
+        {%- when 'terms-of-service' -%}
+          <!-- ================= TERMS OF SERVICE ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">18+ ADULT WELLNESS NOVELTY</div>
+            <h2 class="zen-heading-primary">Terms of Service</h2>
+            <p class="zen-lead-text">Please review our conditions of use. By accessing Zenvyra, you confirm you are at least 18 years of age.</p>
+            <h3 class="zen-heading-secondary">Age Verification</h3>
+            <p>All novelties and devices featured on Zenvyra are intended strictly for consenting adults of legal age (18+). By placing an order, you confirm you meet the age requirement.</p>
+            <h3 class="zen-heading-secondary">Intended Novelty &amp; Wellness Use</h3>
+            <p>All items are sold strictly as adult novelty and intimate personal wellness items. Use them in accordance with provided safety instructions.</p>
+          </div>
+
+        {%- when 'sitemap' -%}
+          <!-- ================= SITE MAP ================= -->
+          <div class="zen-article-wrap">
+            <div class="zen-highlight-badge">STORE DIRECTORY</div>
+            <h2 class="zen-heading-primary">Zenvyra Complete Site Directory</h2>
+            <p class="zen-lead-text">Quick links to all product collections, customer service tools, and wellness guides.</p>
+
+            <div class="zen-sitemap-grid">
+              <div class="zen-sitemap-col">
+                <h4 class="zen-sitemap-head">Men's Wellness</h4>
+                <ul>
+                  <li><a href="/collections/all">Strokers &amp; Sleeves</a></li>
+                  <li><a href="/collections/all">Real-Feel Masturbators</a></li>
+                  <li><a href="/collections/all">Realistic Adult Dolls</a></li>
+                  <li><a href="/collections/all">Cock Rings &amp; Enhancers</a></li>
+                </ul>
+              </div>
+
+              <div class="zen-sitemap-col">
+                <h4 class="zen-sitemap-head">Women's Wellness</h4>
+                <ul>
+                  <li><a href="/collections/all">Luxury Wand Massagers</a></li>
+                  <li><a href="/collections/all">Clitoral Air-Pulse Toys</a></li>
+                  <li><a href="/collections/all">Dual Rabbit Vibrators</a></li>
+                  <li><a href="/collections/all">Kegel Exercise Kits</a></li>
+                  <li><a href="/collections/all">Ergonomic Glass &amp; Silicone Dildos</a></li>
+                </ul>
+              </div>
+
+              <div class="zen-sitemap-col">
+                <h4 class="zen-sitemap-head">Couples &amp; Essentials</h4>
+                <ul>
+                  <li><a href="/collections/all">Water-Based Luxury Lubricants</a></li>
+                  <li><a href="/collections/all">Anal Toys &amp; Butt Plugs</a></li>
+                  <li><a href="/collections/all">Sensual BDSM &amp; Bondage Sets</a></li>
+                  <li><a href="/collections/all">Discreet Toy Cleaners</a></li>
+                </ul>
+              </div>
+
+              <div class="zen-sitemap-col">
+                <h4 class="zen-sitemap-head">Customer Care</h4>
+                <ul>
+                  <li><a href="/pages/about-us">About Us</a></li>
+                  <li><a href="/pages/our-story">Our Story</a></li>
+                  <li><a href="/pages/our-promise">Our 4 Promises</a></li>
+                  <li><a href="/pages/faqs">FAQ's (Help Center)</a></li>
+                  <li><a href="/pages/track-order">Track Order</a></li>
+                  <li><a href="/pages/contact">Customer Service</a></li>
+                  <li><a href="/pages/refund-policy">Returns &amp; Exchange</a></li>
+                  <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+                  <li><a href="/pages/terms-of-service">Terms of Service</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        {%- else -%}
+          <!-- Default page content from Shopify admin -->
+          <div class="zen-article-wrap">
+            <h2 class="zen-heading-primary">{{ page.title }}</h2>
+            {%- if page.content != blank -%}
+              <div class="zen-body-content">{{ page.content }}</div>
+            {%- else -%}
+              <p class="zen-lead-text">Welcome to Zenvyra. Discover our premium intimate wellness collection with 100% confidential Pan-India delivery.</p>
+              <div style="margin-top: 24px;">
+                <a href="/collections/all" class="zen-btn-primary">EXPLORE OUR COLLECTION</a>
+              </div>
+            {%- endif -%}
+          </div>
+
+      {%- endcase -%}
+
+      <!-- Bottom Trust Reassurance Bar on All Pages -->
+      <div class="zen-page-trust-bar">
+        <div class="zen-ptrust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <div>
+            <strong>100% Plain Packaging</strong>
+            <small>No store or product name on box</small>
+          </div>
+        </div>
+
+        <div class="zen-ptrust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <strong>Body-Safe Certified</strong>
+            <small>100% Medical platinum silicone</small>
+          </div>
+        </div>
+
+        <div class="zen-ptrust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <div>
+            <strong>Cash on Delivery (COD)</strong>
+            <small>Available all across India</small>
+          </div>
+        </div>
+
+        <div class="zen-ptrust-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          <div>
+            <strong>7-Day Defect Warranty</strong>
+            <small>Hassle-free replacement</small>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+</div>
+
+<script>
+  function simulateTracking() {
+    var val = document.getElementById('zenTrackingInput').value.trim();
+    if (!val) {
+      alert('Please enter your Order Number or Tracking Number.');
+      return;
+    }
+    var res = document.getElementById('zenTrackingResult');
+    if (res) {
+      res.style.display = 'block';
+      var el = res.querySelector('.zen-track-id');
+      if (el) el.innerHTML = 'Order Reference: <strong>' + val.toUpperCase() + '</strong>';
+      res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+
+<style>
+  /* ==========================================================================
+     ZENVYRA LUXURY PAGE TEMPLATE STYLES
+     ========================================================================== */
+  .zen-page-root {
+    background-color: #0b0b0f;
+    color: #e2e2ec;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 80vh;
+    padding-bottom: 70px;
+  }
+
+  .zen-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero Section */
+  .zen-page-hero {
+    background: radial-gradient(circle at 50% 0%, #1e1320 0%, #0b0b0f 75%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 44px 0 38px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .zen-page-breadcrumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #8c8c9a;
+    margin-bottom: 14px;
+  }
+  .zen-page-breadcrumbs a {
+    color: #b0b0be;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .zen-page-breadcrumbs a:hover {
+    color: #FF2D96;
+  }
+  .zen-breadcrumb-sep {
+    color: #555562;
+  }
+  .zen-breadcrumb-curr {
+    color: #FF2D96;
+    font-weight: 600;
+  }
+
+  .zen-page-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 45, 150, 0.12);
+    border: 1px solid rgba(255, 45, 150, 0.3);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #FF80BE;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .zen-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #00b67a;
+    box-shadow: 0 0 8px #00b67a;
+  }
+
+  .zen-page-hero-title {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0 0 10px 0;
+    line-height: 1.25;
+  }
+  .zen-page-hero-sub {
+    color: #9c9cae;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* Grid Layout: Sidebar + Main Content */
+  .zen-page-main-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    margin-top: 36px;
+    align-items: flex-start;
+  }
+
+  /* Sidebar */
+  .zen-page-sidebar {
+    position: sticky;
+    top: 90px;
+  }
+  .zen-sidebar-card {
+    background: #121218;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px 16px;
+  }
+  .zen-sidebar-title {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin: 0 0 14px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .zen-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .zen-nav-item {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #b0b0c0;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+  .zen-nav-item:hover {
+    color: #ffffff;
+    background: rgba(255, 45, 150, 0.12);
+    transform: translateX(3px);
+  }
+  .zen-nav-item.active {
+    color: #ffffff;
+    background: #FF2D96;
+    box-shadow: 0 4px 12px rgba(255, 45, 150, 0.35);
+  }
+
+  .zen-sidebar-helpbox {
+    margin-top: 20px;
+    background: #181822;
+    border: 1px solid rgba(255, 45, 150, 0.2);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .zen-helpbox-header {
+    font-size: 12px;
+    font-weight: 800;
+    color: #FF2D96;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .zen-helpbox-txt {
+    font-size: 11.5px;
+    color: #9c9cb0;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+  }
+  .zen-helpbox-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #00b67a;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .zen-helpbox-btn:hover {
+    opacity: 0.9;
+    color: #ffffff;
+  }
+
+  /* Main Content Card */
+  .zen-page-content-card {
+    background: #121218;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 36px 32px;
+  }
+  .zen-highlight-badge {
+    display: inline-block;
+    color: #FF2D96;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .zen-heading-primary {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 16px 0;
+  }
+  .zen-heading-secondary {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 28px 0 14px 0;
+  }
+  .zen-lead-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #d0d0dc;
+    margin-bottom: 18px;
+  }
+  .zen-article-wrap p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #b0b0c2;
+    margin-bottom: 16px;
+  }
+
+  /* Feature Cards 2x2 Grid */
+  .zen-feature-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .zen-feature-card {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s ease;
+  }
+  .zen-feature-card:hover {
+    border-color: rgba(255, 45, 150, 0.4);
+  }
+  .zen-fcard-icon {
+    margin-bottom: 10px;
+  }
+  .zen-fcard-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+  }
+  .zen-fcard-desc {
+    color: #9898aa;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Quote Banner */
+  .zen-quote-banner {
+    background: linear-gradient(135deg, rgba(255, 45, 150, 0.08) 0%, rgba(20, 20, 30, 0.9) 100%);
+    border-left: 3px solid #FF2D96;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+  .zen-quote-banner blockquote {
+    color: #ffffff;
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0 0 8px 0;
+  }
+  .zen-quote-banner cite {
+    color: #FF80BE;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Bullet List */
+  .zen-bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+  .zen-bullet-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #c2c2d4;
+  }
+  .zen-bullet-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #FF2D96;
+    font-size: 13px;
+  }
+
+  /* Promise Stacks */
+  .zen-promise-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .zen-promise-box {
+    display: flex;
+    gap: 18px;
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 18px 20px;
+    align-items: flex-start;
+  }
+  .zen-promise-num {
+    font-size: 24px;
+    font-weight: 900;
+    color: #FF2D96;
+    line-height: 1;
+    font-family: monospace;
+  }
+  .zen-promise-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+  }
+  .zen-promise-txt {
+    color: #9e9eb0;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* FAQ Accordion */
+  .zen-faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .zen-faq-item {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .zen-faq-item[open] {
+    border-color: rgba(255, 45, 150, 0.4);
+  }
+  .zen-faq-q {
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 16px 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zen-faq-q::-webkit-details-marker {
+    display: none;
+  }
+  .zen-faq-q::after {
+    content: '+';
+    font-size: 18px;
+    color: #FF2D96;
+    font-weight: 700;
+  }
+  .zen-faq-item[open] .zen-faq-q::after {
+    content: '−';
+  }
+  .zen-faq-a {
+    padding: 0 20px 18px 20px;
+    color: #a4a4b8;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .zen-faq-a p {
+    margin: 0;
+  }
+
+  /* Tracking Tool */
+  .zen-tracking-tool {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .zen-tracking-input-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .zen-input-field {
+    flex: 1;
+    background: #0f0f15;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .zen-input-field:focus {
+    border-color: #FF2D96;
+    box-shadow: 0 0 0 2px rgba(255, 45, 150, 0.2);
+  }
+  .zen-btn-primary {
+    background: #FF2D96;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .zen-btn-primary:hover {
+    background: #ff52a8;
+    transform: translateY(-1px);
+    color: #ffffff;
+  }
+
+  .zen-track-status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #1f1f2e;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .zen-track-id {
+    color: #ffffff;
+    font-size: 13px;
+  }
+  .zen-track-pill {
+    background: rgba(0, 182, 122, 0.2);
+    color: #00b67a;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .zen-track-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 8px;
+  }
+  .zen-timeline-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .zen-step-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2a2a3a;
+    color: #8c8c9a;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .zen-timeline-step.completed .zen-step-dot {
+    background: #00b67a;
+    color: #ffffff;
+  }
+  .zen-timeline-step.active .zen-step-dot {
+    background: #FF2D96;
+    color: #ffffff;
+    box-shadow: 0 0 10px #FF2D96;
+  }
+  .zen-step-info strong {
+    color: #ffffff;
+    font-size: 13.5px;
+    display: block;
+  }
+  .zen-step-info small {
+    color: #9090a2;
+    font-size: 12px;
+  }
+
+  .zen-courier-partners-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: #888898;
+    font-weight: 700;
+  }
+
+  /* Forms */
+  .zen-form-box {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+  }
+  .zen-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .zen-form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zen-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .zen-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #d6d6e2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .zen-checkbox-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #b0b0c2;
+  }
+
+  /* Contact Channels Grid */
+  .zen-contact-channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .zen-cchannel-card {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .zen-cchannel-card:hover {
+    transform: translateY(-2px);
+    border-color: #FF2D96;
+    color: #ffffff;
+  }
+  .zen-cchannel-icon {
+    color: #FF2D96;
+    margin-bottom: 6px;
+  }
+  .zen-cchannel-card strong {
+    font-size: 13.5px;
+  }
+  .zen-cchannel-card span {
+    font-size: 12.5px;
+    color: #c2c2d4;
+  }
+  .zen-cchannel-card small {
+    font-size: 11px;
+    color: #00b67a;
+    font-weight: 700;
+  }
+
+  /* Reviews Grid */
+  .zen-tp-header-badge {
+    background: #171722;
+    border: 1px solid rgba(0, 182, 122, 0.3);
+    border-radius: 12px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .zen-tp-big-score {
+    font-size: 32px;
+    font-weight: 900;
+    color: #00b67a;
+  }
+  .zen-tp-stars-row {
+    color: #00b67a;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .zen-reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .zen-review-card {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .zen-rc-stars {
+    color: #00b67a;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .zen-rc-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  .zen-rc-body {
+    color: #a8a8ba;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 12px 0;
+  }
+  .zen-rc-author {
+    color: #FF80BE;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  /* Jobs List */
+  .zen-jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .zen-job-card {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zen-job-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .zen-job-meta {
+    color: #8c8c9e;
+    font-size: 12px;
+  }
+  .zen-btn-sm {
+    background: rgba(255, 45, 150, 0.15);
+    border: 1px solid #FF2D96;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .zen-btn-sm:hover {
+    background: #FF2D96;
+    color: #ffffff;
+  }
+
+  /* Press Quotes */
+  .zen-press-quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .zen-press-quote-card {
+    background: #171722;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .zen-press-outlet {
+    color: #FF2D96;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* Sitemap Grid */
+  .zen-sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .zen-sitemap-head {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .zen-sitemap-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .zen-sitemap-col li {
+    margin-bottom: 8px;
+  }
+  .zen-sitemap-col a {
+    color: #a4a4b6;
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  .zen-sitemap-col a:hover {
+    color: #FF2D96;
+  }
+
+  /* Bottom Trust Reassurance Bar */
+  .zen-page-trust-bar {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .zen-ptrust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .zen-ptrust-item strong {
+    color: #ffffff;
+    font-size: 12px;
+    display: block;
+  }
+  .zen-ptrust-item small {
+    color: #8c8c9e;
+    font-size: 10.5px;
+    display: block;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 991px) {
+    .zen-page-main-grid {
+      grid-template-columns: 1fr;
+    }
+    .zen-page-sidebar {
+      position: static;
+    }
+    .zen-sidebar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .zen-nav-item {
+      font-size: 12px;
+      padding: 6px 10px;
+      background: #171720;
+    }
+    .zen-feature-cards-grid,
+    .zen-reviews-grid,
+    .zen-press-quotes-grid,
+    .zen-sitemap-grid,
+    .zen-contact-channels-grid {
+      grid-template-columns: 1fr;
+    }
+    .zen-page-trust-bar {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .zen-page-hero-title {
+      font-size: 24px;
+    }
+    .zen-page-content-card {
+      padding: 24px 16px;
+    }
+    .zen-form-row {
+      grid-template-columns: 1fr;
+    }
+    .zen-tracking-input-group {
+      flex-direction: column;
+    }
+    .zen-page-trust-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -318,6 +318,16 @@
   <div class="drawer__inner">
     <div class="mobile-nav-panel active" data-depth="0">
 
+      <!-- Drawer Brand Header -->
+      <div class="zen-mobile-brand-header" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #0c0d12;">
+        <a href="{{ routes.root_url }}" style="display: block; line-height: 0;">
+          <img src="{{ 'zenvyra-logo-white.png' | asset_url }}" alt="Zenvyra" width="130" height="38" style="height: 36px; width: auto; object-fit: contain;">
+        </a>
+        <button type="button" class="drawer__close-btn js-drawer-close" aria-label="Close menu" style="background: transparent; border: none; color: #fff; cursor: pointer; padding: 4px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
       <!-- Drawer Search Box -->
       <div class="zen-mobile-search-bar">
         <form action="/search" method="get" role="search" class="zen-mobile-search-form">

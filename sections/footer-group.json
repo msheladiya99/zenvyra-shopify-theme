@@ -56,17 +56,17 @@
         "link_service": "/pages/contact",
         "link_deals": "/collections/all",
         "link_reviews": "/pages/reviews",
-        "link_faq": "#faq-section",
+        "link_faq": "/pages/faqs",
         "link_blog": "/blogs/news",
         "link_news": "/pages/in-the-news",
         "link_track": "/pages/track-order",
-        "link_callback": "/pages/contact",
+        "link_callback": "/pages/schedule-call-back",
         "link_vip": "/pages/vip-support",
-        "link_returns": "/policies/refund-policy",
-        "link_cancel": "/pages/contact",
+        "link_returns": "/pages/refund-policy",
+        "link_cancel": "/pages/cancel-order",
         "link_sitemap": "/pages/sitemap",
-        "link_privacy": "/policies/privacy-policy",
-        "link_terms": "/policies/terms-of-service",
+        "link_privacy": "/pages/privacy-policy",
+        "link_terms": "/pages/terms-of-service",
         "operated_by": "Site Owned & Operated by Happy Exports, India"
       }
     }
