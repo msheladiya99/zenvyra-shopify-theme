@@ -1,210 +1,49 @@
 <!-- snippets/policy-enhancer.liquid -->
 {%- if request.page_type == 'policy' or request.path contains '/policies/' -%}
-<style>
-  /* Global Reset & Container for Policy Pages */
-  .shopify-policy__container {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    background-color: #FAF6EE !important;
-    min-height: 70vh;
-  }
-
-  /* Hero Header for Shopify Native Policy Pages */
-  .shopify-policy__title {
-    background: linear-gradient(135deg, #002B20 0%, #004D3A 100%) !important;
-    color: #ffffff !important;
-    padding: 48px 20px 52px 20px !important;
-    margin-bottom: 40px !important;
-    text-align: center !important;
-    position: relative;
-    box-sizing: border-box;
-  }
-
-  .shopify-policy__title h1 {
-    color: #ffffff !important;
-    font-size: 36px !important;
-    font-weight: 800 !important;
-    margin: 10px 0 !important;
-    letter-spacing: -0.01em !important;
-    line-height: 1.25 !important;
-  }
-
-  /* 2-Column Layout Construction */
-  .shopify-policy__body {
-    max-width: 1320px !important;
-    margin: 0 auto !important;
-    padding: 0 20px 60px 20px !important;
-    box-sizing: border-box;
-  }
-
-  .ghee-policy-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: flex-start;
-  }
-
-  .ghee-policy-sidebar {
-    flex: 0 0 280px;
-    max-width: 280px;
-    position: sticky;
-    top: 100px;
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 24px 20px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    border: 1px solid #E8ECE5;
-    box-sizing: border-box;
-  }
-
-  .ghee-policy-content-card {
-    flex: 1;
-    min-width: 0;
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 40px 48px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    border: 1px solid #E8ECE5;
-    box-sizing: border-box;
-  }
-
-  /* Scoped Content Typography Fixes (Fixing 50px gigantic titles) */
-  .shopify-policy__body .rte h1,
-  .shopify-policy__body .rte h2,
-  .shopify-policy__body .rte h3,
-  .shopify-policy__body .rte h4 {
-    color: #002B20 !important;
-    font-weight: 800 !important;
-    margin-top: 32px !important;
-    margin-bottom: 14px !important;
-    border-left: 4px solid #004D3A !important;
-    padding-left: 14px !important;
-    line-height: 1.35 !important;
-  }
-
-  .shopify-policy__body .rte h1 { font-size: 24px !important; }
-  .shopify-policy__body .rte h2 { font-size: 21px !important; }
-  .shopify-policy__body .rte h3 { font-size: 18px !important; }
-  .shopify-policy__body .rte h4 { font-size: 16px !important; }
-
-  .shopify-policy__body .rte p {
-    color: #333333 !important;
-    font-size: 15px !important;
-    line-height: 1.8 !important;
-    margin-bottom: 18px !important;
-  }
-
-  .shopify-policy__body .rte ul,
-  .shopify-policy__body .rte ol {
-    padding-left: 24px !important;
-    margin-bottom: 24px !important;
-  }
-
-  .shopify-policy__body .rte li {
-    color: #333333 !important;
-    line-height: 1.65 !important;
-    margin-bottom: 8px !important;
-  }
-
-  .shopify-policy__body .rte blockquote {
-    background-color: #F0F7F4 !important;
-    border-left: 4px solid #004D3A !important;
-    padding: 18px 24px !important;
-    border-radius: 8px !important;
-    color: #002B20 !important;
-    margin: 24px 0 !important;
-    font-style: normal !important;
-  }
-
-  @media (max-width: 991px) {
-    .ghee-policy-sidebar {
-      flex: 0 0 100%;
-      max-width: 100%;
-      position: static;
-      margin-bottom: 24px;
-    }
-    .ghee-policy-content-card {
-      padding: 24px 20px;
-    }
-    .shopify-policy__title h1 {
-      font-size: 26px !important;
-    }
-  }
-</style>
-
 <script>
   (function() {
-    function enhancePolicyPage() {
-      var container = document.querySelector('.shopify-policy__container');
-      var titleContainer = document.querySelector('.shopify-policy__title');
-      var bodyContainer = document.querySelector('.shopify-policy__body');
-
-      if (!container || !bodyContainer) return;
-
-      // 1. Add Subtitle Badge to Hero Header
-      if (titleContainer && !titleContainer.querySelector('.policy-subtitle-badge')) {
-        var badge = document.createElement('div');
-        badge.className = 'policy-subtitle-badge';
-        badge.innerHTML = '<span style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#FFFDF8; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; display:inline-block; margin-top:8px;">🔒 Official Kapival Guidelines & Legal Standards</span>';
-        titleContainer.appendChild(badge);
-      }
-
-      // 2. Hide Duplicate Title at top of body content if present
-      var rte = bodyContainer.querySelector('.rte');
-      if (rte) {
-        var firstElem = rte.firstElementChild;
-        if (firstElem && (firstElem.tagName === 'H1' || firstElem.tagName === 'H2')) {
-          var mainTitleText = titleContainer ? titleContainer.innerText.toLowerCase() : '';
-          var firstText = firstElem.innerText.toLowerCase();
-          if (firstText.includes('privacy policy') || firstText.includes('refund policy') || firstText.includes('shipping policy') || firstText.includes('terms of service') || mainTitleText.includes(firstText.substring(0, 10))) {
-            firstElem.style.display = 'none';
-          }
-        }
-      }
-
-      // 3. Construct 2-Column Grid Layout
-      if (!bodyContainer.querySelector('.ghee-policy-grid')) {
-        var currentPath = window.location.pathname.toLowerCase();
-        
-        var sidebarHtml = `
-          <div class="ghee-policy-sidebar">
-            <div style="font-size:16px; font-weight:800; color:#002B20; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #FAF6EE; display:flex; align-items:center; gap:8px;">
-              <span>Quick Navigation</span>
-            </div>
-            <ul style="list-style:none; padding:0; margin:0 0 20px 0;">
-              <li><a href="/policies/privacy-policy" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; color:${currentPath.includes('privacy') ? '#ffffff' : '#444444'}; background:${currentPath.includes('privacy') ? '#004D3A' : 'transparent'}; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:4px;">🛡️ Privacy Policy</a></li>
-              <li><a href="/policies/refund-policy" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; color:${currentPath.includes('refund') || currentPath.includes('return') ? '#ffffff' : '#444444'}; background:${currentPath.includes('refund') || currentPath.includes('return') ? '#004D3A' : 'transparent'}; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:4px;">🔄 Refund Policy</a></li>
-              <li><a href="/policies/shipping-policy" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; color:${currentPath.includes('shipping') ? '#ffffff' : '#444444'}; background:${currentPath.includes('shipping') ? '#004D3A' : 'transparent'}; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:4px;">🚚 Shipping Policy</a></li>
-              <li><a href="/policies/terms-of-service" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; color:${currentPath.includes('terms') ? '#ffffff' : '#444444'}; background:${currentPath.includes('terms') ? '#004D3A' : 'transparent'}; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:4px;">📜 Terms of Service</a></li>
-              <li><a href="/pages/contact" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; color:${currentPath.includes('contact') ? '#ffffff' : '#444444'}; background:${currentPath.includes('contact') ? '#004D3A' : 'transparent'}; font-size:14px; font-weight:600; text-decoration:none; margin-bottom:4px;">📞 Contact Us</a></li>
-            </ul>
-            <div style="background:#FFFDF5; border:1.5px dashed #D4AF37; border-radius:12px; padding:16px; text-align:center;">
-              <h6 style="font-size:13.5px; font-weight:700; color:#002B20; margin:0 0 6px 0;">Need Help?</h6>
-              <p style="font-size:12px; color:#666; margin:0 0 10px 0;">Have questions about our policies or orders?</p>
-              <a href="/pages/contact" style="display:inline-block; background:#004D3A; color:#ffffff; font-size:12.5px; font-weight:700; padding:8px 16px; border-radius:20px; text-decoration:none; width:100%; box-sizing:border-box;">Contact Support</a>
-            </div>
-          </div>
-        `;
-
-        var innerContent = bodyContainer.innerHTML;
-        bodyContainer.innerHTML = `
-          <div class="ghee-policy-grid">
-            ${sidebarHtml}
-            <div class="ghee-policy-content-card">
-              ${innerContent}
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', enhancePolicyPage);
+    var pathname = (window.location.pathname || '').toLowerCase();
+    if (pathname.indexOf('privacy') !== -1) {
+      window.location.replace('/pages/privacy-policy');
+    } else if (pathname.indexOf('refund') !== -1 || pathname.indexOf('return') !== -1) {
+      window.location.replace('/pages/refund-policy');
+    } else if (pathname.indexOf('terms') !== -1) {
+      window.location.replace('/pages/terms-of-service');
     } else {
-      enhancePolicyPage();
+      window.location.replace('/pages/about-us');
     }
   })();
 </script>
+<style>
+  .shopify-policy__container {
+    background-color: #0b0b0f !important;
+    color: #e2e2ec !important;
+    min-height: 80vh;
+    padding: 60px 20px !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+  }
+  .shopify-policy__title h1 {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    margin-bottom: 24px !important;
+  }
+  .shopify-policy__body {
+    color: #a4a4b6 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+  }
+  .shopify-policy__body h2,
+  .shopify-policy__body h3 {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    margin-top: 28px !important;
+    border-left: 3px solid #FF2D96;
+    padding-left: 12px;
+  }
+  .shopify-policy__body a {
+    color: #FF2D96 !important;
+  }
+</style>
 {%- endif -%}

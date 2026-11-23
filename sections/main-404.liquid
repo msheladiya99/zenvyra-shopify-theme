@@ -3,7 +3,7 @@
 
 {%- liquid
   assign is_page_path = false
-  if request.path contains '/pages/'
+  if request.path contains '/pages/' or request.path contains '/policies/'
     assign is_page_path = true
   endif
 -%}
@@ -31,8 +31,8 @@
   </section>
 
   <script>
-    // Client-side fallback if Shopify served 404 for a /pages/ URL
-    if (window.location.pathname.indexOf('/pages/') !== -1) {
+    // Client-side fallback if Shopify served 404 for a /pages/ or /policies/ URL
+    if (window.location.pathname.indexOf('/pages/') !== -1 || window.location.pathname.indexOf('/policies/') !== -1) {
       var interceptor = document.getElementById('zenvyraPageInterceptor');
       var std404 = document.getElementById('columns');
       if (interceptor && std404) {

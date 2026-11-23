@@ -230,11 +230,13 @@
   <div class="bf-subfooter-bar">
     <div class="bf-container bf-subfooter-flex">
       <div class="bf-sub-links">
-        <a href="{{ section.settings.link_sitemap | default: '/pages/sitemap' }}">Site Map</a>
+        <a href="{{ section.settings.link_about | default: '/pages/about-us' }}">About Us</a>
         <span class="bf-sub-sep">|</span>
-        <a href="{{ section.settings.link_privacy | default: '/policies/privacy-policy' }}">Privacy policy</a>
+        <a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}">Returns &amp; Exchange</a>
         <span class="bf-sub-sep">|</span>
-        <a href="{{ section.settings.link_terms | default: '/policies/terms-of-service' }}">Terms of service</a>
+        <a href="{{ section.settings.link_privacy | default: '/pages/privacy-policy' }}">Privacy Policy</a>
+        <span class="bf-sub-sep">|</span>
+        <a href="{{ section.settings.link_terms | default: '/pages/terms-of-service' }}">Terms of Service</a>
       </div>
 
       <div class="bf-sub-center-badge">
