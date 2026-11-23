@@ -31,7 +31,7 @@
   data-sticky="{{ type_sticky }}"
 >
   <!-- Zenvyra 3-Tier Luxury Navbar Matching Reference -->
-  {%- render 'zenvyra-navbar' -%}
+  {%- render 'zenvyra-navbar', main_linklist: main_linklist, use_navigation_for_navbar: section.settings.use_navigation_for_navbar -%}
   {%- if enable_menu_vertical -%}
     {% unless layout_header == 'logo-center-navigation-split' or layout_header == 'logo-center-navigation-drawer' %}
       {% render 'slide-menu' %}
@@ -280,6 +280,13 @@
       "id": "main_linklist",
       "label": "Menu",
       "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_navigation_for_navbar",
+      "label": "Use Navigation Menu for Category Navbar",
+      "info": "When checked, the top category navbar will load links directly from the Menu selected above. When unchecked, it shows default curated categories.",
+      "default": false
     },
     {
       "type": "select",

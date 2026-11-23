@@ -113,39 +113,47 @@
   <nav class="zen-category-navbar" role="navigation" aria-label="Product Categories Navigation">
     <div class="container-fluid px-2 px-lg-4">
       <ul class="zen-category-nav-list">
-        <li class="zen-category-nav-item">
-          <a href="/collections/all?filter.p.m.custom.gender=men" class="zen-category-nav-link">Men Toys</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all?filter.p.m.custom.gender=women" class="zen-category-nav-link">Women Toys</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Couple Toys</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Vibrators</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Dildos</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Bondage</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Anal Toys</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Lubes and Lotions</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all" class="zen-category-nav-link">Lingerie</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all?sort_by=price-ascending" class="zen-category-nav-link">Sale</a>
-        </li>
-        <li class="zen-category-nav-item">
-          <a href="/collections/all?sort_by=created-descending" class="zen-category-nav-link zen-category-fresh-picks">Fresh Picks</a>
-        </li>
+        {%- if use_navigation_for_navbar and main_linklist != blank and linklists[main_linklist].links.size > 0 -%}
+          {%- for link in linklists[main_linklist].links -%}
+            <li class="zen-category-nav-item">
+              <a href="{{ link.url }}" class="zen-category-nav-link{% if link.title contains 'Fresh Picks' or link.title contains 'Sale' or forloop.last %} zen-category-fresh-picks{% endif %}">{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li class="zen-category-nav-item">
+            <a href="/collections/all?filter.p.m.custom.gender=men" class="zen-category-nav-link">Men Toys</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all?filter.p.m.custom.gender=women" class="zen-category-nav-link">Women Toys</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Couple Toys</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Vibrators</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Dildos</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Bondage</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Anal Toys</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Lubes and Lotions</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all" class="zen-category-nav-link">Lingerie</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all?sort_by=price-ascending" class="zen-category-nav-link">Sale</a>
+          </li>
+          <li class="zen-category-nav-item">
+            <a href="/collections/all?sort_by=created-descending" class="zen-category-nav-link zen-category-fresh-picks">Fresh Picks</a>
+          </li>
+        {%- endif -%}
       </ul>
     </div>
   </nav>
