@@ -1,64 +1,431 @@
-<!-- popup-login.liquid -->
-<div class="modal fade" id="jsLogin" role="dialog" aria-hidden="true">
+<!-- snippets/popup-login.liquid -->
+<div class="modal fade zen-login-modal" id="jsLogin" role="dialog" aria-hidden="true" tabindex="-1">
   <div class="modal-dialog modal-dialog--login modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header p-0">
-        <button type="button" class="close" data-dismiss="modal">{%- render 'icon-close' -%}</button>
-      </div>
-      <div class="modal-body p-5">
-        <div class="text-center py-2 px-2">
-          <div class="form-success hide" id="ResetSuccess">
-            {{ 'customer.recover_password.success' | t }}
-          </div>
-          <div id="CustomerLoginForm" class="form-vertical">
-            {%- form 'customer_login' -%}
-            <h3 class="mb-3">{{ 'customer.login.title' | t }}</h3>
-            <p class="mb-5">{{ 'layout.customer.sub_login' | t }} </p>
-            {{ form.errors | default_errors }}
-            
-            <div class="form-group mb-4">
-              <input type="email" name="customer[email]" id="CustomerEmail" class="form-control {% if form.errors contains 'email' %} input--error{% endif %}" placeholder="{{ 'customer.login.email' | t }}" autocorrect="off" autocapitalize="off" autofocus>
-              <label for="CustomerEmail" class="label--hidden">{{ 'customer.login.email' | t }}</label>
-            </div>
-            {%- if form.password_needed -%}
-            <div class="form-group mb-4">
-              <input type="password" value="" autocomplete="on" name="customer[password]" id="CustomerPassword" class="form-control {% if form.errors contains 'password' %} input--error{% endif %}" placeholder="{{ 'customer.login.password' | t }}">
-              <label for="CustomerPassword" class="label--hidden">{{ 'customer.login.password' | t }}</label>
-          </div>
-            {%- endif -%}
-            {%- if form.password_needed -%}
-            <p class="text-right mb-3 small"><a href="#recover" id="RecoverPassword">{{ 'customer.login.forgot_password' | t }}</a></p>
-            {%- endif -%}
-            <p>
-              <button type="submit" class="btn btn-theme gradient-theme w-100">{{ 'customer.login.sign_in' | t }}</button>
-            </p>
-            <p class="pt-2"><span class="d-inline-block pr-2">{{ 'layout.customer.question_account' | t }} </span>{{ 'layout.customer.create_account' | t | customer_register_link }}</p>
-            
-            
-            {%- endform -%}
-          </div>
-          <div id="RecoverPasswordForm" class="hide">
-            <h3 >{{ 'customer.recover_password.title' | t }}</h3>
-            <p class="mb-4">{{ 'customer.recover_password.subtext' | t }}</p>
-            <div class="form-vertical">
-              {%- form 'recover_customer_password' -%}
-              {{ form.errors | default_errors }}
-              {%- if form.posted_successfully? -%}
-              <span class="hide reset-password-success"></span>
-              {%- endif -%}
-              <div class="form-group mb-4">
-                <input class="form-control" type="email" value="" name="email" id="RecoverEmail" placeholder="{{ 'customer.recover_password.email' | t }}" autocorrect="off" autocapitalize="off">
-                <label for="RecoverEmail" class="label--hidden">{{ 'customer.recover_password.email' | t }}</label>
-            </div>
-              <p>
-                <button type="submit" class="btn btn-theme gradient-theme w-100" >{{ 'customer.recover_password.submit' | t }}</button>
-              </p>
-              <button type="button" id="HideRecoverPasswordLink" class="text-link link-accent-color">{{ 'customer.recover_password.cancel' | t }}</button>
-              {%- endform -%}
-            </div>
+    <div class="modal-content zen-login-content">
+      
+      <!-- Close Button with Round Pill Dark Background -->
+      <button type="button" class="close zen-login-close" data-dismiss="modal" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-body zen-login-body">
+        
+        <!-- Brand Badge -->
+        <div class="zen-login-badge-wrap text-center">
+          <div class="zen-login-badge">
+            <span class="zen-login-dot"></span>
+            <span>ZENVYRA PRIVATE ACCESS</span>
           </div>
         </div>
+
+        <div class="form-success hide" id="ResetSuccess">
+          {{ 'customer.recover_password.success' | t | default: "We've sent you an email with a link to update your password." }}
+        </div>
+
+        <!-- ================= LOGIN FORM ================= -->
+        <div id="CustomerLoginForm" class="zen-login-form-wrap">
+          {%- form 'customer_login', class: 'zen-form-inner' -%}
+            
+            <div class="text-center mb-4">
+              <h3 class="zen-login-heading">{{ 'customer.login.title' | t | default: 'Welcome Back' }}</h3>
+              <p class="zen-login-subtext">{{ 'layout.customer.sub_login' | t | default: 'Please enter your e-mail and password:' }}</p>
+            </div>
+
+            {{ form.errors | default_errors }}
+            
+            <!-- Email Input Field with Icon -->
+            <div class="zen-field-group mb-3">
+              <div class="zen-input-wrap">
+                <span class="zen-input-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <input 
+                  type="email" 
+                  name="customer[email]" 
+                  id="CustomerEmail" 
+                  class="zen-login-control {% if form.errors contains 'email' %} input--error{% endif %}" 
+                  placeholder="{{ 'customer.login.email' | t | default: 'Email address' }}" 
+                  autocorrect="off" 
+                  autocapitalize="off" 
+                  required 
+                  autofocus
+                >
+              </div>
+            </div>
+
+            <!-- Password Input Field with Icon -->
+            {%- if form.password_needed -%}
+              <div class="zen-field-group mb-2">
+                <div class="zen-input-wrap">
+                  <span class="zen-input-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  </span>
+                  <input 
+                    type="password" 
+                    value="" 
+                    autocomplete="on" 
+                    name="customer[password]" 
+                    id="CustomerPassword" 
+                    class="zen-login-control {% if form.errors contains 'password' %} input--error{% endif %}" 
+                    placeholder="{{ 'customer.login.password' | t | default: 'Password' }}"
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Forgot Password Link -->
+              <div class="zen-form-row-utility mb-3 text-right">
+                <a href="#recover" id="RecoverPassword" class="zen-link-forgot">{{ 'customer.login.forgot_password' | t | default: 'Forgot your password?' }}</a>
+              </div>
+            {%- endif -%}
+
+            <!-- Submit Button -->
+            <button type="submit" class="zen-btn-submit">
+              <span>{{ 'customer.login.sign_in' | t | default: 'SIGN IN' }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+
+            <!-- Register Navigation -->
+            <div class="zen-login-footer-nav text-center mt-4">
+              <span class="zen-text-muted">{{ 'layout.customer.question_account' | t | default: 'New customer?' }}</span>
+              <a href="{{ routes.account_register_url | default: '/account/register' }}" class="zen-link-highlight">{{ 'layout.customer.create_account' | t | default: 'Create Account' }}</a>
+            </div>
+
+          {%- endform -%}
+        </div>
+
+        <!-- ================= RECOVER PASSWORD FORM ================= -->
+        <div id="RecoverPasswordForm" class="zen-login-form-wrap hide">
+          <div class="text-center mb-4">
+            <h3 class="zen-login-heading">{{ 'customer.recover_password.title' | t | default: 'Reset Password' }}</h3>
+            <p class="zen-login-subtext">{{ 'customer.recover_password.subtext' | t | default: 'We will send you an email to reset your password.' }}</p>
+          </div>
+
+          {%- form 'recover_customer_password', class: 'zen-form-inner' -%}
+            {{ form.errors | default_errors }}
+            {%- if form.posted_successfully? -%}
+              <span class="hide reset-password-success"></span>
+            {%- endif -%}
+
+            <div class="zen-field-group mb-4">
+              <div class="zen-input-wrap">
+                <span class="zen-input-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <input 
+                  type="email" 
+                  value="" 
+                  name="email" 
+                  id="RecoverEmail" 
+                  class="zen-login-control" 
+                  placeholder="{{ 'customer.recover_password.email' | t | default: 'Email address' }}" 
+                  autocorrect="off" 
+                  autocapitalize="off" 
+                  required
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="zen-btn-submit mb-3">
+              <span>{{ 'customer.recover_password.submit' | t | default: 'SEND RESET LINK' }}</span>
+            </button>
+
+            <div class="text-center">
+              <button type="button" id="HideRecoverPasswordLink" class="zen-btn-cancel">
+                ← Back to Login
+              </button>
+            </div>
+          {%- endform -%}
+        </div>
+
+        <!-- Discreet Guarantee Strip -->
+        <div class="zen-modal-trust-strip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00b67a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>256-Bit SSL Encrypted &amp; 100% Confidential</span>
+        </div>
+
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  /* ==========================================================================
+     ZENVYRA LUXURY LOGIN MODAL & CUSTOMER STYLES
+     ========================================================================== */
+  .modal-backdrop.show {
+    opacity: 0.82 !important;
+    background-color: #050508 !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+  #jsLogin .modal-dialog {
+    max-width: 440px;
+    margin: 1.75rem auto;
+  }
+
+  #jsLogin .modal-content.zen-login-content {
+    background: radial-gradient(circle at 50% 0%, #1e1322 0%, #101016 100%) !important;
+    border: 1px solid rgba(255, 45, 150, 0.28) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 45, 150, 0.18) !important;
+    color: #ffffff !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Close Button */
+  #jsLogin .zen-login-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #b0b0be;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s ease;
+    outline: none;
+    padding: 0;
+  }
+  #jsLogin .zen-login-close:hover {
+    background: #FF2D96;
+    border-color: #FF2D96;
+    color: #ffffff;
+    transform: rotate(90deg);
+  }
+
+  /* Body */
+  #jsLogin .zen-login-body {
+    padding: 38px 32px 28px 32px;
+  }
+
+  /* Brand Badge */
+  .zen-login-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 45, 150, 0.12);
+    border: 1px solid rgba(255, 45, 150, 0.3);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #FF80BE;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .zen-login-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #00b67a;
+    box-shadow: 0 0 8px #00b67a;
+  }
+
+  /* Headings */
+  .zen-login-heading {
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.4px !important;
+    margin: 0 0 6px 0 !important;
+  }
+  .zen-login-subtext {
+    color: #9c9cb0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+
+  /* Input Fields with Icons */
+  .zen-field-group {
+    position: relative;
+  }
+  .zen-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .zen-input-icon {
+    position: absolute;
+    left: 14px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    opacity: 0.9;
+  }
+  .zen-login-control {
+    width: 100% !important;
+    height: 48px !important;
+    background: #171722 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    padding: 0 16px 0 44px !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+  }
+  .zen-login-control:focus {
+    background: #1a1a28 !important;
+    border-color: #FF2D96 !important;
+    box-shadow: 0 0 0 3px rgba(255, 45, 150, 0.22) !important;
+  }
+  .zen-login-control::placeholder {
+    color: #646476 !important;
+  }
+
+  /* Suppress the buggy floating label inside popup */
+  #jsLogin .label--hidden,
+  #jsLogin .form-group label {
+    display: none !important;
+  }
+
+  /* Utility Row (Forgot password) */
+  .zen-form-row-utility {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .zen-link-forgot {
+    color: #FF2D96 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.18s ease;
+  }
+  .zen-link-forgot:hover {
+    color: #ff80be !important;
+    text-decoration: underline !important;
+  }
+
+  /* Submit Button */
+  .zen-btn-submit {
+    width: 100% !important;
+    height: 48px !important;
+    background: linear-gradient(135deg, #FF2D96 0%, #D81B60 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-shadow: 0 6px 18px rgba(255, 45, 150, 0.38) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    margin-top: 10px !important;
+  }
+  .zen-btn-submit:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(255, 45, 150, 0.55) !important;
+    color: #ffffff !important;
+  }
+
+  /* Cancel / Back Button */
+  .zen-btn-cancel {
+    background: none !important;
+    border: none !important;
+    color: #9c9cb0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    padding: 6px 12px !important;
+    transition: color 0.18s ease !important;
+  }
+  .zen-btn-cancel:hover {
+    color: #FF2D96 !important;
+  }
+
+  /* Footer Navigation */
+  .zen-text-muted {
+    color: #8c8c9e;
+    font-size: 13px;
+    margin-right: 6px;
+  }
+  .zen-link-highlight {
+    color: #FF2D96;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  .zen-link-highlight:hover {
+    color: #ff80be;
+    text-decoration: underline;
+  }
+
+  /* Trust Strip */
+  .zen-modal-trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11.5px;
+    color: #78788a;
+    font-weight: 600;
+  }
+
+  /* Global customer page fixes (for /account/login and /account/register) */
+  .template-customers-login,
+  .template-customers-register,
+  .template-customers-addresses,
+  .template-customers-account,
+  .template-customers-order {
+    background-color: #0b0b0f !important;
+    color: #e2e2ec !important;
+  }
+  .template-customers-login .content-block,
+  .template-customers-register .content-block,
+  .template-customers-addresses .content-block,
+  .template-customers-account .content-block,
+  .ormain-login .content-block {
+    background: radial-gradient(circle at 50% 0%, #1e1322 0%, #101016 100%) !important;
+    border: 1px solid rgba(255, 45, 150, 0.25) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+    color: #ffffff !important;
+    padding: 36px 30px !important;
+  }
+  .template-customers-login .form-group label,
+  .template-customers-register .form-group label,
+  .ormain-login .form-group label {
+    display: none !important;
+  }
+  .template-customers-login .form-control,
+  .template-customers-register .form-control,
+  .ormain-login .form-control {
+    background: #171722 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    height: 48px !important;
+  }
+  .template-customers-login .form-control:focus,
+  .template-customers-register .form-control:focus,
+  .ormain-login .form-control:focus {
+    border-color: #FF2D96 !important;
+    box-shadow: 0 0 0 3px rgba(255, 45, 150, 0.22) !important;
+  }
+</style>
