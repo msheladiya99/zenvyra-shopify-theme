@@ -111,8 +111,8 @@
         "cat_10"
       ],
       "settings": {
-        "show_trust_bar": true,
-        "heading": "POPULAR CATEGORIES"
+        "show_trust_bar": false,
+        "heading": ""
       }
     },
     "luxury_men_products": {
