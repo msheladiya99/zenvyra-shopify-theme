@@ -149,3 +149,225 @@
   }
 }
 
+
+
+/* ============================================================
+   ZENVYRA LUXURY ADULT WELLNESS - CATALOG & COLLECTION STYLING
+   ============================================================ */
+body.template-collection,
+.template-collection .main-content,
+.main-collection {
+  background-color: #0D0D12 !important;
+  color: #FFFFFF !important;
+}
+
+/* Facets Sort & Filter Bar */
+.facets-vertical-form,
+.facets__form {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  padding-bottom: 20px;
+}
+
+.facets__heading {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.facet-filters__label label,
+.facet-filters__label,
+.product-count__text {
+  color: #A0A0B2 !important;
+}
+
+.facet-filters__sort {
+  background-color: #171722 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  padding: 8px 30px 8px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.facet-filters__sort:focus,
+.facet-filters__sort:hover {
+  border-color: #FF2D96 !important;
+  box-shadow: 0 0 12px rgba(255, 45, 150, 0.25) !important;
+}
+
+.facet-filters__field .select {
+  border-bottom: none !important;
+}
+
+.facet-filters__field .icon-caret,
+.facets__summary .icon-caret {
+  stroke: #FF2D96 !important;
+}
+
+/* Horizontal Filter Triggers */
+.horizontal .facets__summary {
+  background: #171722 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  padding: 8px 28px 8px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.horizontal .facets__summary:hover,
+.horizontal .facets__disclosure[open] .facets__summary {
+  border-color: #FF2D96 !important;
+  color: #FF2D96 !important;
+  background: rgba(255, 45, 150, 0.08) !important;
+}
+
+/* Filter Dropdown Popups */
+.facets__display {
+  background-color: #14141D !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  padding: 18px !important;
+}
+
+.facets__item label {
+  color: #D4D4E0 !important;
+  font-size: 13.5px !important;
+}
+
+.facets__item label:hover {
+  color: #FF2D96 !important;
+}
+
+.facets__header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+.facets__selected {
+  color: #A0A0B2 !important;
+}
+
+.facets__reset {
+  color: #FF2D96 !important;
+}
+
+/* Active Filter Badges */
+.active-facets__button-inner {
+  background: #171722 !important;
+  border: 1px solid rgba(255, 45, 150, 0.35) !important;
+  color: #FF2D96 !important;
+  border-radius: 50px !important;
+  padding: 4px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.active-facets__button-inner svg {
+  stroke: #FF2D96 !important;
+}
+
+.active-facets__button-remove {
+  color: #FF2D96 !important;
+  text-decoration: underline !important;
+  font-weight: 600 !important;
+}
+
+/* View Column Toggles */
+.js-btn-view {
+  opacity: 0.5;
+  transition: opacity 0.2s, filter 0.2s;
+  filter: invert(1) brightness(1.5);
+}
+.js-btn-view.active,
+.js-btn-view:hover {
+  opacity: 1;
+  filter: invert(41%) sepia(85%) saturate(5428%) hue-rotate(314deg) brightness(101%) contrast(106%);
+}
+
+/* Mobile Filter Drawer */
+.mobile-facets__wrapper {
+  background-color: #0D0D12 !important;
+}
+.mobile-facets__inner {
+  background-color: #14141D !important;
+  color: #FFFFFF !important;
+}
+.mobile-facets__header {
+  background-color: #0D0D12 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.mobile-facets__heading {
+  color: #FFFFFF !important;
+}
+.mobile-facets__open {
+  background: #171722 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  padding: 8px 16px !important;
+}
+.mobile-facets__open svg {
+  stroke: #FF2D96 !important;
+}
+
+/* Price Range Slider */
+.noUi-target {
+  background: #242434 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.noUi-connect {
+  background: #FF2D96 !important;
+}
+.noUi-handle {
+  background: #FFFFFF !important;
+  border: 3px solid #FF2D96 !important;
+  box-shadow: 0 0 10px rgba(255, 45, 150, 0.5) !important;
+  border-radius: 50% !important;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 50px !important;
+  margin-bottom: 40px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.pagination__list li a,
+.pagination__list li span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 42px !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  background: #171722 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+.pagination__list li a:hover,
+.pagination__list li .pagination__item--current {
+  background: #FF2D96 !important;
+  border-color: #FF2D96 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 15px rgba(255, 45, 150, 0.4) !important;
+}
+.pagination__list li.disabled span {
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+}

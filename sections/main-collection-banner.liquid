@@ -19,17 +19,155 @@
 -%}
 
 <style>
-  
 .main-content{
   padding: 0;
+  background-color: #0D0D12 !important;
+}
+.collection-banner {
+  background: radial-gradient(ellipse at 50% 10%, rgba(255, 45, 150, 0.12) 0%, rgba(13, 13, 18, 0.98) 65%, #0D0D12 100%), #0D0D12 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  padding-top: 15px;
+  padding-bottom: 30px;
 }
 .collection-hero{
   position: relative;
   overflow: hidden;
-  --section-height:{{ img_height }};
-  --section-overlay: {{ section.settings.image_overlay_color.red }}, {{ section.settings.image_overlay_color.blue }}, {{ section.settings.image_overlay_color.green }};
-  --section-opacity : {{ opOverlay }};
+  background: transparent !important;
+}
+.zen-coll-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FF2D96;
+  background: rgba(255, 45, 150, 0.12);
+  border: 1px solid rgba(255, 45, 150, 0.28);
+  border-radius: 50px;
+  padding: 5px 18px;
+  margin-bottom: 16px;
+}
+.collection-hero__title {
+  color: #FFFFFF !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 12px !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+.collection-hero__description {
+  color: #A0A0B2 !important;
+  font-size: 15.5px !important;
+  max-width: 680px;
+  margin: 0 auto 28px auto !important;
+  line-height: 1.6 !important;
+  padding: 0 16px !important;
+}
+.breadcrumbs-collection {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 8px;
+}
+.breadcrumbs-collection .breadcrumbs a {
+  color: #8E8EA0 !important;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.breadcrumbs-collection .breadcrumbs a:hover {
+  color: #FF2D96 !important;
+}
+.breadcrumbs-collection .breadcrumbs span {
+  color: #FFFFFF !important;
+  font-size: 13px;
+}
+.breadcrumbs-collection .breadcrumb__divider {
+  color: rgba(255, 255, 255, 0.3) !important;
+}
 
+/* Quick Category Navigation Pills */
+.zen-cat-pills-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  padding: 0 16px;
+}
+.zen-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  background: #171722;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+}
+.zen-cat-pill:hover,
+.zen-cat-pill.active {
+  background: rgba(255, 45, 150, 0.15) !important;
+  border-color: #FF2D96 !important;
+  color: #FF2D96 !important;
+  box-shadow: 0 4px 15px rgba(255, 45, 150, 0.2);
+}
+
+/* Discreet Strip Under Banner */
+.zen-banner-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding: 14px 20px;
+  margin: 0 auto;
+  max-width: 1050px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+}
+.zen-trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #D4D4E0;
+  letter-spacing: 0.01em;
+}
+.zen-trust-pill svg {
+  stroke: #FF2D96;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .collection-hero__title {
+    font-size: 26px !important;
+  }
+  .collection-hero__description {
+    font-size: 14px !important;
+  }
+  .zen-banner-trust-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .zen-cat-pills-wrap {
+    gap: 8px;
+  }
+  .zen-cat-pill {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
 }
 .collection-list .list-inline-item:not(:last-child){
   margin-right: 1.5rem;
@@ -232,24 +370,55 @@
     {%- endif -%}
     <div class=" py-5 collection-hero-container d-flex align-items-center justify-content-center">
       <div class="container text-center">
+        <div class="zen-coll-badge">✦ THE ZENVYRA COLLECTION ✦</div>
         <h1 class="collection-hero__title {{ section.settings.heading_size }}">
           <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-          {% if collection.handle == 'all' and save_allproducts %}
+          {% if collection.handle == 'all' and save_allproducts and title_all != blank %}
             {{- title_all -}}
+          {% elsif collection.handle == 'all' %}
+            THE COMPLETE LUXURY COLLECTION
           {% else %}
-          {{- collection.title | escape -}}
+            {{- collection.title | escape -}}
           {% endif %}
-         
-          
         </h1>
         {%- if section.settings.show_collection_description -%}
-            {% if collection.handle == 'all' and save_allproducts %}
-              <div class="collection-hero__description rte">{{ des_all }}</div>
-              {% else  %}
+          {% if collection.handle == 'all' and save_allproducts and des_all != blank %}
+            <div class="collection-hero__description rte">{{ des_all }}</div>
+          {% elsif collection.handle == 'all' %}
+            <div class="collection-hero__description rte">Explore India's premier collection of body-safe adult wellness devices, whisper-quiet vibrators, and sensual essentials. 100% confidential and discreetly delivered to your doorstep.</div>
+          {% else %}
             <div class="collection-hero__description rte">{{ collection.description }}</div>
-            {% endif %}
-            
-          {%- endif -%}
+          {% endif %}
+        {%- endif -%}
+
+        <!-- Quick Category Filter Pills -->
+        <div class="zen-cat-pills-wrap">
+          <a href="/collections/all" class="zen-cat-pill {% if collection.handle == 'all' %}active{% endif %}">✦ All Devices</a>
+          <a href="/collections/all?filter.p.m.custom.gender=women" class="zen-cat-pill">Luxury for Women</a>
+          <a href="/collections/all?filter.p.m.custom.gender=men" class="zen-cat-pill">Luxury for Men</a>
+          <a href="/collections/all?sort_by=best-selling" class="zen-cat-pill">Bestsellers 🔥</a>
+          <a href="/collections/all?sort_by=price-descending" class="zen-cat-pill">Premium Dual-Action</a>
+        </div>
+
+        <!-- Trust Badges Strip -->
+        <div class="zen-banner-trust-strip">
+          <div class="zen-trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span>100% Plain Discreet Packaging</span>
+          </div>
+          <div class="zen-trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Medical-Grade Body-Safe Silicone</span>
+          </div>
+          <div class="zen-trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            <span>Confidential Billing & COD</span>
+          </div>
+          <div class="zen-trust-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span>Express Fast Dispatch</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -1,0 +1,466 @@
+<!-- snippets/zenvyra-navbar.liquid - Luxury 3-Tier Navbar Matching Reference Design -->
+<div class="zen-navbar-wrapper">
+  
+  <!-- =========================================================================
+       TIER 2: MAIN HEADER ROW (Logo, Center Search Bar, Cart & Login)
+       ========================================================================= -->
+  <div class="zen-main-header">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="zen-main-header-inner">
+        
+        <!-- Left Column: Mobile Hamburger + Logo -->
+        <div class="zen-header-left">
+          <!-- Mobile Hamburger Trigger -->
+          <button type="button" class="zen-mobile-toggle-btn js-drawer-open-left d-inline-flex d-lg-none" aria-label="Open Navigation Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <!-- Brand Logo -->
+          <a href="{{ routes.root_url }}" class="zen-brand-logo" aria-label="Zenvyra Home">
+            <img 
+              src="{{ 'zenvyra-logo-white.png' | asset_url }}" 
+              alt="Zenvyra - Designed For Pleasure" 
+              class="zen-logo-img" 
+              width="160" 
+              height="44" 
+              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
+            >
+            <span class="zen-logo-fallback" style="display: none;">
+              <span class="zen-logo-accent">Z</span>ENVYRA
+            </span>
+          </a>
+        </div>
+
+        <!-- Center Column: Prominent Wide Search Bar (Desktop) -->
+        <div class="zen-header-center d-none d-lg-flex">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="zen-search-form">
+            <input type="hidden" name="type" value="product">
+            <input 
+              type="search" 
+              name="q" 
+              class="zen-search-input" 
+              placeholder="Search for products, brands and more..." 
+              value="{{ search.terms | escape }}"
+              autocomplete="off"
+              aria-label="Search for products, brands and more..."
+            >
+            <button type="submit" class="zen-search-submit-btn" aria-label="Search">
+              Search
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Cart with Pink Badge & Log In/Sign Up -->
+        <div class="zen-header-right">
+          
+          <!-- Shopping Cart Trigger (Renders block-cart with mini-cart-content drawer) -->
+          <div class="zen-cart-action-wrap">
+            {% render 'block-cart' %}
+          </div>
+
+          <!-- Log In / Sign Up Link -->
+          <div class="zen-account-action-wrap d-none d-sm-inline-flex">
+            {%- if customer -%}
+              <a href="{{ routes.account_url }}" class="zen-account-link" title="My Account">
+                <span class="zen-account-text">Account</span>
+              </a>
+            {%- else -%}
+              <a 
+                href="{{ routes.account_login_url | default: '/account/login' }}" 
+                class="zen-account-link" 
+                data-toggle="modal" 
+                data-target="#jsLogin"
+                title="Log In or Create Account"
+              >
+                <span class="zen-account-text">Log In/Sign Up</span>
+              </a>
+            {%- endif -%}
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Mobile Search Bar (Directly below Logo/Cart on phones) -->
+      <div class="zen-header-mobile-search d-flex d-lg-none">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="zen-search-form zen-search-form--mobile">
+          <input type="hidden" name="type" value="product">
+          <input 
+            type="search" 
+            name="q" 
+            class="zen-search-input" 
+            placeholder="Search for products, brands and more..." 
+            value="{{ search.terms | escape }}"
+            autocomplete="off"
+            aria-label="Search store products"
+          >
+          <button type="submit" class="zen-search-submit-btn" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TIER 3: CATEGORY NAVBAR (Horizontal Categories + Fresh Picks in Gold)
+       ========================================================================= -->
+  <nav class="zen-category-navbar" role="navigation" aria-label="Product Categories Navigation">
+    <div class="container-fluid px-2 px-lg-4">
+      <ul class="zen-category-nav-list">
+        <li class="zen-category-nav-item">
+          <a href="/collections/all?filter.p.m.custom.gender=men" class="zen-category-nav-link">Men Toys</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all?filter.p.m.custom.gender=women" class="zen-category-nav-link">Women Toys</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Couple Toys</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Vibrators</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Dildos</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Bondage</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Anal Toys</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Lubes and Lotions</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all" class="zen-category-nav-link">Lingerie</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all?sort_by=price-ascending" class="zen-category-nav-link">Sale</a>
+        </li>
+        <li class="zen-category-nav-item">
+          <a href="/collections/all?sort_by=created-descending" class="zen-category-nav-link zen-category-fresh-picks">Fresh Picks</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+</div>
+
+<style>
+  /* =========================================================================
+     ZENVYRA LUXURY NAVBAR STYLING (Midnight Obsidian & Hot Rose Palette)
+     ========================================================================= */
+  
+  .zen-navbar-wrapper {
+    width: 100%;
+    background-color: #0D0D12;
+    position: relative;
+    z-index: 100;
+  }
+
+  /* -------------------------------------------------------------------------
+     Tier 2: Main Header
+     ------------------------------------------------------------------------- */
+  .zen-main-header {
+    background-color: #0D0D12;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .zen-main-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* Left: Logo & Mobile Toggle */
+  .zen-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .zen-mobile-toggle-btn {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    color: #FFFFFF;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+  }
+  .zen-mobile-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .zen-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+  }
+
+  .zen-logo-img {
+    height: 38px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+  .zen-brand-logo:hover .zen-logo-img {
+    opacity: 0.92;
+  }
+
+  .zen-logo-fallback {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #FFFFFF;
+    text-transform: uppercase;
+  }
+  .zen-logo-accent {
+    color: #FF2D96;
+  }
+
+  /* Center: Wide Search Bar */
+  .zen-header-center {
+    flex: 1;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .zen-search-form {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .zen-search-form:focus-within {
+    border-color: #FF2D96;
+    box-shadow: 0 0 16px rgba(255, 45, 150, 0.35);
+  }
+
+  .zen-search-input {
+    flex: 1;
+    height: 44px;
+    padding: 0 18px;
+    border: none;
+    outline: none;
+    background: #FFFFFF !important;
+    color: #111116 !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .zen-search-input::placeholder {
+    color: #8E8E9B !important;
+    font-weight: 400;
+  }
+
+  .zen-search-submit-btn {
+    background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%);
+    color: #FFFFFF !important;
+    border: none;
+    outline: none;
+    padding: 0 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zen-search-submit-btn:hover {
+    background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%);
+  }
+
+  /* Right: Cart & Account */
+  .zen-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .zen-cart-action-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Override block-cart styling to match reference shopping cart with pink badge */
+  .zen-cart-action-wrap .site-header__cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    text-decoration: none !important;
+  }
+  .zen-cart-action-wrap .js-toggle-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+  }
+  .zen-cart-action-wrap .js-toggle-cart svg {
+    width: 25px;
+    height: 25px;
+    stroke: #FFFFFF !important;
+    fill: none !important;
+  }
+  .zen-cart-action-wrap .text-cart,
+  .zen-cart-action-wrap .icon__fallback-text {
+    display: none !important;
+  }
+
+  .zen-cart-action-wrap .site-header__cart-indicator,
+  .zen-cart-action-wrap .js-cart-count {
+    position: absolute !important;
+    top: -4px !important;
+    right: -6px !important;
+    background: #FF2D96 !important;
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    padding: 0 4px !important;
+    box-shadow: 0 2px 8px rgba(255, 45, 150, 0.6) !important;
+    border: none !important;
+    z-index: 5;
+  }
+
+  .zen-account-link {
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+  }
+  .zen-account-link:hover {
+    color: #FF2D96 !important;
+  }
+
+  /* Mobile Search Bar Row */
+  .zen-header-mobile-search {
+    margin-top: 10px;
+    width: 100%;
+  }
+  .zen-search-form--mobile .zen-search-input {
+    height: 38px;
+    font-size: 13px;
+    padding: 0 14px;
+  }
+  .zen-search-form--mobile .zen-search-submit-btn {
+    padding: 0 16px;
+  }
+
+  /* -------------------------------------------------------------------------
+     Tier 3: Category Navbar
+     ------------------------------------------------------------------------- */
+  .zen-category-navbar {
+    background-color: #171720;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    width: 100%;
+  }
+
+  .zen-category-nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    white-space: nowrap;
+  }
+  .zen-category-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zen-category-nav-item {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .zen-category-nav-link {
+    color: #E2E2EC !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    letter-spacing: 0.02em;
+    position: relative;
+    padding: 4px 2px;
+    display: inline-block;
+    transition: color 0.2s ease;
+  }
+  .zen-category-nav-link:hover {
+    color: #FF2D96 !important;
+  }
+
+  /* Fresh Picks Highlighted in Golden Yellow */
+  .zen-category-fresh-picks {
+    color: #FFE500 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 0 10px rgba(255, 229, 0, 0.3);
+  }
+  .zen-category-fresh-picks:hover {
+    color: #FFFFFF !important;
+  }
+
+  /* Mobile Responsive Adjustments */
+  @media (max-width: 991px) {
+    .zen-main-header {
+      padding: 10px 0 12px 0;
+    }
+    .zen-logo-img {
+      height: 32px;
+      max-width: 135px;
+    }
+    .zen-category-nav-list {
+      justify-content: flex-start;
+      gap: 18px;
+      padding: 9px 8px;
+    }
+    .zen-category-nav-link {
+      font-size: 12.5px;
+    }
+  }
+</style>

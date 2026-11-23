@@ -1,160 +1,123 @@
 {%- if section.settings.enable -%}
-  {%- liquid
-    assign type = section.settings.announ_type
-    assign scroll_type = section.settings.scroll_type
-    assign speed = section.settings.speed
-    assign size_icon = section.settings.size_icon
-  -%}
-  <style>
-      .announcement-slide{
-        background:{%- if section.settings.gradient_bg != blank -%} {{ section.settings.gradient_bg }} {%- else -%} {{ section.settings.background }} {%- endif -%};
-              color:{{ section.settings.text }};
-          --color-body-text-rgb:{{ section.settings.text.red }}, {{ section.settings.text.green }}, {{ section.settings.text.blue }};
-
-      }
-    .announcement-swiper{
-      margin-left: auto;
-      margin-right: auto;
-      position: relative;
-      overflow: hidden;
-      list-style: none;
-      padding: 0;
-      z-index: 1;
-    }
-
-    .announcement-swiper .swiper-button-prev, .announcement-swiper .swiper-button-next{
-      background: transparent;
-      box-shadow: none;
-    }
-    .announcement-swiper .swiper-button-prev:after, .announcement-swiper .swiper-button-next:after{
-      color:{{ section.settings.text }};
-      font-size:14px !important;
-    }
-    .announcement-swiper .rte a{
-      color:rgb(var(--color-body-text-rgb));
-      /* text-decoration-color:rgba(--color-body-text-rgb, alpha); */
-    }
-    @media(max-width:749px){
-      .announcement-slide {
-        overflow: hidden !important;
-      }
-      .announcement-swiper{
-        overflow: hidden !important;
-      }
-      .announcement-swiper .swiper-button-prev,
-      .announcement-swiper .swiper-button-next{
-        display: none !important;
-      }
-      .announcement-text,
-      .announcement-item__in {
-        font-size: 11.5px !important;
-        padding: 0 4px;
-      }
-    }
-    .announcement-slide.announcement-single .swiper-button-prev,.announcement-slide.announcement-single .swiper-button-next{
-      display:none;
-    }
-    .announcement-scroll{
-      grid: auto / auto-flow max-content;
-      justify-content: center;
-      display: grid;
-      overflow: hidden;
-    }
-
-    .announcement-item{
-      grid: auto / auto-flow auto 10rem;
-      place-items: center;
-      display: grid;
-      animation-duration: {{ speed }}s;
-    }
-    .announcement-dot{
-      width: 4px;
-      height: 4px;
-      display: block;
-      border-radius: 50%;
-      background-color: {{ section.settings.text }};
-    }
-    .announcement-line{
-      width:32px;
-      height: 1px;
-      display: block;
-      background-color: {{ section.settings.text }};
-    }
-    .announcement-item__in .image-content__image{
-        width: {{ size_icon }}px;
-      }
-    .announcement-item__in .link{
-      color: rgba(var(--color-body-text-rgb),1);
-      text-decoration-color: rgba(var(--color-body-text-rgb),1);
-    }
-  </style>
-  <!-- announcement-bar-slide.liquid -->
-
-  <div
-    class="announcement-bar-carousel announcement-slide d-flex {% if section.blocks.size == 1 %} announcement-single {% endif %}"
-    data-aos="{{ section.settings.animation }}"
-    data-aos-duration="100"
-    data-section-id="{{ section.id }}"
-    data-section-type="announcementswiper"
-  >
-    {%- if type == 'carousel' -%}
-      <div class="announcement-wrapper container text-center ">
-        <div class="row justify-content-center">
-          <div class="col-lg-7 col-12">
-            <div class="swiper announcement-swiper announswipercol-{{ section.id }}">
-              <div class="swiper-wrapper">
-                {%- for block in section.blocks -%}
-                  {%- case block.type -%}
-                    {%- when 'Item' -%}
-                      <div id="{{ block.id }}" class="swiper-slide rte m-0" {{ block.shopify_attributes }}>
-                        <div class="py-1 my-1 {{ section.settings.size_text }}">
-                          {{ block.settings.code }}
-                          {% if block.settings.button_text != blank %}
-                            <a class="d-inline-block px-2" href="{{ block.settings.button_link }}">
-                              {{- block.settings.button_text -}}
-                            </a>
-                          {% endif %}
-                        </div>
-                      </div>
-                  {%- endcase -%}
-                {%- endfor -%}
-              </div>
-              <div class="swiper-button-prev"></div>
-              <div class="swiper-button-next"></div>
-            </div>
-          </div>
-        </div>
+<!-- sections/announcement-bar.liquid - Zenvyra Hot Pink Utility Bar Matching Reference -->
+<div class="zen-top-utility-bar" {{ section.shopify_attributes }}>
+  <div class="container-fluid px-2 px-lg-4">
+    <div class="zen-top-utility-inner">
+      
+      <!-- 1. Cash on Delivery -->
+      <div class="zen-top-utility-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+          <line x1="1" y1="10" x2="23" y2="10"></line>
+        </svg>
+        <span>Cash on Delivery</span>
       </div>
-    {%- else -%}
-      <div class="announcement-wrapper announcement-scroll py-2">
-        {%- for i in (1..10) -%}
-          <span class="announcement-item  {% if scroll_type == 'from-left' %} anim-loop-left {% else %} anim-loop-right {% endif %}">
-            {%- for block in section.blocks -%}
-              <span class="announcement-item__in {{ section.settings.size_text }} d-flex align-items-center">
-                {% if block.settings.image != blank %}
-                  <img
-                    class="image-content__image mr-2"
-                    src="{{ block.settings.image | image_url: width: 240 }}"
-                    alt="{{ block.settings.image.alt | escape }}"
-                    loading="lazy"
-                    width="{{ block.settings.image.width }}"
-                    height="{{ block.settings.image.height }}"
-                  >
-                {% endif %}
-                {{ block.settings.code }}
-                {% if block.settings.button_text != blank %}
-                  <a class="d-inline-block px-2 link" href="{{ block.settings.button_link }}">
-                    {{ block.settings.button_text -}}
-                  </a>
-                {% endif %}
-              </span>
-              <span class="announcement-{{ section.settings.scroll_dot }}"></span>
-            {%- endfor -%}
-          </span>
-        {%- endfor -%}
+
+      <!-- 2. 100% Discreet -->
+      <div class="zen-top-utility-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span>100% Discreet</span>
       </div>
-    {%- endif -%}
+
+      <!-- 3. Phone Number (Placeholder) -->
+      <a href="tel:+919876543210" class="zen-top-utility-item zen-top-utility-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>+91 98765 43210</span>
+      </a>
+
+      <!-- 4. Talk To Experts (Placeholder WhatsApp) -->
+      <a href="https://wa.me/919876543210?text=Hi%2C%20I%20would%20like%20to%20talk%20to%20an%20intimate%20wellness%20expert" target="_blank" rel="noopener noreferrer" class="zen-top-utility-item zen-top-utility-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Talk To Experts</span>
+      </a>
+
+      <!-- 5. Self Pickup -->
+      <a href="/pages/faq" class="zen-top-utility-item zen-top-utility-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Self Pickup</span>
+      </a>
+
+    </div>
   </div>
+</div>
+
+<style>
+  .zen-top-utility-bar {
+    background: #FF2D96 !important;
+    background: linear-gradient(90deg, #E6007A 0%, #FF2D96 50%, #E6007A 100%) !important;
+    color: #FFFFFF !important;
+    padding: 6.5px 0;
+    width: 100%;
+    position: relative;
+    z-index: 101;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .zen-top-utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .zen-top-utility-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFFFFF !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .zen-top-utility-link {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  .zen-top-utility-link:hover {
+    opacity: 0.85;
+    color: #FFFFFF !important;
+  }
+  .zen-top-utility-item svg {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 991px) {
+    .zen-top-utility-bar {
+      padding: 6px 0;
+    }
+    .zen-top-utility-inner {
+      justify-content: flex-start;
+      gap: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0 8px;
+      flex-wrap: nowrap;
+    }
+    .zen-top-utility-inner::-webkit-scrollbar {
+      display: none;
+    }
+    .zen-top-utility-item {
+      font-size: 11.5px;
+      gap: 5px;
+    }
+  }
+</style>
 {%- endif -%}
 {% schema %}
 {
