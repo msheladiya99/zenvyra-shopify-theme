@@ -22,16 +22,13 @@
           <!-- Brand Logo -->
           <a href="{{ routes.root_url }}" class="zen-brand-logo" aria-label="Zenvyra Home">
             <img 
-              src="{{ 'zenvyra-logo-white.png' | asset_url }}" 
+              src="{{ 'zenvyra-logo-user.png' | asset_url }}" 
               alt="Zenvyra - Designed For Pleasure" 
               class="zen-logo-img" 
-              width="160" 
-              height="44" 
-              onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';"
+              width="120" 
+              height="65" 
+              loading="eager"
             >
-            <span class="zen-logo-fallback" style="display: none;">
-              <span class="zen-logo-accent">Z</span>ENVYRA
-            </span>
           </a>
         </div>
 
@@ -211,15 +208,16 @@
   }
 
   .zen-logo-img {
-    height: 38px;
+    height: 62px;
     width: auto;
-    max-width: 170px;
+    max-width: 140px;
     object-fit: contain;
     display: block;
-    transition: opacity 0.2s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
   }
   .zen-brand-logo:hover .zen-logo-img {
-    opacity: 0.92;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 12px rgba(255, 45, 150, 0.4));
   }
 
   .zen-logo-fallback {
@@ -451,8 +449,8 @@
       padding: 10px 0 12px 0;
     }
     .zen-logo-img {
-      height: 32px;
-      max-width: 135px;
+      height: 48px;
+      max-width: 90px;
     }
     .zen-category-nav-list {
       justify-content: flex-start;
