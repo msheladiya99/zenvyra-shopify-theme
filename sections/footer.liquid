@@ -1,807 +1,985 @@
-<!-- sections/footer.liquid -->
+<!-- sections/footer.liquid - Exact Reference Footer (Pink Newsletter, 4 Columns, App Badges, Payments, Copyright & Back to Top) -->
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
-<footer class="bf-footer-root" id="BesharamFooter-{{ section.id }}" {{ section.shopify_attributes }}>
-  <!-- Top Stage: Pinstripe Texture, Models Banner, Brand Badge & Social Icons -->
-  <div class="bf-top-stage">
-    <div class="bf-top-container">
+<footer class="oc-footer-root" id="Footer-{{ section.id }}" {{ section.shopify_attributes }}>
+  
+  <!-- =========================================================================
+       TIER 1: HOT PINK NEWSLETTER BAR
+       ========================================================================= -->
+  {% if section.settings.show_newsletter %}
+    <div class="oc-newsletter-strip" style="background-color: {{ section.settings.newsletter_bg | default: '#E81C74' }};">
+      <div class="oc-container oc-newsletter-flex">
+        
+        <!-- Left: Envelope Icon + Copy -->
+        <div class="oc-newsletter-left">
+          <div class="oc-newsletter-icon-wrap" aria-hidden="true">
+            <svg class="oc-newsletter-svg" width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Envelope body -->
+              <rect x="6" y="14" width="52" height="36" rx="5" stroke="#FFFFFF" stroke-width="3" fill="none" />
+              <!-- Flap lines -->
+              <path d="M6 18 L32 37 L58 18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Stamp / lines detail -->
+              <line x1="22" y1="30" x2="22" y2="39" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="28" y1="33" x2="28" y2="39" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="oc-newsletter-copy">
+            <h3 class="oc-newsletter-title">{{ section.settings.newsletter_title | default: 'Sign Up For Newsletter' }}</h3>
+            <p class="oc-newsletter-sub">{{ section.settings.newsletter_subtitle | default: 'Signup Our newsletter And get latest updates!' }}</p>
+          </div>
+        </div>
+
+        <!-- Right: Inline Single-Line Form -->
+        <div class="oc-newsletter-right">
+          {% form 'customer', class: 'oc-newsletter-form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="oc-newsletter-box">
+              <input 
+                type="email" 
+                name="contact[email]" 
+                id="NewsletterForm--{{ section.id }}" 
+                class="oc-newsletter-input" 
+                placeholder="Your email address" 
+                required 
+                autocomplete="email"
+                aria-label="Your email address"
+              >
+              <button type="submit" class="oc-newsletter-btn" name="commit" aria-label="Subscribe">
+                {{ section.settings.newsletter_button_text | default: 'Subscribe' }}
+              </button>
+            </div>
+            {% if form.posted_successfully? %}
+              <div class="oc-newsletter-success">Thank you for subscribing!</div>
+            {% endif %}
+          {% endform %}
+        </div>
+
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- =========================================================================
+       TIER 2: MAIN 4-COLUMN FOOTER BODY (Deep Charcoal #111116)
+       ========================================================================= -->
+  <div class="oc-footer-main">
+    <div class="oc-container">
+      <div class="oc-columns-grid">
+        
+        <!-- COLUMN 1: CONTACT US -->
+        <div class="oc-col oc-col-contact">
+          <h4 class="oc-col-title">{{ section.settings.contact_title | default: 'CONTACT US' }}</h4>
+          <ul class="oc-contact-list">
+            
+            <!-- Address -->
+            <li class="oc-contact-item">
+              <span class="oc-icon-pink">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E81C74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span class="oc-contact-text">
+                {{ section.settings.address_line1 | default: '42 Dream House, Dreammy street, 71' }}<br>
+                {{ section.settings.address_line2 | default: '31 Dreamville, USA' }}
+              </span>
+            </li>
+
+            <!-- Email -->
+            <li class="oc-contact-item">
+              <span class="oc-icon-pink">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E81C74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <a href="mailto:{{ section.settings.contact_email | default: 'company@gmail.com' }}" class="oc-contact-text oc-contact-link">
+                {{ section.settings.contact_email | default: 'company@gmail.com' }}
+              </a>
+            </li>
+
+            <!-- Phone -->
+            <li class="oc-contact-item">
+              <span class="oc-icon-pink">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E81C74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <a href="tel:{{ section.settings.contact_phone | default: '456-456-4512' }}" class="oc-contact-text oc-contact-link">
+                {{ section.settings.contact_phone | default: '456-456-4512' }}
+              </a>
+            </li>
+
+            <!-- City / Country -->
+            <li class="oc-contact-item">
+              <span class="oc-icon-pink">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E81C74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </span>
+              <span class="oc-contact-text">
+                {{ section.settings.contact_city | default: 'Dream City, USA' }}
+              </span>
+            </li>
+
+          </ul>
+
+          <!-- Social Buttons Row: f, twitter, g+, pinterest -->
+          <div class="oc-social-row">
+            <a href="{{ section.settings.social_facebook | default: 'https://facebook.com' }}" target="_blank" rel="noopener" class="oc-social-btn" aria-label="Facebook">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="{{ section.settings.social_twitter | default: 'https://twitter.com' }}" target="_blank" rel="noopener" class="oc-social-btn" aria-label="Twitter">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="{{ section.settings.social_google | default: 'https://google.com' }}" target="_blank" rel="noopener" class="oc-social-btn" aria-label="Google+">
+              <span class="oc-gplus-txt">G+</span>
+            </a>
+            <a href="{{ section.settings.social_pinterest | default: 'https://pinterest.com' }}" target="_blank" rel="noopener" class="oc-social-btn" aria-label="Pinterest">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 6c-3.3 0-6 2.7-6 6 0 2.5 1.5 4.7 3.7 5.6-.1-.5-.1-1.2 0-1.7l1.1-4.7s-.3-.6-.3-1.4c0-1.3.8-2.3 1.7-2.3.8 0 1.2.6 1.2 1.3 0 .8-.5 2-1 3.1-.2.9.4 1.6 1.3 1.6 1.6 0 2.7-2 2.7-4.5 0-1.9-1.3-3.3-3.6-3.3-2.6 0-4.2 2-4.2 4.1 0 .8.3 1.6.7 2.1.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.3-.6-1.9-2.2-1.9-3.6 0-2.6 2.2-5.7 6.6-5.7 3.5 0 5.8 2.5 5.8 5.2 0 3.6-2 6.3-5 6.3-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.8 1.8-1.2 2.4.9.3 1.9.4 2.9.4 5.5 0 10-4.5 10-10S17.5 6 12 6z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: EXTRAS -->
+        <div class="oc-col">
+          <h4 class="oc-col-title">{{ section.settings.extras_title | default: 'EXTRAS' }}</h4>
+          <ul class="oc-link-list">
+            <li><a href="{{ section.settings.link_brands | default: '#Brands' }}">Brands</a></li>
+            <li><a href="{{ section.settings.link_gift | default: '/collections/all' }}">Gift Certificates</a></li>
+            <li><a href="{{ section.settings.link_affiliate | default: '/pages/affiliates-wholesale' }}">Affiliate</a></li>
+            <li><a href="{{ section.settings.link_specials | default: '/collections/all?sort_by=price-ascending' }}">Specials</a></li>
+            <li><a href="{{ section.settings.link_sitemap | default: '/pages/sitemap' }}">Site Map</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: INFORMATION -->
+        <div class="oc-col">
+          <h4 class="oc-col-title">{{ section.settings.info_title | default: 'INFORMATION' }}</h4>
+          <ul class="oc-link-list">
+            <li><a href="{{ section.settings.link_about | default: '/pages/about-us' }}">About Us</a></li>
+            <li><a href="{{ section.settings.link_delivery | default: '/pages/refund-policy' }}">Delivery Information</a></li>
+            <li><a href="{{ section.settings.link_privacy | default: '/pages/privacy-policy' }}">Privacy Policy</a></li>
+            <li><a href="{{ section.settings.link_terms | default: '/pages/terms-of-service' }}">Terms &amp; Conditions</a></li>
+            <li><a href="{{ section.settings.link_contact | default: '/pages/contact' }}">Contact Us</a></li>
+            <li><a href="{{ section.settings.link_sitemap | default: '/pages/sitemap' }}">Site Map</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: MY ACCOUNT -->
+        <div class="oc-col">
+          <h4 class="oc-col-title">{{ section.settings.account_title | default: 'MY ACCOUNT' }}</h4>
+          <ul class="oc-link-list">
+            <li><a href="{{ routes.account_url | default: '/account' }}">My Account</a></li>
+            <li><a href="{{ routes.account_url | default: '/account' }}">Order History</a></li>
+            <li><a href="/pages/wishlist">Wish List</a></li>
+            <li><a href="#NewsletterForm--{{ section.id }}">Newsletter</a></li>
+            <li><a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}">Returns</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TIER 3: APP DOWNLOAD & PAYMENT METHOD STRIP
+       ========================================================================= -->
+  <div class="oc-footer-apps-payments">
+    <div class="oc-container oc-apps-pay-flex">
       
-      <!-- Group of Models with Speech Bubble "HAVE YOU SEEN MY SHARAM?" -->
-      <div class="bf-models-wrap">
-        <img 
-          src="{{ 'footer-models-banner.png' | asset_url }}" 
-          alt="Have You Seen My Sharam?" 
-          class="bf-models-image" 
-          loading="lazy" 
-          width="345" 
-          height="192"
-        >
-      </div>
-
-      <!-- Top Right: Brand Badge + 6 Round Social Icons -->
-      <div class="bf-brand-social-wrap">
-        <div class="bf-brand-badge-box">
-          <img 
-            src="{{ 'footer-brand-badge.png' | asset_url }}" 
-            alt="Zenvyra - Designed For Pleasure" 
-            class="bf-brand-badge-image" 
-            loading="lazy" 
-            width="120" 
-            height="46"
-          >
-        </div>
-
-        <div class="bf-social-icons-row">
-          <a href="{{ section.settings.social_instagram | default: 'https://instagram.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="Instagram">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-          </a>
-          <a href="{{ section.settings.social_facebook | default: 'https://facebook.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="Facebook">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-          </a>
-          <a href="{{ section.settings.social_x | default: 'https://x.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="X (Twitter)">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
-          </a>
-          <a href="{{ section.settings.social_linkedin | default: 'https://linkedin.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="LinkedIn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          </a>
-          <a href="{{ section.settings.social_youtube | default: 'https://youtube.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="YouTube">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#000000"></polygon></svg>
-          </a>
-          <a href="{{ section.settings.social_reddit | default: 'https://reddit.com' }}" target="_blank" rel="noopener" class="bf-social-btn" aria-label="Reddit">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="9" cy="11.5" r="1.2"></circle><circle cx="15" cy="11.5" r="1.2"></circle><path d="M9 15.5c1 .8 2 1 3 1s2-.2 3-1" stroke="currentColor" stroke-width="1.6" fill="none"></path><circle cx="17.5" cy="7.5" r="1.5"></circle><line x1="12" y1="8" x2="16.5" y2="7.5" stroke="currentColor" stroke-width="1.5"></line></svg>
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Organic Wave Shape Divider -->
-    <div class="bf-wave-wrapper">
-      <svg class="bf-wave-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
-        <path fill="#0c0d11" d="M 0,160 C 220,160 380,155 540,155 C 680,155 760,165 820,145 C 890,110 960,50 1050,55 C 1170,60 1310,105 1440,135 L 1440,220 L 0,220 Z" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- Main Body: Deep Black #0c0d11 with the 3 Columns -->
-  <div class="bf-body-stage">
-    <div class="bf-container">
-      <div class="bf-columns-row">
-
-        <!-- Column 1: ♥ INFORMATION ♥ -->
-        <div class="bf-col-info">
-          <h3 class="bf-col-header">♥ INFORMATION ♥</h3>
-          <div class="bf-info-links-grid">
-            <ul class="bf-links-subcol">
-              <li><a href="{{ section.settings.link_about | default: '/pages/about-us' }}">About Us</a></li>
-              <li><a href="{{ section.settings.link_story | default: '/pages/our-story' }}">Our Story</a></li>
-              <li><a href="{{ section.settings.link_promise | default: '/pages/our-promise' }}">Our Promise</a></li>
-              <li><a href="{{ section.settings.link_media | default: '/pages/press' }}">Media/Press</a></li>
-              <li><a href="{{ section.settings.link_wholesale | default: '/pages/affiliates-wholesale' }}">Affiliates/Wholesale</a></li>
-              <li><a href="{{ section.settings.link_careers | default: '/pages/careers' }}">Join our Team</a></li>
-            </ul>
-            <ul class="bf-links-subcol">
-              <li><a href="{{ section.settings.link_service | default: '/pages/contact' }}">Customer Service</a></li>
-              <li><a href="{{ section.settings.link_deals | default: '/collections/all' }}">Discounts &amp; Deals</a></li>
-              <li><a href="{{ section.settings.link_reviews | default: '/pages/reviews' }}">Reviews &amp; Testimonials</a></li>
-              <li><a href="{{ section.settings.link_faq | default: '/pages/faqs' }}">FAQ's (start here)</a></li>
-              <li><a href="{{ section.settings.link_blog | default: '/blogs/news' }}">Blog (IMB Sex Guide)</a></li>
-              <li><a href="{{ section.settings.link_news | default: '/pages/in-the-news' }}">In The News</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Column 2: Center (#play more Shameless + Trustpilot) -->
-        <div class="bf-col-center">
-          <div class="bf-playmore-box">
-            <img 
-              src="{{ 'footer-playmore-tag.png' | asset_url }}" 
-              alt="#play more Shame less" 
-              class="bf-playmore-image" 
-              loading="lazy" 
-              width="84" 
-              height="110"
-            >
-          </div>
+      <!-- Left: DOWNLOAD OUR APP + Official Styled Badges -->
+      <div class="oc-app-download-box">
+        <span class="oc-app-label">{{ section.settings.app_download_title | default: 'DOWNLOAD OUR APP' }}</span>
+        <div class="oc-app-badges">
           
-          <div class="bf-trustpilot-box">
-            <div class="bf-tp-header">
-              <svg class="bf-tp-star-icon" width="14" height="14" viewBox="0 0 24 24" fill="#00b67a">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-              <span class="bf-tp-text">Trustpilot</span>
-              <div class="bf-tp-star-squares">
-                <span class="bf-tp-square">★</span>
-                <span class="bf-tp-square">★</span>
-                <span class="bf-tp-square">★</span>
-                <span class="bf-tp-square">★</span>
-                <span class="bf-tp-square">★</span>
-              </div>
+          <!-- App Store Badge -->
+          <a href="{{ section.settings.app_store_url | default: '#' }}" class="oc-app-badge" target="_blank" rel="noopener" aria-label="Download on the App Store">
+            <svg class="oc-badge-icon" width="20" height="24" viewBox="0 0 170 170" fill="#FFFFFF">
+              <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.08-7.7-7.87-12.04-14.37-6.19-9.24-11.1-19.8-14.73-31.68-3.63-11.89-5.46-23.01-5.46-33.37 0-14.75 3.69-26.65 11.08-35.71 7.39-9.06 16.59-13.68 27.6-13.85 4.92 0 10.51 1.25 16.78 3.75 6.27 2.5 10.22 3.8 11.87 3.9 1.48-.1 5.63-1.46 12.44-4.08 6.81-2.62 12.5-3.81 17.07-3.57 12.78.67 22.84 5.34 30.17 14.02-11.29 6.84-16.82 16.29-16.6 28.36.22 9.53 3.96 17.51 11.22 23.94 7.25 6.43 15.93 10.05 26.04 10.87-2.03 6.13-4.37 12.02-7.03 17.68zM119.22 33.02c0-7.39 2.65-14.28 7.95-20.67 5.3-6.39 11.81-10.45 19.53-12.18.9 3.58 1.13 6.94.69 10.09-.67 4.79-2.73 9.47-6.19 14.04-3.46 4.57-7.6 7.82-12.42 9.75-2.01.78-4.14 1.3-6.39 1.57-.45-1.12-.87-2.69-1.17-4.71z"/>
+            </svg>
+            <div class="oc-badge-text">
+              <span class="oc-badge-small">Download on the</span>
+              <span class="oc-badge-big">App Store</span>
             </div>
-            <div class="bf-tp-score-text">TrustScore <strong>4.7</strong> | <strong>705</strong> reviews</div>
+          </a>
+
+          <!-- Google Play Badge -->
+          <a href="{{ section.settings.google_play_url | default: '#' }}" class="oc-app-badge" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+            <svg class="oc-badge-icon" width="20" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M3.6 2.4c-.2.3-.3.7-.3 1.2v16.8c0 .5.1.9.3 1.2l9.4-9.6L3.6 2.4z" fill="#00E676"/>
+              <path d="M16.5 8.7L13 12l3.5 3.3 4.2-2.4c1.2-.7 1.2-1.8 0-2.5l-4.2-1.7z" fill="#FFD600"/>
+              <path d="M3.6 21.6l9.4-9.6L16.5 15.3 4.7 22c-.4.2-.8.1-1.1-.4z" fill="#FF1744"/>
+              <path d="M3.6 2.4l1.1-.4L16.5 8.7 13 12 3.6 2.4z" fill="#00B0FF"/>
+            </svg>
+            <div class="oc-badge-text">
+              <span class="oc-badge-small">ANDROID APP ON</span>
+              <span class="oc-badge-big">Google play</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Right: Payment Cards (Maestro, PayPal, Western Union, VISA, Cirrus, eBay) -->
+      <div class="oc-payments-box">
+        
+        <!-- Maestro -->
+        <div class="oc-pay-badge oc-pay-maestro" title="Maestro">
+          <div class="oc-maestro-circles">
+            <span class="oc-card-circle oc-card-blue"></span>
+            <span class="oc-card-circle oc-card-red"></span>
           </div>
+          <span class="oc-card-name">Maestro</span>
         </div>
 
-        <!-- Column 3: ★CUSTOMER CENTER★ -->
-        <div class="bf-col-customer">
-          <h3 class="bf-col-header">★CUSTOMER CENTER★</h3>
+        <!-- PayPal -->
+        <div class="oc-pay-badge oc-pay-paypal" title="PayPal">
+          <span class="oc-paypal-logo">
+            <span class="oc-pp-p1">P</span><span class="oc-pp-p2">P</span>
+          </span>
+          <span class="oc-card-name-paypal">PayPal</span>
+        </div>
 
-          <!-- 3 Rows of Pill Buttons -->
-          <div class="bf-pill-groups">
-            <!-- Row 1: 3 Pills -->
-            <div class="bf-pill-row bf-pill-row-1">
-              <a href="{{ section.settings.link_faq | default: '/pages/faqs' }}" class="bf-pill-button">FAQ'S</a>
-              <a href="{{ section.settings.link_track | default: '/pages/track-order' }}" class="bf-pill-button">TRACK ORDER</a>
-              <a href="{{ section.settings.link_callback | default: '/pages/schedule-call-back' }}" class="bf-pill-button">SCHEDULE CALL BACK</a>
-            </div>
+        <!-- Western Union -->
+        <div class="oc-pay-badge oc-pay-wu" title="Western Union">
+          <span class="oc-wu-text">WESTERN<br>UNION</span>
+        </div>
 
-            <!-- Row 2: 4 Pills -->
-            <div class="bf-pill-row bf-pill-row-2">
-              <a href="tel:{{ section.settings.phone_number | default: '+919876543210' }}" class="bf-pill-button">CALL US</a>
-              <a href="mailto:{{ section.settings.email_address | default: 'support@zenvyra.com' }}" class="bf-pill-button">EMAIL US</a>
-              <a href="{{ section.settings.link_vip | default: '/pages/vip-support' }}" class="bf-pill-button">VIP SUPPORT</a>
-              <a href="#open-chat" class="bf-pill-button" onclick="if(window.ShopifyChat) { window.ShopifyChat.open(); return false; }">LIVE CHAT</a>
-            </div>
+        <!-- VISA -->
+        <div class="oc-pay-badge oc-pay-visa" title="VISA">
+          <span class="oc-visa-text">VISA</span>
+        </div>
 
-            <!-- Row 3: 2 Pills -->
-            <div class="bf-pill-row bf-pill-row-3">
-              <a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}" class="bf-pill-button">RETURNS &amp; EXCHANGE</a>
-              <a href="{{ section.settings.link_cancel | default: '/pages/cancel-order' }}" class="bf-pill-button">CANCEL MY ORDER</a>
-            </div>
+        <!-- Cirrus -->
+        <div class="oc-pay-badge oc-pay-cirrus" title="Cirrus">
+          <div class="oc-cirrus-circles">
+            <span class="oc-card-circle oc-card-darkblue"></span>
+            <span class="oc-card-circle oc-card-cyan"></span>
           </div>
+          <span class="oc-card-name">Cirrus</span>
+        </div>
 
-          <!-- Quick Contact Methods with Icons and Labels Underneath -->
-          <div class="bf-quick-contacts">
-            <a href="mailto:{{ section.settings.email_address | default: 'support@zenvyra.com' }}" class="bf-contact-btn">
-              <span class="bf-contact-ico">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </span>
-              <span class="bf-contact-txt">EMAIL</span>
-            </a>
-
-            <a href="tel:{{ section.settings.phone_number | default: '+919876543210' }}" class="bf-contact-btn">
-              <span class="bf-contact-ico">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              </span>
-              <span class="bf-contact-txt">CALL US</span>
-            </a>
-
-            <a href="{{ section.settings.link_callback | default: '/pages/schedule-call-back' }}" class="bf-contact-btn">
-              <span class="bf-contact-ico">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              </span>
-              <span class="bf-contact-txt">CALL BACK</span>
-            </a>
-
-            <a href="#open-chat" class="bf-contact-btn" onclick="if(window.ShopifyChat) { window.ShopifyChat.open(); return false; }">
-              <span class="bf-contact-ico">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              </span>
-              <span class="bf-contact-txt">LIVE CHAT</span>
-            </a>
-
-            <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '919876543210' }}" target="_blank" rel="noopener" class="bf-contact-btn">
-              <span class="bf-contact-ico">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"></path></svg>
-              </span>
-              <span class="bf-contact-txt">WHATSAPP</span>
-            </a>
-          </div>
+        <!-- eBay -->
+        <div class="oc-pay-badge oc-pay-ebay" title="eBay">
+          <span class="oc-ebay-e">e</span><span class="oc-ebay-b">b</span><span class="oc-ebay-a">a</span><span class="oc-ebay-y">y</span>
         </div>
 
       </div>
 
-  <!-- Trust Strip: Couriers (Left) + 3 Pills (Center) + Payments (Right) -->
-  <div class="bf-trust-strip-wrapper">
-    <div class="bf-container">
-      <div class="bf-trust-strip">
-        <div class="bf-couriers-area">
-          <img 
-            src="{{ 'footer-couriers.png' | asset_url }}" 
-            alt="Trusted Logistics: ISO 9001, FedEx, Blue Dart, DTDC" 
-            class="bf-courier-image" 
-            loading="lazy" 
-            width="115" 
-            height="27"
-          >
-        </div>
-
-        <div class="bf-trust-pills-area">
-          <span class="bf-trust-pill">SELF PICKUP</span>
-          <span class="bf-trust-pill">FREE SHIPPING</span>
-          <span class="bf-trust-pill">7 DAY RETURNS</span>
-        </div>
-
-        <div class="bf-payments-area">
-          <img 
-            src="{{ 'footer-payments.png' | asset_url }}" 
-            alt="Secure Payment Gateways: Visa, Mastercard, Amex, RuPay, COD, UPI, PayPal" 
-            class="bf-payments-image" 
-            loading="lazy" 
-            width="160" 
-            height="27"
-          >
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- Bottom Sub-Footer Bar: Legal Links + Country Pride + Ownership -->
-  <div class="bf-subfooter-bar">
-    <div class="bf-container bf-subfooter-flex">
-      <div class="bf-sub-links">
-        <a href="{{ section.settings.link_about | default: '/pages/about-us' }}">About Us</a>
-        <span class="bf-sub-sep">|</span>
-        <a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}">Returns &amp; Exchange</a>
-        <span class="bf-sub-sep">|</span>
-        <a href="{{ section.settings.link_privacy | default: '/pages/privacy-policy' }}">Privacy Policy</a>
-        <span class="bf-sub-sep">|</span>
-        <a href="{{ section.settings.link_terms | default: '/pages/terms-of-service' }}">Terms of Service</a>
-      </div>
-
-      <div class="bf-sub-center-badge">
-        <span>By Indians 🇮🇳 ♥ 🇺🇸 For Indians</span>
-      </div>
-
-      <div class="bf-sub-ownership">
-        <span>{{ section.settings.operated_by | default: 'Site Owned & Operated by Happy Exports, India' }}</span>
-      </div>
+  <!-- =========================================================================
+       TIER 4: COPYRIGHT BAR
+       ========================================================================= -->
+  <div class="oc-copyright-bar">
+    <div class="oc-container oc-copyright-inner">
+      <p class="oc-copyright-text">
+        {{ section.settings.copyright_text | default: 'Powered By OpenCart Your Store © 2026' }}
+      </p>
     </div>
   </div>
 
-  <!-- Floating Chat Button (Matching Bottom-Right Pink Circle in Reference Image) -->
-  <a href="#open-chat" class="bf-floating-chat-trigger" aria-label="Customer Chat Support" onclick="if(window.ShopifyChat) { window.ShopifyChat.open(); return false; }">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  <!-- =========================================================================
+       FLOATING BACK TO TOP BUTTON (Hot Pink Square with Upward Caret)
+       ========================================================================= -->
+  <button 
+    type="button" 
+    class="oc-back-to-top" 
+    id="ocBackToTopBtn" 
+    aria-label="Back to top" 
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'});"
+  >
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
-  </a>
+  </button>
+
 </footer>
 
 <style>
-  /* -------------------------------------------------------------
-     BESHARAM REFERENCE FOOTER (SAME TO SAME PIXEL-PERFECT STYLING)
-     ------------------------------------------------------------- */
-  .bf-footer-root {
+  /* ==========================================================================
+     EXACT OPENCART-STYLE FOOTER STYLING
+     Matching Screenshot: Pink Newsletter Strip, 4 Columns, App Badges, 
+     Payment Badges, Copyright & Hot Pink Back-To-Top Button
+     ========================================================================== */
+  
+  .oc-footer-root {
     position: relative;
     width: 100%;
     margin: 0;
     padding: 0;
-    color: #ffffff;
+    color: #A0A0B0;
+    background-color: #111116;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     overflow: hidden;
-    background-color: #0c0d11;
   }
 
-  /* Upper Stage: Charcoal Background with Fine Vertical Pinstripe Texture */
-  .bf-top-stage {
-    position: relative;
-    width: 100%;
-    min-height: 220px;
-    background-color: #26272d;
-    background-image: url('{{ 'footer-pinstripe-tile.png' | asset_url }}');
-    background-repeat: repeat;
-    overflow: visible;
-  }
-
-  .bf-top-container {
-    max-width: 1040px;
+  .oc-container {
+    max-width: 1240px;
     margin: 0 auto;
-    position: relative;
-    height: 180px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
     padding: 0 20px;
   }
 
-  /* Center-Left Models Banner */
-  .bf-models-wrap {
-    position: absolute;
-    left: 41%;
-    bottom: -15px;
-    transform: translateX(-50%);
-    z-index: 2;
-    line-height: 0;
-  }
-  .bf-models-image {
-    width: 345px;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-    pointer-events: none;
+  /* --------------------------------------------------------------------------
+     1. HOT PINK NEWSLETTER STRIP
+     -------------------------------------------------------------------------- */
+  .oc-newsletter-strip {
+    background-color: #E81C74;
+    padding: 22px 0;
+    color: #FFFFFF;
+    width: 100%;
   }
 
-  /* Top Right Brand Badge & Circular Social Media Icons */
-  .bf-brand-social-wrap {
-    position: absolute;
-    left: 65%;
-    top: 50px;
-    transform: translateX(-50%);
+  .oc-newsletter-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .oc-newsletter-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .oc-newsletter-icon-wrap {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .oc-newsletter-svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .oc-newsletter-copy {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    z-index: 3;
-    gap: 10px;
-  }
-  .bf-brand-badge-box {
-    line-height: 0;
-  }
-  .bf-brand-badge-image {
-    width: 102px;
-    height: auto;
-    display: block;
   }
 
-  /* 6 Circular Social Buttons */
-  .bf-social-icons-row {
+  .oc-newsletter-title {
+    color: #FFFFFF;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .oc-newsletter-sub {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 13.5px;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .oc-newsletter-right {
+    flex-shrink: 0;
+  }
+
+  .oc-newsletter-box {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .oc-newsletter-input {
+    width: 320px;
+    height: 100%;
+    background-color: #FFFFFF !important;
+    color: #222222 !important;
+    border: none !important;
+    outline: none !important;
+    padding: 0 16px;
+    font-size: 13.5px;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .oc-newsletter-input::placeholder {
+    color: #888888;
+  }
+
+  .oc-newsletter-btn {
+    height: 100%;
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 0 24px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+    border-radius: 0 !important;
+  }
+
+  .oc-newsletter-btn:hover {
+    background-color: #1a1a24 !important;
+    color: #E81C74 !important;
+  }
+
+  .oc-newsletter-success {
+    color: #FFFFFF;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. MAIN 4-COLUMN FOOTER
+     -------------------------------------------------------------------------- */
+  .oc-footer-main {
+    padding: 46px 0 36px 0;
+    background-color: #111116;
+  }
+
+  .oc-columns-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+  }
+
+  .oc-col-title {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 20px 0;
+    position: relative;
+    padding-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  /* Thin pink underline bar directly below title matching reference */
+  .oc-col-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32px;
+    height: 2px;
+    background-color: #E81C74;
+  }
+
+  /* Contact list */
+  .oc-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+
+  .oc-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .oc-icon-pink {
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .oc-contact-text {
+    color: #A2A2B2;
+  }
+
+  .oc-contact-link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .oc-contact-link:hover {
+    color: #E81C74;
+  }
+
+  /* Social row in column 1 */
+  .oc-social-row {
     display: flex;
     align-items: center;
     gap: 8px;
+    margin-top: 18px;
   }
-  .bf-social-btn {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    color: #ffffff;
-    display: inline-flex;
+
+  .oc-social-btn {
+    width: 32px;
+    height: 32px;
+    background-color: #21212B;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    display: flex;
     align-items: center;
     justify-content: center;
+    color: #8E8E9E;
     text-decoration: none;
-    transition: all 0.2s ease;
-    background: transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
   }
-  .bf-social-btn:hover {
-    color: #ffffff;
-    border-color: #FF2D96;
-    background-color: #FF2D96;
+
+  .oc-social-btn:hover {
+    background-color: #E81C74;
+    color: #FFFFFF;
+    border-color: #E81C74;
     transform: translateY(-2px);
   }
 
-  /* Organic Wave SVG Divider */
-  .bf-wave-wrapper {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 110px;
-    z-index: 1;
-    pointer-events: none;
-    line-height: 0;
-  }
-  .bf-wave-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  /* -------------------------------------------------------------
-     BODY STAGE (Pitch Dark #0c0d11)
-     ------------------------------------------------------------- */
-  .bf-body-stage {
-    background-color: #0c0d11;
-    position: relative;
-    z-index: 2;
-    padding-top: 10px;
-    padding-bottom: 26px;
-  }
-  .bf-container {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* 3 Main Columns Layout */
-  .bf-columns-row {
-    display: grid;
-    grid-template-columns: 360px 140px 1fr;
-    gap: 24px;
-    align-items: flex-start;
-    padding-bottom: 28px;
-  }
-
-  .bf-col-header {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-align: center;
-    margin: 0 0 16px 0;
-    text-transform: uppercase;
-  }
-
-  /* Column 1: Information 2-Subcolumn Links */
-  .bf-col-info {
-    text-align: center;
-  }
-  .bf-info-links-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    text-align: left;
-    max-width: 360px;
-    margin: 0 auto;
-  }
-  .bf-links-subcol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .bf-links-subcol li {
-    margin-bottom: 8px;
-    line-height: 1.35;
-  }
-  .bf-links-subcol a {
-    color: #d2d2dc;
-    font-size: 12px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.18s ease;
-  }
-  .bf-links-subcol a:hover {
-    color: #FF2D96;
-  }
-
-  /* Column 2: Center Script Tag & Trustpilot */
-  .bf-col-center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-top: 4px;
-  }
-  .bf-playmore-box {
-    line-height: 0;
-    margin-bottom: 12px;
-  }
-  .bf-playmore-image {
-    width: 84px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
-  }
-  .bf-trustpilot-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .bf-tp-header {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .bf-tp-star-icon {
-    display: block;
-  }
-  .bf-tp-text {
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.3px;
-  }
-  .bf-tp-star-squares {
-    display: inline-flex;
-    gap: 2px;
-    margin-left: 2px;
-  }
-  .bf-tp-square {
-    width: 14px;
-    height: 14px;
-    background-color: #00b67a;
-    color: #ffffff;
-    font-size: 9px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 1px;
+  .oc-gplus-txt {
+    font-weight: 800;
+    font-size: 11px;
     line-height: 1;
   }
-  .bf-tp-score-text {
-    font-size: 10px;
-    color: #a4a4b2;
-    letter-spacing: 0.2px;
-  }
-  .bf-tp-score-text strong {
-    color: #ffffff;
+
+  /* Link Lists (Columns 2, 3, 4) */
+  .oc-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
   }
 
-  /* Column 3: Customer Center Pill Buttons & Contacts */
-  .bf-col-customer {
+  .oc-link-list li {
+    margin-bottom: 11px;
+  }
+
+  .oc-link-list a {
+    color: #A2A2B2;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+  }
+
+  .oc-link-list a:hover {
+    color: #E81C74;
+    transform: translateX(3px);
+  }
+
+  /* --------------------------------------------------------------------------
+     3. APP DOWNLOAD & PAYMENT BADGES STRIP
+     -------------------------------------------------------------------------- */
+  .oc-footer-apps-payments {
+    background-color: #111116;
+    padding: 24px 0 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .oc-apps-pay-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .oc-app-download-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .oc-app-label {
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .oc-app-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .oc-app-badge {
+    background-color: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    padding: 5px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    min-width: 128px;
+  }
+
+  .oc-app-badge:hover {
+    border-color: #E81C74;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(232, 28, 116, 0.3);
+  }
+
+  .oc-badge-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.15;
+  }
+
+  .oc-badge-small {
+    color: #CCCCCC;
+    font-size: 8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .oc-badge-big {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  /* Payment Badges Row */
+  .oc-payments-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .oc-pay-badge {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    cursor: default;
+  }
+
+  /* Maestro */
+  .oc-pay-maestro {
+    background-color: #2F64AB;
+    color: #FFFFFF;
+    gap: 5px;
+  }
+  .oc-maestro-circles, .oc-cirrus-circles {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 20px;
+    height: 14px;
+  }
+  .oc-card-circle {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+  }
+  .oc-card-blue {
+    background-color: #003A80;
+    left: 0;
+  }
+  .oc-card-red {
+    background-color: #EB001B;
+    left: 7px;
+    opacity: 0.9;
+  }
+  .oc-card-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  /* PayPal */
+  .oc-pay-paypal {
+    background-color: #FFFFFF;
+    color: #003087;
+    gap: 4px;
+  }
+  .oc-paypal-logo {
+    display: flex;
+    font-weight: 900;
+    font-size: 13px;
+    font-style: italic;
+  }
+  .oc-pp-p1 { color: #003087; }
+  .oc-pp-p2 { color: #0079C1; margin-left: -4px; }
+  .oc-card-name-paypal {
+    font-size: 12px;
+    font-weight: 800;
+    font-style: italic;
+    color: #003087;
+  }
+
+  /* Western Union */
+  .oc-pay-wu {
+    background-color: #000000;
+    color: #FFDE00;
+    border: 1px solid #FFDE00;
+  }
+  .oc-wu-text {
+    font-size: 8.5px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+
+  /* VISA */
+  .oc-pay-visa {
+    background-color: #FFFFFF;
+    color: #1A1F71;
+  }
+  .oc-visa-text {
+    font-size: 14px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    color: #1A1F71;
+  }
+
+  /* Cirrus */
+  .oc-pay-cirrus {
+    background-color: #3884CA;
+    color: #FFFFFF;
+    gap: 5px;
+  }
+  .oc-card-darkblue {
+    background-color: #003A80;
+    left: 0;
+  }
+  .oc-card-cyan {
+    background-color: #00A3E0;
+    left: 7px;
+    opacity: 0.9;
+  }
+
+  /* eBay */
+  .oc-pay-ebay {
+    background-color: #FFFFFF;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: -0.04em;
+  }
+  .oc-ebay-e { color: #E53238; }
+  .oc-ebay-b { color: #0064D2; }
+  .oc-ebay-a { color: #F5AF02; }
+  .oc-ebay-y { color: #86B817; }
+
+  /* --------------------------------------------------------------------------
+     4. COPYRIGHT BAR
+     -------------------------------------------------------------------------- */
+  .oc-copyright-bar {
+    background-color: #111116;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 18px 0;
+  }
+
+  .oc-copyright-inner {
     text-align: center;
   }
-  .bf-pill-groups {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .bf-pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .bf-pill-button {
-    display: inline-block;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 999px;
-    padding: 3.5px 9px;
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #ffffff;
-    text-decoration: none;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    background: transparent;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-  }
-  .bf-pill-button:hover {
-    color: #ffffff;
-    background-color: #FF2D96;
-    border-color: #FF2D96;
-    transform: translateY(-1px);
+
+  .oc-copyright-text {
+    margin: 0;
+    font-size: 13px;
+    color: #7D7D8D;
+    letter-spacing: 0.02em;
   }
 
-  /* Quick Contact Row with 5 Items (Icon on Top, Text Below) */
-  .bf-quick-contacts {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding-top: 4px;
-  }
-  .bf-contact-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: #ffffff;
-    gap: 4px;
-    transition: transform 0.18s ease, color 0.18s ease;
-  }
-  .bf-contact-btn:hover {
-    color: #FF2D96;
-    transform: translateY(-2px);
-  }
-  .bf-contact-ico {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
-  .bf-contact-txt {
-    font-size: 8.5px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #ffffff;
-    text-transform: uppercase;
-  }
-  .bf-contact-btn:hover .bf-contact-txt {
-    color: #FF2D96;
+  /* --------------------------------------------------------------------------
+     5. HOT PINK BACK TO TOP BUTTON (Matching OpenCart Reference Screenshot)
+     -------------------------------------------------------------------------- */
+  .progress-wrap {
+    display: none !important;
   }
 
-  /* -------------------------------------------------------------
-     TRUST STRIP: COURIERS, PILLS, PAYMENTS (Charcoal Pinstripe Background)
-     ------------------------------------------------------------- */
-  .bf-trust-strip-wrapper {
-    background-color: #26272d;
-    background-image: url('{{ 'footer-pinstripe-tile.png' | asset_url }}');
-    background-repeat: repeat;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 12px 0;
-    position: relative;
-    z-index: 2;
-  }
-  .bf-trust-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .bf-couriers-area,
-  .bf-payments-area {
-    line-height: 0;
-  }
-  .bf-courier-image {
-    width: 115px;
-    height: auto;
-    display: block;
-  }
-  .bf-payments-image {
-    width: 160px;
-    height: auto;
-    display: block;
-  }
-
-  /* 3 Center Trust Pills */
-  .bf-trust-pills-area {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .bf-trust-pill {
-    display: inline-block;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 999px;
-    padding: 3px 12px;
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-  }
-
-  /* -------------------------------------------------------------
-     SUB-FOOTER COPYRIGHT / LEGAL BAR (Deep Black #000000)
-     ------------------------------------------------------------- */
-  .bf-subfooter-bar {
-    background-color: #000000;
-    padding: 12px 0;
-    font-size: 11px;
-    color: #92929e;
-    position: relative;
-    z-index: 2;
-  }
-  .bf-subfooter-flex {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .bf-sub-links {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .bf-sub-links a {
-    color: #888894;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .bf-sub-links a:hover {
-    color: #FF2D96;
-  }
-  .bf-sub-sep {
-    color: #4a4a56;
-  }
-  .bf-sub-center-badge {
-    color: #d6d6e2;
-    font-weight: 500;
-  }
-  .bf-sub-ownership {
-    color: #888894;
-  }
-
-  /* -------------------------------------------------------------
-     FLOATING LIVE CHAT BUTTON (PINK CIRCLE)
-     ------------------------------------------------------------- */
-  .bf-floating-chat-trigger {
+  .oc-back-to-top {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: #e61972;
-    box-shadow: 0 4px 18px rgba(230, 25, 114, 0.45);
+    bottom: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    background-color: #E81C74;
+    border: none;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 999;
-    text-decoration: none;
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .bf-floating-chat-trigger:hover {
-    transform: scale(1.08);
-    background-color: #FF2D96;
-    box-shadow: 0 6px 22px rgba(255, 45, 150, 0.6);
+    cursor: pointer;
+    z-index: 99999;
+    box-shadow: 0 4px 14px rgba(232, 28, 116, 0.45);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  /* -------------------------------------------------------------
-     MOBILE & RESPONSIVE BREAKPOINTS
-     ------------------------------------------------------------- */
+  .oc-back-to-top:hover {
+    background-color: #FF2D96;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 45, 150, 0.6);
+  }
+
+  /* --------------------------------------------------------------------------
+     RESPONSIVE RULES
+     -------------------------------------------------------------------------- */
   @media (max-width: 991px) {
-    .bf-columns-row {
-      grid-template-columns: 1fr;
-      gap: 36px;
+    .oc-columns-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
     }
-    .bf-col-center {
-      order: -1;
-    }
-    .bf-top-stage {
-      min-height: 250px;
-    }
-    .bf-models-wrap {
-      left: 35%;
-    }
-    .bf-brand-social-wrap {
-      right: 8%;
-    }
-    .bf-trust-strip {
-      flex-direction: column;
-      gap: 14px;
-    }
-    .bf-subfooter-flex {
-      flex-direction: column;
-      text-align: center;
-      gap: 8px;
+    .oc-newsletter-input {
+      width: 250px;
     }
   }
 
   @media (max-width: 767px) {
-    .bf-top-stage {
-      min-height: auto;
-      padding: 24px 0 0 0;
+    .oc-newsletter-strip {
+      padding: 20px 0;
     }
-    .bf-top-container {
-      height: auto;
+    .oc-newsletter-flex {
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0 16px;
-      position: static;
+      align-items: stretch;
+      gap: 16px;
     }
-    .bf-models-wrap {
-      position: relative;
-      left: auto;
-      bottom: auto;
-      transform: none;
-      margin: 0 auto;
+    .oc-newsletter-left {
+      justify-content: flex-start;
     }
-    .bf-models-image {
-      width: 280px;
+    .oc-newsletter-title {
+      font-size: 18px;
     }
-    .bf-brand-social-wrap {
-      position: relative;
-      right: auto;
-      top: auto;
-      margin-top: 14px;
-      margin-bottom: 20px;
+    .oc-newsletter-sub {
+      font-size: 12px;
     }
-    .bf-wave-wrapper {
-      position: relative;
-      bottom: -1px;
-      height: 50px;
+    .oc-newsletter-right {
+      width: 100%;
     }
-    .bf-info-links-grid {
-      max-width: 100%;
-      text-align: center;
+    .oc-newsletter-box {
+      width: 100%;
     }
-    .bf-quick-contacts {
-      gap: 14px;
+    .oc-newsletter-input {
+      width: 100%;
+      flex: 1;
+    }
+    .oc-columns-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .oc-apps-pay-flex {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .oc-app-badges {
       flex-wrap: wrap;
     }
-    .bf-floating-chat-trigger {
-      bottom: 74px; /* Stay clear of mobile bottom navigation dock */
+    .oc-payments-box {
+      justify-content: flex-start;
+    }
+    .oc-back-to-top {
+      bottom: 16px;
       right: 16px;
-      width: 42px;
-      height: 42px;
+      width: 34px;
+      height: 34px;
     }
   }
 </style>
 
 {% schema %}
 {
-  "name": "Zenvyra Footer",
-  "class": "section-zenvyra-footer",
+  "name": "Footer",
+  "class": "section-footer",
   "settings": [
     {
       "type": "header",
-      "content": "Social Media Links"
+      "content": "Newsletter Bar (Top Strip)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show Pink Newsletter Bar",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "newsletter_bg",
+      "label": "Newsletter Background Color",
+      "default": "#E81C74"
     },
     {
       "type": "text",
-      "id": "social_instagram",
-      "label": "Instagram URL",
-      "default": "https://instagram.com"
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Sign Up For Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subtitle",
+      "label": "Newsletter Subtitle",
+      "default": "Signup Our newsletter And get latest updates!"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "label": "Subscribe Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "header",
+      "content": "Column 1: Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Column 1 Title",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "text",
+      "id": "address_line1",
+      "label": "Address Line 1",
+      "default": "42 Dream House, Dreammy street, 71"
+    },
+    {
+      "type": "text",
+      "id": "address_line2",
+      "label": "Address Line 2",
+      "default": "31 Dreamville, USA"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact Email",
+      "default": "company@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact Phone",
+      "default": "456-456-4512"
+    },
+    {
+      "type": "text",
+      "id": "contact_city",
+      "label": "City / Location",
+      "default": "Dream City, USA"
+    },
+    {
+      "type": "header",
+      "content": "Social Media Links"
     },
     {
       "type": "text",
@@ -811,53 +989,66 @@
     },
     {
       "type": "text",
-      "id": "social_x",
-      "label": "X (Twitter) URL",
-      "default": "https://x.com"
+      "id": "social_twitter",
+      "label": "Twitter / X URL",
+      "default": "https://twitter.com"
     },
     {
       "type": "text",
-      "id": "social_linkedin",
-      "label": "LinkedIn URL",
-      "default": "https://linkedin.com"
+      "id": "social_google",
+      "label": "Google+ URL",
+      "default": "https://google.com"
     },
     {
       "type": "text",
-      "id": "social_youtube",
-      "label": "YouTube URL",
-      "default": "https://youtube.com"
-    },
-    {
-      "type": "text",
-      "id": "social_reddit",
-      "label": "Reddit URL",
-      "default": "https://reddit.com"
+      "id": "social_pinterest",
+      "label": "Pinterest URL",
+      "default": "https://pinterest.com"
     },
     {
       "type": "header",
-      "content": "Customer Center Contact Details"
+      "content": "Column 2: Extras"
     },
     {
       "type": "text",
-      "id": "phone_number",
-      "label": "Support Phone Number",
-      "default": "+919876543210"
+      "id": "extras_title",
+      "label": "Column 2 Title",
+      "default": "EXTRAS"
     },
     {
-      "type": "text",
-      "id": "email_address",
-      "label": "Support Email Address",
-      "default": "support@zenvyra.com"
+      "type": "url",
+      "id": "link_brands",
+      "label": "Brands Link"
     },
     {
-      "type": "text",
-      "id": "whatsapp_number",
-      "label": "WhatsApp Number (with country code)",
-      "default": "919876543210"
+      "type": "url",
+      "id": "link_gift",
+      "label": "Gift Certificates Link"
+    },
+    {
+      "type": "url",
+      "id": "link_affiliate",
+      "label": "Affiliate Link"
+    },
+    {
+      "type": "url",
+      "id": "link_specials",
+      "label": "Specials Link"
+    },
+    {
+      "type": "url",
+      "id": "link_sitemap",
+      "label": "Site Map Link"
     },
     {
       "type": "header",
-      "content": "Information Links"
+      "content": "Column 3: Information"
+    },
+    {
+      "type": "text",
+      "id": "info_title",
+      "label": "Column 3 Title",
+      "default": "INFORMATION"
     },
     {
       "type": "url",
@@ -866,96 +1057,8 @@
     },
     {
       "type": "url",
-      "id": "link_story",
-      "label": "Our Story Link"
-    },
-    {
-      "type": "url",
-      "id": "link_promise",
-      "label": "Our Promise Link"
-    },
-    {
-      "type": "url",
-      "id": "link_media",
-      "label": "Media/Press Link"
-    },
-    {
-      "type": "url",
-      "id": "link_wholesale",
-      "label": "Affiliates/Wholesale Link"
-    },
-    {
-      "type": "url",
-      "id": "link_careers",
-      "label": "Join our Team Link"
-    },
-    {
-      "type": "url",
-      "id": "link_service",
-      "label": "Customer Service Link"
-    },
-    {
-      "type": "url",
-      "id": "link_deals",
-      "label": "Discounts & Deals Link"
-    },
-    {
-      "type": "url",
-      "id": "link_reviews",
-      "label": "Reviews & Testimonials Link"
-    },
-    {
-      "type": "url",
-      "id": "link_faq",
-      "label": "FAQ's Link"
-    },
-    {
-      "type": "url",
-      "id": "link_blog",
-      "label": "Blog Link"
-    },
-    {
-      "type": "url",
-      "id": "link_news",
-      "label": "In The News Link"
-    },
-    {
-      "type": "header",
-      "content": "Customer Action Links"
-    },
-    {
-      "type": "url",
-      "id": "link_track",
-      "label": "Track Order Link"
-    },
-    {
-      "type": "url",
-      "id": "link_callback",
-      "label": "Schedule Call Back Link"
-    },
-    {
-      "type": "url",
-      "id": "link_vip",
-      "label": "VIP Support Link"
-    },
-    {
-      "type": "url",
-      "id": "link_returns",
-      "label": "Returns & Exchange Link"
-    },
-    {
-      "type": "url",
-      "id": "link_cancel",
-      "label": "Cancel Order Link"
-    },
-    {
-      "type": "header",
-      "content": "Sub-Footer & Legal"
-    },
-    {
-      "type": "url",
-      "id": "link_sitemap",
-      "label": "Site Map Link"
+      "id": "link_delivery",
+      "label": "Delivery Information Link"
     },
     {
       "type": "url",
@@ -965,13 +1068,53 @@
     {
       "type": "url",
       "id": "link_terms",
-      "label": "Terms of Service Link"
+      "label": "Terms & Conditions Link"
+    },
+    {
+      "type": "url",
+      "id": "link_contact",
+      "label": "Contact Us Link"
+    },
+    {
+      "type": "header",
+      "content": "Column 4: My Account"
     },
     {
       "type": "text",
-      "id": "operated_by",
-      "label": "Operated By Text",
-      "default": "Site Owned & Operated by Happy Exports, India"
+      "id": "account_title",
+      "label": "Column 4 Title",
+      "default": "MY ACCOUNT"
+    },
+    {
+      "type": "url",
+      "id": "link_returns",
+      "label": "Returns Link"
+    },
+    {
+      "type": "header",
+      "content": "App Download & Copyright"
+    },
+    {
+      "type": "text",
+      "id": "app_download_title",
+      "label": "App Download Header",
+      "default": "DOWNLOAD OUR APP"
+    },
+    {
+      "type": "url",
+      "id": "app_store_url",
+      "label": "Apple App Store URL"
+    },
+    {
+      "type": "url",
+      "id": "google_play_url",
+      "label": "Google Play URL"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Powered By OpenCart Your Store © 2026"
     }
   ],
   "blocks": [
@@ -1011,7 +1154,7 @@
   ],
   "presets": [
     {
-      "name": "Zenvyra Reference Footer"
+      "name": "OpenCart Style Footer"
     }
   ]
 }

@@ -1,0 +1,255 @@
+<!-- sections/luxury-promo-banner.liquid -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign full_width = section.settings.full_width
+  assign banner_link = section.settings.link | default: '/collections/all'
+  assign banner_alt = section.settings.alt | default: 'ENJOY SEX WITH SEX TOYS - THE BEST EXCLUSIVE OFFER! NOW! GET UP TO 60% OFF'
+  assign border_radius = section.settings.border_radius | default: 14
+  assign enable_glow = section.settings.enable_glow
+  if enable_glow == nil
+    assign enable_glow = true
+  endif
+  assign pt = section.settings.padding_top | default: 30
+  assign pb = section.settings.padding_bottom | default: 30
+
+  assign desktop_img_url = ''
+  if section.settings.image_desktop != blank
+    assign desktop_img_url = section.settings.image_desktop | image_url: width: 2200
+  else
+    assign desktop_img_url = 'promo-banner-exclusive-offer.jpg' | asset_url
+  endif
+
+  assign mobile_img_url = ''
+  if section.settings.image_mobile != blank
+    assign mobile_img_url = section.settings.image_mobile | image_url: width: 1000
+  endif
+-%}
+
+<section 
+  class="lh-promo-banner-section {% if full_width %}lh-promo-banner-full{% endif %}" 
+  id="PromoBanner-{{ section.id }}" 
+  style="--lh-banner-pt: {{ pt }}px; --lh-banner-pb: {{ pb }}px; --lh-banner-radius: {{ border_radius }}px;"
+  {{ section.shopify_attributes }}
+>
+  {% unless full_width %}
+    <div class="lh-container">
+  {% endunless %}
+
+    <div class="lh-promo-banner-wrapper {% if enable_glow %}lh-has-glow{% endif %}">
+      <a 
+        href="{{ banner_link }}" 
+        class="lh-promo-banner-anchor" 
+        aria-label="{{ banner_alt }}"
+      >
+        <picture class="lh-promo-picture">
+          {% if mobile_img_url != blank %}
+            <source media="(max-width: 767px)" srcset="{{ mobile_img_url }}">
+          {% endif %}
+          <img 
+            src="{{ desktop_img_url }}" 
+            alt="{{ banner_alt | escape }}" 
+            class="lh-promo-banner-img"
+            loading="lazy"
+            decoding="async"
+            width="1024"
+            height="373"
+          >
+        </picture>
+        <div class="lh-promo-banner-sheen" aria-hidden="true"></div>
+      </a>
+    </div>
+
+  {% unless full_width %}
+    </div>
+  {% endunless %}
+</section>
+
+<style>
+  .lh-promo-banner-section {
+    padding-top: var(--lh-banner-pt, 30px);
+    padding-bottom: var(--lh-banner-pb, 30px);
+    width: 100%;
+    position: relative;
+    background-color: transparent;
+  }
+
+  .lh-promo-banner-full {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .lh-promo-banner-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: var(--lh-banner-radius, 14px);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+
+  .lh-promo-banner-wrapper.lh-has-glow {
+    box-shadow: 0 8px 30px rgba(232, 28, 116, 0.16), 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .lh-promo-banner-wrapper:hover {
+    transform: translateY(-3px);
+  }
+
+  .lh-promo-banner-wrapper.lh-has-glow:hover {
+    box-shadow: 0 14px 40px rgba(232, 28, 116, 0.3), 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  .lh-promo-banner-full .lh-promo-banner-wrapper {
+    border-radius: 0;
+  }
+
+  .lh-promo-banner-anchor {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+    line-height: 0;
+  }
+
+  .lh-promo-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    line-height: 0;
+  }
+
+  .lh-promo-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 1024 / 373;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lh-promo-banner-wrapper:hover .lh-promo-banner-img {
+    transform: scale(1.015);
+  }
+
+  /* Subtle luxury reflection sheen across banner on hover */
+  .lh-promo-banner-sheen {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+    transform: skewX(-25deg);
+    pointer-events: none;
+    transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lh-promo-banner-wrapper:hover .lh-promo-banner-sheen {
+    left: 150%;
+  }
+
+  @media (max-width: 768px) {
+    .lh-promo-banner-section {
+      padding-top: calc(var(--lh-banner-pt, 30px) * 0.75);
+      padding-bottom: calc(var(--lh-banner-pb, 30px) * 0.75);
+    }
+    .lh-promo-banner-wrapper {
+      border-radius: calc(var(--lh-banner-radius, 14px) * 0.75);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Promotional Banner",
+  "tag": "section",
+  "class": "section-promo-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Banner Image",
+      "info": "Upload custom banner image. Defaults to the Exclusive Offer 60% OFF banner."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Banner Image (Optional)",
+      "info": "Optional portrait/square banner crop for mobile devices."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Banner Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image Alt Text",
+      "default": "ENJOY SEX WITH SEX TOYS - THE BEST EXCLUSIVE OFFER! NOW! GET UP TO 60% OFF"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Styling"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Banner",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_glow",
+      "label": "Enable Ambient Pink Glow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional Banner"
+    }
+  ]
+}
+{% endschema %}

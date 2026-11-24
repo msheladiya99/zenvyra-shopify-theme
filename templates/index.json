@@ -121,6 +121,17 @@
         "heading": "TOP MEN PRODUCTS"
       }
     },
+    "luxury_promo_banner": {
+      "type": "luxury-promo-banner",
+      "settings": {
+        "full_width": false,
+        "enable_glow": true,
+        "border_radius": 14,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "link": "/collections/all"
+      }
+    },
     "luxury_brands": {
       "type": "luxury-brands",
       "blocks": {
@@ -226,27 +237,19 @@
       "settings": {
         "heading": "Latest Story"
       }
-    },
-    "luxury_newsletter": {
-      "type": "luxury-home-newsletter",
-      "settings": {
-        "eyebrow": "VIP ACCESS & PRIVILEGES",
-        "heading": "Unlock 10% Off Your First Order",
-        "subheading": "Subscribe to receive confidential product drop announcements, VIP member discounts, and intimate wellness tips."
-      }
     }
   },
   "order": [
     "luxury_hero",
     "luxury_category_icons",
     "luxury_men_products",
+    "luxury_promo_banner",
     "luxury_brands",
     "luxury_women_products",
     "luxury_press_buzz",
     "luxury_seo_text",
     "luxury_trust_pillars",
     "luxury_faq",
-    "luxury_journal",
-    "luxury_newsletter"
+    "luxury_journal"
   ]
 }
