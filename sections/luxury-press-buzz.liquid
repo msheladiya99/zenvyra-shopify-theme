@@ -1,93 +1,345 @@
 <!-- sections/luxury-press-buzz.liquid -->
+<!-- Luxury Continuous Scrolling Press & Media Marquee -->
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
-<section class="lh-buzz-section" id="Buzz-{{ section.id }}" {{ section.shopify_attributes }}>
+{%- liquid
+  assign enable_marquee = section.settings.enable_marquee
+  if enable_marquee == nil
+    assign enable_marquee = true
+  endif
+  assign marquee_speed = section.settings.marquee_speed | default: 22
+  assign pause_hover = section.settings.pause_on_hover
+  if pause_hover == nil
+    assign pause_hover = true
+  endif
+  assign logo_h = section.settings.logo_height | default: 32
+  assign logo_opacity = section.settings.logo_opacity | default: 65 | divided_by: 100.0
+  assign bg_color = section.settings.bg_color | default: '#0c0d12'
+  assign direction = section.settings.marquee_direction | default: 'left'
+-%}
+
+<section 
+  class="lh-buzz-section" 
+  id="Buzz-{{ section.id }}" 
+  style="--lh-buzz-bg: {{ bg_color }}; --lh-buzz-logo-height: {{ logo_h }}px; --lh-buzz-opacity: {{ logo_opacity }}; --lh-buzz-speed: {{ marquee_speed }}s;"
+  {{ section.shopify_attributes }}
+>
   <div class="lh-container">
-    <h2 class="lh-buzz-title">{{ section.settings.heading | default: 'LOTS OF BUZZ ABOUT US' }}</h2>
-    <div class="lh-buzz-slider-wrap">
-      <div class="lh-buzz-row">
-        <div class="lh-buzz-item"><span class="lh-buzz-text">mid-day</span></div>
-        <div class="lh-buzz-item"><span class="lh-buzz-text">LATEST LY</span></div>
-        <div class="lh-buzz-item"><span class="lh-buzz-text">INDIA TODAY</span></div>
-        <div class="lh-buzz-item"><span class="lh-buzz-text">THE WEEK</span></div>
-        <div class="lh-buzz-item"><span class="lh-buzz-text">YOURSTORY</span></div>
-        <div class="lh-buzz-item"><span class="lh-buzz-text">MensXP</span></div>
+    {% if section.settings.heading != blank %}
+      <h2 class="lh-buzz-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="lh-buzz-subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <div class="lh-buzz-outer-wrap">
+    {%- capture buzz_items_html -%}
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {%- liquid
+            assign press_url = block.settings.link
+            assign press_name = block.settings.press_name
+            if press_name == blank
+              assign press_name = 'Press'
+            endif
+            assign has_image = false
+            if block.settings.image != blank and block.settings.image.src != blank
+              assign has_image = true
+            endif
+          -%}
+          {% if press_url != blank %}
+            <a 
+              href="{{ press_url }}" 
+              class="lh-buzz-item" 
+              {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
+              aria-label="{{ press_name | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              {% if has_image %}
+                <img 
+                  src="{{ block.settings.image | image_url: height: 120 }}" 
+                  alt="{{ press_name | escape }}" 
+                  height="{{ logo_h }}" 
+                  loading="lazy" 
+                  class="lh-buzz-img"
+                >
+              {% else %}
+                <span class="lh-buzz-text lh-buzz-text-{{ press_name | handleize }}">{{ press_name }}</span>
+              {% endif %}
+            </a>
+          {% else %}
+            <div class="lh-buzz-item" {{ block.shopify_attributes }}>
+              {% if has_image %}
+                <img 
+                  src="{{ block.settings.image | image_url: height: 120 }}" 
+                  alt="{{ press_name | escape }}" 
+                  height="{{ logo_h }}" 
+                  loading="lazy" 
+                  class="lh-buzz-img"
+                >
+              {% else %}
+                <span class="lh-buzz-text lh-buzz-text-{{ press_name | handleize }}">{{ press_name }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <!-- Default Curated 6 Press & Media Outlets -->
+        {% assign default_buzz = "mid-day,LATEST LY,INDIA TODAY,THE WEEK,YOURSTORY,MensXP" | split: "," %}
+        {% for p_name in default_buzz %}
+          <div class="lh-buzz-item">
+            <span class="lh-buzz-text lh-buzz-text-{{ p_name | handleize }}">{{ p_name }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {%- endcapture -%}
+
+    {% if enable_marquee %}
+      <!-- Infinite Continuous Marquee Scroller -->
+      <div class="lh-buzz-marquee-viewport{% if pause_hover %} lh-buzz-hover-pause{% endif %}{% if direction == 'right' %} lh-buzz-dir-right{% endif %}">
+        <div class="lh-buzz-marquee-track">
+          <div class="lh-buzz-track-group">
+            {{ buzz_items_html }}
+          </div>
+          <div class="lh-buzz-track-group" aria-hidden="true">
+            {{ buzz_items_html }}
+          </div>
+          <div class="lh-buzz-track-group" aria-hidden="true">
+            {{ buzz_items_html }}
+          </div>
+          <div class="lh-buzz-track-group" aria-hidden="true">
+            {{ buzz_items_html }}
+          </div>
+        </div>
       </div>
-    </div>
+    {% else %}
+      <!-- Static Centered Row Fallback -->
+      <div class="lh-buzz-static-row">
+        {{ buzz_items_html }}
+      </div>
+    {% endif %}
   </div>
 </section>
 
 <style>
+  /* ==========================================================================
+     PRESS & MEDIA BUZZ MARQUEE SCROLLER
+     Exact visual match to OpenCart Reference & Dark Theme Luxury Palette
+     ========================================================================== */
   .lh-buzz-section {
-    background-color: #121218;
-    padding: 32px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--lh-buzz-bg, #0c0d12);
+    padding: 34px 0 38px 0;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
   }
+
   .lh-buzz-title {
     color: #FFFFFF;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 800;
     text-align: center;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin: 0 0 24px 0;
-  }
-  .lh-buzz-slider-wrap {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding: 6px 0;
-  }
-  .lh-buzz-slider-wrap::-webkit-scrollbar {
-    display: none;
-  }
-  .lh-buzz-row {
+    margin: 0 0 20px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 40px;
-    min-width: max-content;
-    margin: 0 auto;
+    gap: 14px;
   }
+
+  .lh-buzz-title::before,
+  .lh-buzz-title::after {
+    content: "";
+    height: 1px;
+    width: 38px;
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 150, 0.5));
+  }
+
+  .lh-buzz-title::after {
+    background: linear-gradient(90deg, rgba(255, 45, 150, 0.5), transparent);
+  }
+
+  .lh-buzz-subheading {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: -10px 0 22px 0;
+  }
+
+  /* Outer Marquee Viewport with Edge Gradient Fade Mask */
+  .lh-buzz-outer-wrap {
+    width: 100%;
+    position: relative;
+  }
+
+  .lh-buzz-marquee-viewport {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  }
+
+  .lh-buzz-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: lhBuzzMarqueeLoop var(--lh-buzz-speed, 22s) linear infinite;
+  }
+
+  .lh-buzz-dir-right .lh-buzz-marquee-track {
+    animation-direction: reverse;
+  }
+
+  .lh-buzz-hover-pause:hover .lh-buzz-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .lh-buzz-track-group {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding-right: 60px;
+    flex-shrink: 0;
+  }
+
+  /* Infinite Seamless Loop (4 duplicate groups, translating exactly -25%) */
+  @keyframes lhBuzzMarqueeLoop {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-25%);
+    }
+  }
+
+  /* Static Row Fallback */
+  .lh-buzz-static-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 45px;
+    padding: 0 20px;
+  }
+
+  /* Press Item */
   .lh-buzz-item {
-    opacity: 0.5;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: var(--lh-buzz-opacity, 0.65);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
     cursor: pointer;
+    text-decoration: none !important;
+    flex-shrink: 0;
+    padding: 6px 10px;
   }
+
   .lh-buzz-item:hover {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1.1);
   }
+
+  /* Uploaded Logo Image Type */
+  .lh-buzz-img {
+    height: var(--lh-buzz-logo-height, 32px);
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    filter: brightness(0.9) contrast(1.1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .lh-buzz-item:hover .lh-buzz-img {
+    filter: brightness(1.2) drop-shadow(0 0 12px rgba(255, 45, 150, 0.5));
+  }
+
+  /* Press Text Type */
   .lh-buzz-text {
-    color: #C0C0D0;
+    color: #C0C0D4;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    user-select: none;
+    font-family: var(--g-font-2), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .lh-buzz-item:hover .lh-buzz-text {
+    color: #FFFFFF;
+    text-shadow: 0 0 14px rgba(255, 45, 150, 0.6), 0 0 24px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Authentic brand styling variations */
+  .lh-buzz-text-mid-day {
+    font-family: "Georgia", serif;
+    font-style: italic;
     font-size: 22px;
+    letter-spacing: 0.02em;
+  }
+
+  .lh-buzz-text-the-week {
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  .lh-buzz-text-india-today {
+    font-weight: 800;
+    letter-spacing: 0.07em;
+  }
+
+  .lh-buzz-text-latest-ly {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .lh-buzz-text-yourstory {
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+
+  .lh-buzz-text-mensxp {
     font-weight: 800;
     letter-spacing: 0.04em;
-    font-family: var(--g-font-2), sans-serif;
   }
+
   @media (max-width: 991px) {
-    .lh-buzz-row {
-      justify-content: flex-start;
-      padding: 0 16px;
-      gap: 26px;
+    .lh-buzz-track-group {
+      gap: 40px;
+      padding-right: 40px;
     }
     .lh-buzz-text {
       font-size: 18px;
     }
+    .lh-buzz-img {
+      height: calc(var(--lh-buzz-logo-height, 32px) * 0.9);
+    }
   }
+
   @media (max-width: 767px) {
     .lh-buzz-section {
-      padding: 24px 0;
+      padding: 24px 0 26px 0;
     }
     .lh-buzz-title {
-      font-size: 16px;
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
     }
-    .lh-buzz-row {
-      gap: 22px;
-      padding: 0 14px;
+    .lh-buzz-title::before,
+    .lh-buzz-title::after {
+      width: 24px;
+    }
+    .lh-buzz-track-group {
+      gap: 28px;
+      padding-right: 28px;
     }
     .lh-buzz-text {
       font-size: 16px;
@@ -105,11 +357,131 @@
       "id": "heading",
       "label": "Heading",
       "default": "LOTS OF BUZZ ABOUT US"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (Optional)",
+      "default": "FEATURED IN LEADING MEDIA & PUBLICATIONS"
+    },
+    {
+      "type": "header",
+      "content": "Marquee Scrolling Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "label": "Enable Auto-Scrolling (Marquee)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "marquee_direction",
+      "label": "Scrolling Direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Scroll to Left"
+        },
+        {
+          "value": "right",
+          "label": "Scroll to Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Scrolling Speed",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 22,
+      "info": "Lower value = faster scrolling, higher value = slower scrolling"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Appearance & Sizing"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Press Logo Max Height",
+      "min": 18,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "logo_opacity",
+      "label": "Default Logo Opacity",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 65
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#0c0d12"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "press_item",
+      "name": "Press / Media Outlet",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Press Logo Image (PNG / SVG / WebP)",
+          "info": "Upload press logo. Transparent background recommended."
+        },
+        {
+          "type": "text",
+          "id": "press_name",
+          "label": "Outlet / Media Name",
+          "default": "Media Outlet",
+          "info": "Displays as styled text if no image is uploaded, or as image alt text."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Article / Press URL Link (Optional)",
+          "info": "Link to the news coverage or publication article"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open link in new tab",
+          "default": true
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Press & Media Buzz"
+      "name": "Press & Media Buzz",
+      "blocks": [
+        { "type": "press_item", "settings": { "press_name": "mid-day" } },
+        { "type": "press_item", "settings": { "press_name": "LATEST LY" } },
+        { "type": "press_item", "settings": { "press_name": "INDIA TODAY" } },
+        { "type": "press_item", "settings": { "press_name": "THE WEEK" } },
+        { "type": "press_item", "settings": { "press_name": "YOURSTORY" } },
+        { "type": "press_item", "settings": { "press_name": "MensXP" } }
+      ]
     }
   ]
 }

@@ -9,9 +9,9 @@
         "image_desktop": "",
         "image_mobile": "",
         "btn_1_text": "SHOP FOR HER",
-        "btn_1_link": "shopify:\/\/collections\/all",
+        "btn_1_link": "shopify://collections/all",
         "btn_2_text": "SHOP FOR HIM",
-        "btn_2_link": "shopify:\/\/collections\/all"
+        "btn_2_link": "shopify://collections/all"
       }
     },
     "luxury_category_icons": {
@@ -222,8 +222,62 @@
     },
     "luxury_press_buzz": {
       "type": "luxury-press-buzz",
+      "blocks": {
+        "press_1": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "mid-day"
+          }
+        },
+        "press_2": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "LATEST LY"
+          }
+        },
+        "press_3": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "INDIA TODAY"
+          }
+        },
+        "press_4": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "THE WEEK"
+          }
+        },
+        "press_5": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "YOURSTORY"
+          }
+        },
+        "press_6": {
+          "type": "press_item",
+          "settings": {
+            "press_name": "MensXP"
+          }
+        }
+      },
+      "block_order": [
+        "press_1",
+        "press_2",
+        "press_3",
+        "press_4",
+        "press_5",
+        "press_6"
+      ],
       "settings": {
-        "heading": "LOTS OF BUZZ ABOUT US"
+        "heading": "LOTS OF BUZZ ABOUT US",
+        "subheading": "",
+        "enable_marquee": true,
+        "marquee_direction": "left",
+        "marquee_speed": 22,
+        "pause_on_hover": true,
+        "logo_height": 32,
+        "logo_opacity": 65,
+        "bg_color": "#0c0d12"
       }
     },
     "luxury_seo_text": {
