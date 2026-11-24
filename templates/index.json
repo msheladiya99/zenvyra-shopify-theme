@@ -279,18 +279,6 @@
         "logo_opacity": 65,
         "bg_color": "#0c0d12"
       }
-    },
-    "luxury_seo_text": {
-      "type": "luxury-seo-text",
-      "settings": {
-        "heading": "BUY INTIMATE WELLNESS & ADULT NOVELTIES ONLINE IN INDIA - ZENVYRA"
-      }
-    },
-    "luxury_faq": {
-      "type": "luxury-faq",
-      "settings": {
-        "heading": "FAQ's"
-      }
     }
   },
   "order": [
@@ -301,8 +289,6 @@
     "luxury_brands",
     "luxury_women_products",
     "luxury_promo_duo_trust",
-    "luxury_press_buzz",
-    "luxury_seo_text",
-    "luxury_faq"
+    "luxury_press_buzz"
   ]
 }
