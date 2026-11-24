@@ -3,7 +3,7 @@
   .customstyle{{ section.id }} { 
     position: relative;
     z-index: {{ section.settings.zindex | default: 1 }};
-    background-color: {{ section.settings.bgsection | default: '#FAF7F2' }} !important;
+    background-color: {{ section.settings.bgsection | default: '#0B0B0F' }} !important;
     padding-top: {{ section.settings.padding_top | default: 60 }}px !important;
     padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px !important;
     background-position: {{ section.settings.e_pos | default: 'center center' }} !important;
@@ -15,8 +15,8 @@
   .faq-column-title-{{ section.id }} {
     font-size: {{ section.settings.heading_size_px | default: 36 }}px;
     font-weight: 800;
-    color: {{ section.settings.heading_color | default: '#23401E' }} !important;
-    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
+    color: {{ section.settings.heading_color | default: '#FFFFFF' }} !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     margin-bottom: 8px;
     margin-top: 0;
     line-height: 1.2;
@@ -39,16 +39,16 @@
     display: block;
     width: 50px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, {{ section.settings.heading_color | default: '#23401E' }});
+    background: linear-gradient(90deg, transparent, #FF2D96);
   }
   .faq-accent-line-{{ section.id }}::after {
-    background: linear-gradient(90deg, {{ section.settings.heading_color | default: '#23401E' }}, transparent);
+    background: linear-gradient(90deg, #FF2D96, transparent);
   }
 
   .faq-leaf-icon {
-    width: 26px;
-    height: 15px;
-    fill: {{ section.settings.heading_color | default: '#23401E' }};
+    width: 20px;
+    height: 20px;
+    fill: #FF2D96;
   }
 
   /* Accordion Wrapper Container */
@@ -58,18 +58,19 @@
 
   /* Pill-shaped Accordion Card */
   .card-faqs-item-{{ section.id }} {
-    background-color: {{ section.settings.card_bg | default: '#546445' }} !important;
-    border-radius: {{ section.settings.card_radius | default: 12 }}px !important;
+    background-color: {{ section.settings.card_bg | default: '#16161F' }} !important;
+    border-radius: {{ section.settings.card_radius | default: 14 }}px !important;
     margin-bottom: 14px !important;
-    border: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     overflow: hidden !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
   }
 
   .card-faqs-item-{{ section.id }}:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 8px 24px rgba(255, 45, 150, 0.15);
+    border-color: rgba(255, 45, 150, 0.4) !important;
   }
 
   .card-faqs-heading-{{ section.id }} {
@@ -105,7 +106,7 @@
     height: 26px;
     font-size: 22px;
     font-weight: 700;
-    color: {{ section.settings.card_title_color | default: '#FFFFFF' }} !important;
+    color: #FF2D96 !important;
     transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
     flex-shrink: 0;
     line-height: 1;
@@ -124,7 +125,7 @@
     padding-right: {{ section.settings.card_padding_h | default: 24 }}px !important;
     padding-bottom: {{ section.settings.card_padding_v | default: 18 }}px !important;
     padding-top: 0 !important;
-    color: {{ section.settings.card_text_color | default: '#F4EFE6' }} !important;
+    color: {{ section.settings.card_text_color | default: '#A0A0B5' }} !important;
     font-size: 15px;
     line-height: 1.6;
     border-top: none !important;
@@ -135,7 +136,7 @@
   .card-faqs-item-{{ section.id }} .card-body span,
   .card-faqs-item-{{ section.id }} .card-body div,
   .card-faqs-item-{{ section.id }} .card-body li {
-    color: {{ section.settings.card_text_color | default: '#F4EFE6' }} !important;
+    color: {{ section.settings.card_text_color | default: '#A0A0B5' }} !important;
     margin-bottom: 0;
   }
 
@@ -195,8 +196,8 @@
           {%- endif -%}
 
           <div class="faq-accent-line-{{ section.id }}">
-            <svg class="faq-leaf-icon" viewBox="0 0 32 18" fill="none">
-              <path d="M16 0C16 0 11 6 3 6C1.5 6 0 6.5 0 8C0 9.5 1.5 10 3 10C11 10 16 16 16 16C16 16 21 10 29 10C30.5 10 32 9.5 32 8C32 6.5 30.5 6 29 6C21 6 16 0 16 0Z" />
+            <svg class="faq-leaf-icon" viewBox="0 0 24 24" fill="#FF2D96">
+              <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
             </svg>
           </div>
 
@@ -315,7 +316,7 @@
       "type": "color",
       "id": "heading_color",
       "label": "Heading Title Color",
-      "default": "#23401E"
+      "default": "#FFFFFF"
     },
     {
       "type": "range",
@@ -335,7 +336,7 @@
       "type": "color",
       "id": "card_bg",
       "label": "Accordion Card Background Color",
-      "default": "#546445"
+      "default": "#16161F"
     },
     {
       "type": "color",
@@ -347,7 +348,7 @@
       "type": "color",
       "id": "card_text_color",
       "label": "Card Answer Text Color",
-      "default": "#F4EFE6"
+      "default": "#A0A0B5"
     },
     {
       "type": "range",
@@ -357,7 +358,7 @@
       "step": 2,
       "unit": "px",
       "label": "Card Border Radius",
-      "default": 12
+      "default": 14
     },
     {
       "type": "range",
@@ -393,7 +394,7 @@
       "type": "color",
       "id": "bgsection",
       "label": "Background Section Color",
-      "default": "#FAF7F2"
+      "default": "#0B0B0F"
     },
     {
       "type": "image_picker",

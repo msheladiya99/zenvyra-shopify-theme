@@ -37,11 +37,11 @@
         
         <style>
           .product-content-tabs-section-{{ section.id }} {
-            background-color: {{ section.settings.header_bg_color | default: '#004D3A' }};
+            background-color: {{ section.settings.header_bg_color | default: '#16161F' }};
             border-radius: 24px;
             overflow: hidden;
             margin: 40px 0;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
           }
           .ghee-tabs-nav-container {
             padding: 30px 20px 0 20px;
@@ -94,8 +94,8 @@
           
           /* Active state merges into the content card below */
           .ghee-tab-trigger-btn.active {
-            background-color: {{ section.settings.active_bg_color | default: '#E2C394' }};
-            color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+            background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }};
+            color: {{ section.settings.active_text_color | default: '#FF2D96' }} !important;
             position: relative;
             z-index: 10;
           }
@@ -105,10 +105,10 @@
           
           /* Content Card container */
           .ghee-tabs-content-container {
-            background-color: {{ section.settings.active_bg_color | default: '#E2C394' }};
+            background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }};
             border-radius: 0 0 24px 24px;
             padding: 24px 35px 35px 35px;
-            color: {{ section.settings.active_text_color | default: '#004D3A' }};
+            color: {{ section.settings.active_text_color | default: '#E2E8F0' }};
             position: relative;
             z-index: 5;
             margin-top: 0;
@@ -141,14 +141,14 @@
           @media (max-width: 767px) {
             .product-content-tabs-section-{{ section.id }} {
               margin: 20px 0 !important;
-              background-color: {{ section.settings.header_bg_color | default: '#004D3A' }} !important;
+              background-color: {{ section.settings.header_bg_color | default: '#16161F' }} !important;
               border-radius: 20px !important;
               overflow: hidden !important;
-              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
             }
             .ghee-tabs-nav-container {
               padding: 16px 12px 0 12px !important;
-              background-color: {{ section.settings.header_bg_color | default: '#004D3A' }} !important;
+              background-color: {{ section.settings.header_bg_color | default: '#16161F' }} !important;
             }
             .ghee-tabs-nav-scroll {
               display: flex !important;
@@ -188,15 +188,15 @@
               display: none !important;
             }
             .ghee-tab-trigger-btn.active {
-              background-color: {{ section.settings.active_bg_color | default: '#E2C394' }} !important;
-              color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+              background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }} !important;
+              color: {{ section.settings.active_text_color | default: '#FF2D96' }} !important;
             }
             .ghee-tabs-content-container {
               padding: 20px 16px !important;
               border-radius: 0 0 20px 20px !important;
               margin-top: 0 !important;
-              background-color: {{ section.settings.active_bg_color | default: '#E2C394' }} !important;
-              color: {{ section.settings.active_text_color | default: '#004D3A' }} !important;
+              background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }} !important;
+              color: {{ section.settings.active_text_color | default: '#E2E8F0' }} !important;
             }
           }
         </style>
@@ -538,7 +538,7 @@
       "type": "color",
       "id": "header_bg_color",
       "label": "Tab Header Bar Background Color",
-      "default": "#004D3A"
+      "default": "#16161F"
     },
     {
       "type": "color",
@@ -550,13 +550,13 @@
       "type": "color",
       "id": "active_bg_color",
       "label": "Active Tab & Body Background Color",
-      "default": "#E2C394"
+      "default": "#1E1E2B"
     },
     {
       "type": "color",
       "id": "active_text_color",
       "label": "Active Tab & Body Text Color",
-      "default": "#004D3A"
+      "default": "#FF2D96"
     },
     {
       "type": "header",

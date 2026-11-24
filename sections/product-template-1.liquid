@@ -92,7 +92,7 @@
                   font-size: 24px !important;
                   line-height: 1.35 !important;
                   font-weight: 700 !important;
-                  color: #002B20 !important;
+                  color: #FFFFFF !important;
                   margin-bottom: 10px !important;
                   letter-spacing: -0.01em !important;
                 }
@@ -201,8 +201,8 @@
                             <!-- Center Icon Content -->
                             {%- case icon_val -%}
                               {%- when 'fssai' -%}
-                                <text x="60" y="44" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="15" fill="#004D3A">fssai</text>
-                                <line x1="38" y1="48" x2="82" y2="48" stroke="#004D3A" stroke-width="2"/>
+                                <text x="60" y="44" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="15" fill="#FF2D96">fssai</text>
+                                <line x1="38" y1="48" x2="82" y2="48" stroke="#FF2D96" stroke-width="2"/>
                               {%- when 'lab' -%}
                                 <!-- Microscope Icon -->
                                 <path d="M55 33 L65 33 M60 28 L60 48 M52 48 L68 48 M50 54 L70 54 M58 38 L48 52" stroke="#4B6334" stroke-width="2.2" stroke-linecap="round"/>
@@ -565,13 +565,13 @@
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
-                    background-color: {{ block.settings.qty_bg_color | default: '#004D3A' }};
+                    background-color: {{ block.settings.qty_bg_color | default: '#FF2D96' }};
                     border-radius: 40px;
                     height: 48px;
                     padding: 0 4px;
                     width: 135px;
                     min-width: 135px;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                    box-shadow: 0 4px 12px rgba(255, 45, 150, 0.25);
                     overflow: hidden;
                   }
 
@@ -594,8 +594,8 @@
                   .ghee-qty-input-{{ block.id }} {
                     width: 48px;
                     height: 38px;
-                    background-color: #ffffff !important;
-                    color: #1E293B !important;
+                    background-color: #1A1A24 !important;
+                    color: #FFFFFF !important;
                     border: none !important;
                     border-radius: 4px;
                     text-align: center;
@@ -616,9 +616,9 @@
                     flex: 1;
                     height: 48px;
                     border-radius: 40px !important;
-                    border: 2px solid {{ block.settings.atc_border_color | default: '#004D3A' }} !important;
-                    background-color: {{ block.settings.atc_bg_color | default: '#ffffff' }} !important;
-                    color: {{ block.settings.atc_text_color | default: '#004D3A' }} !important;
+                    border: 2px solid {{ block.settings.atc_border_color | default: '#FF2D96' }} !important;
+                    background-color: {{ block.settings.atc_bg_color | default: '#16161F' }} !important;
+                    color: {{ block.settings.atc_text_color | default: '#FF2D96' }} !important;
                     font-size: 16px !important;
                     font-weight: 700 !important;
                     display: flex;
@@ -627,11 +627,12 @@
                     cursor: pointer;
                     transition: all 0.25s ease;
                     text-transform: capitalize;
-                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
                   }
 
                   .ghee-atc-btn-{{ block.id }}:hover {
-                    opacity: 0.92;
+                    background-color: #FF2D96 !important;
+                    color: #FFFFFF !important;
                     transform: translateY(-1px);
                   }
 
@@ -643,14 +644,14 @@
                   .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button--unbranded,
                   .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button {
                     border-radius: 40px !important;
-                    background-color: {{ block.settings.buynow_bg_color | default: '#004D3A' }} !important;
+                    background: linear-gradient(135deg, #FF2D96 0%, #D81B60 100%) !important;
                     color: {{ block.settings.buynow_text_color | default: '#ffffff' }} !important;
                     height: 48px !important;
                     font-size: 15px !important;
                     font-weight: 800 !important;
                     letter-spacing: 1px !important;
                     text-transform: uppercase !important;
-                    box-shadow: 0 4px 14px rgba(0, 77, 58, 0.22);
+                    box-shadow: 0 4px 18px rgba(255, 45, 150, 0.35);
                     border: none !important;
                   }
 
@@ -977,7 +978,7 @@
                     left: 15%;
                     right: 15%;
                     height: 3px;
-                    background-color: {{ block.settings.timeline_color | default: '#004D3A' }};
+                    background-color: {{ block.settings.timeline_color | default: '#FF2D96' }};
                     z-index: 1;
                     border-radius: 2px;
                   }
@@ -994,12 +995,12 @@
                     width: 36px;
                     height: 36px;
                     border-radius: 50%;
-                    background-color: {{ block.settings.timeline_color | default: '#004D3A' }};
+                    background-color: {{ block.settings.timeline_color | default: '#FF2D96' }};
                     color: #ffffff;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    box-shadow: 0 3px 8px rgba(0, 77, 58, 0.18);
+                    box-shadow: 0 3px 8px rgba(255, 45, 150, 0.25);
                     margin-bottom: 8px;
                   }
                   .ghee-dt-circle svg {
@@ -1010,7 +1011,7 @@
                   .ghee-dt-date {
                     font-size: 14px;
                     font-weight: 700;
-                    color: {{ block.settings.timeline_color | default: '#004D3A' }};
+                    color: {{ block.settings.timeline_color | default: '#FF2D96' }};
                     margin-bottom: 3px;
                     line-height: 1.2;
                   }
@@ -1987,7 +1988,7 @@ initPhotoSwipeFromDOM('.my-gallery');
           "type": "color",
           "id": "qty_bg_color",
           "label": "Quantity Stepper Background Color",
-          "default": "#004D3A"
+          "default": "#FF2D96"
         },
         {
           "type": "color",
@@ -1999,25 +2000,25 @@ initPhotoSwipeFromDOM('.my-gallery');
           "type": "color",
           "id": "atc_bg_color",
           "label": "Add To Cart Background Color",
-          "default": "#ffffff"
+          "default": "#16161F"
         },
         {
           "type": "color",
           "id": "atc_text_color",
           "label": "Add To Cart Text Color",
-          "default": "#004D3A"
+          "default": "#FF2D96"
         },
         {
           "type": "color",
           "id": "atc_border_color",
           "label": "Add To Cart Border Color",
-          "default": "#004D3A"
+          "default": "#FF2D96"
         },
         {
           "type": "color",
           "id": "buynow_bg_color",
           "label": "Buy Now Background Color",
-          "default": "#004D3A"
+          "default": "#FF2D96"
         },
         {
           "type": "color",
@@ -3061,7 +3062,7 @@ initPhotoSwipeFromDOM('.my-gallery');
           "type": "color",
           "id": "timeline_color",
           "label": "Timeline Accent Color",
-          "default": "#004D3A"
+          "default": "#FF2D96"
         },
         {
           "type": "text",

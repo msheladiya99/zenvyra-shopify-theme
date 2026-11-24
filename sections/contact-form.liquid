@@ -2,6 +2,10 @@
 {%- render 'style-section' -%}
 
 <style>
+  .customstyle{{ section.id }} {
+    background-color: #0b0b0f !important;
+  }
+
   .ghee-contact-header-{{ section.id }} {
     text-align: center;
     max-width: 800px;
@@ -10,9 +14,9 @@
 
   .ghee-contact-title-{{ section.id }} {
     font-size: 38px;
-    color: #002B20;
-    font-family: serif, var(--font-heading-family, "Playfair Display", Georgia, serif);
-    font-weight: 700;
+    color: #FFFFFF;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 800;
     margin: 0 0 10px 0;
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -26,7 +30,7 @@
 
   .ghee-contact-subtitle-{{ section.id }} {
     font-size: 16px;
-    color: #555555;
+    color: #A0A0B5;
     line-height: 1.5;
     margin: 0 0 14px 0;
     font-weight: 500;
@@ -46,37 +50,37 @@
     display: block;
     width: 45px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, #004D3A);
+    background: linear-gradient(90deg, transparent, #FF2D96);
   }
 
   .ghee-contact-accent-line-{{ section.id }}::after {
-    background: linear-gradient(90deg, #004D3A, transparent);
+    background: linear-gradient(90deg, #FF2D96, transparent);
   }
 
   .ghee-contact-leaf-icon-{{ section.id }} {
-    width: 26px;
-    height: 15px;
-    fill: #004D3A;
+    width: 20px;
+    height: 20px;
+    fill: #FF2D96;
   }
 
   /* Contact Info Badges */
   .ghee-contact-card {
-    background: #ffffff;
+    background: #16161F;
     border-radius: 16px;
     padding: 22px 20px;
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     height: 100%;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   }
 
   .ghee-contact-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 77, 58, 0.09);
-    border-color: rgba(0, 77, 58, 0.3);
+    box-shadow: 0 10px 24px rgba(255, 45, 150, 0.15);
+    border-color: rgba(255, 45, 150, 0.4);
   }
 
   .ghee-contact-card-icon {
@@ -84,39 +88,43 @@
     height: 46px;
     min-width: 46px;
     border-radius: 12px;
-    background: #FAF6EE;
+    background: rgba(255, 45, 150, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  .ghee-contact-card-icon svg {
+    stroke: #FF2D96 !important;
+  }
+
   .ghee-contact-card-text h5 {
     font-size: 15px;
     font-weight: 700;
-    color: #0F172A;
+    color: #FFFFFF;
     margin: 0 0 4px 0;
   }
 
   .ghee-contact-card-text p {
     font-size: 14px;
     font-weight: 700;
-    color: #004D3A;
+    color: #FF2D96;
     margin: 0 0 2px 0;
   }
 
   .ghee-contact-card-text span {
     font-size: 12px;
-    color: #64748B;
+    color: #A0A0B5;
     font-weight: 500;
   }
 
   /* Main Form Wrapper */
   .ghee-contact-form-wrapper {
-    background: #FAF6EE;
+    background: #14141C;
     border-radius: 24px;
     padding: 45px 50px;
-    box-shadow: 0 12px 40px rgba(0, 77, 58, 0.08);
-    border: 1px solid #E2E8F0;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   @media (max-width: 767px) {
@@ -130,32 +138,32 @@
     display: block;
     font-size: 14px;
     font-weight: 700;
-    color: #334155;
+    color: #E2E8F0;
     margin-bottom: 6px;
   }
 
   .ghee-input-label .required {
-    color: #DC2626;
+    color: #FF2D96;
   }
 
   .ghee-input-field {
     width: 100%;
     height: 48px;
-    background-color: #F8FAFC !important;
-    border: 1.5px solid #CBD5E1 !important;
+    background-color: #1A1A24 !important;
+    border: 1.5px solid #2B2B3C !important;
     border-radius: 12px !important;
     padding: 10px 16px !important;
     font-size: 14px !important;
-    color: #0F172A !important;
+    color: #FFFFFF !important;
     outline: none !important;
     transition: all 0.25s ease !important;
     box-shadow: none !important;
   }
 
   .ghee-input-field:focus {
-    border-color: #004D3A !important;
-    background-color: #ffffff !important;
-    box-shadow: 0 0 0 4px rgba(0, 77, 58, 0.12) !important;
+    border-color: #FF2D96 !important;
+    background-color: #1E1E2B !important;
+    box-shadow: 0 0 0 4px rgba(255, 45, 150, 0.18) !important;
   }
 
   .ghee-textarea-field {
@@ -170,7 +178,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #004D3A;
+    background: linear-gradient(135deg, #FF2D96 0%, #D81B60 100%);
     color: #ffffff;
     font-size: 15px;
     font-weight: 800;
@@ -181,19 +189,20 @@
     padding: 14px 42px;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(0, 77, 58, 0.25);
+    box-shadow: 0 6px 20px rgba(255, 45, 150, 0.35);
   }
 
   .ghee-contact-submit-btn:hover {
-    background: #002B20;
+    background: linear-gradient(135deg, #FF45A5 0%, #E81C74 100%);
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 77, 58, 0.35);
+    box-shadow: 0 10px 28px rgba(255, 45, 150, 0.5);
+    color: #ffffff;
   }
 
   .ghee-contact-success {
-    background-color: #F0FDF4;
-    border: 1px solid #BBF7D0;
-    color: #15803D;
+    background-color: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34D399;
     padding: 14px 18px;
     border-radius: 12px;
     margin-bottom: 25px;
@@ -205,9 +214,9 @@
   }
 
   .ghee-contact-error {
-    background-color: #FEF2F2;
-    border: 1px solid #FECACA;
-    color: #991B1B;
+    background-color: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #F87171;
     padding: 14px 18px;
     border-radius: 12px;
     margin-bottom: 25px;
@@ -218,7 +227,12 @@
     text-align: center;
     margin-top: 30px;
     font-size: 13px;
-    color: #64748B;
+    color: #A0A0B5;
+  }
+
+  .ghee-contact-footer-note a {
+    color: #FF2D96;
+    text-decoration: underline;
   }
 </style>
 
@@ -236,10 +250,10 @@
           <p class="ghee-contact-subtitle-{{ section.id }}">{{ section.settings.des }}</p>
         {%- endif -%}
 
-        <!-- Leaf Motif Line -->
+        <!-- Luxury Sparkle Motif Line -->
         <div class="ghee-contact-accent-line-{{ section.id }}">
-          <svg class="ghee-contact-leaf-icon-{{ section.id }}" viewBox="0 0 32 18" fill="none">
-            <path d="M16 0C16 0 11 6 3 6C1.5 6 0 6.5 0 8C0 9.5 1.5 10 3 10C11 10 16 16 16 16C16 16 21 10 29 10C30.5 10 32 9.5 32 8C32 6.5 30.5 6 29 6C21 6 16 0 16 0Z" />
+          <svg class="ghee-contact-leaf-icon-{{ section.id }}" viewBox="0 0 24 24" fill="#FF2D96">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
           </svg>
         </div>
       </div>
@@ -257,13 +271,13 @@
               <div class="ghee-contact-card-icon">
                 {%- case block.settings.icon -%}
                   {%- when 'phone' -%}
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                   {%- when 'email' -%}
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                   {%- when 'location' -%}
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                   {%- when 'clock' -%}
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 {%- endcase -%}
               </div>
               <div class="ghee-contact-card-text">
@@ -295,7 +309,7 @@
             {%- endif -%}
             <div class="ghee-contact-card">
               <div class="ghee-contact-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </div>
               <div class="ghee-contact-card-text">
                 {%- if section.settings.card1_title != blank -%}
@@ -324,7 +338,7 @@
             {%- endif -%}
             <div class="ghee-contact-card">
               <div class="ghee-contact-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
               <div class="ghee-contact-card-text">
                 {%- if section.settings.card2_title != blank -%}
@@ -351,7 +365,7 @@
             {%- endif -%}
             <div class="ghee-contact-card">
               <div class="ghee-contact-card-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#004D3A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               </div>
               <div class="ghee-contact-card-text">
                 {%- if section.settings.card3_title != blank -%}
@@ -556,13 +570,13 @@
       "type": "text",
       "id": "card1_phone",
       "label": "Card 1 Mobile / Phone Number",
-      "default": "+91 63553 61312"
+      "default": "+91 98765 43210"
     },
     {
       "type": "text",
       "id": "card1_subtext",
       "label": "Card 1 Subtext / Timing",
-      "default": "Mon - Sat: 9:00 AM - 7:00 PM"
+      "default": "Mon - Sat: 9:00 AM – 9:00 PM IST"
     },
     {
       "type": "url",
@@ -616,19 +630,19 @@
       "type": "text",
       "id": "card3_title",
       "label": "Card 3 Title",
-      "default": "Our Vedic Farm"
+      "default": "Registered Office"
     },
     {
       "type": "text",
       "id": "card3_address",
       "label": "Card 3 Address / Detail",
-      "default": "A2 Desi Cow Farm, Gujarat"
+      "default": "Dreamville, USA & Surat, Gujarat, India"
     },
     {
       "type": "text",
       "id": "card3_subtext",
       "label": "Card 3 Subtext",
-      "default": "Visits by appointment only"
+      "default": "Confidential fulfillment centers"
     },
     {
       "type": "url",

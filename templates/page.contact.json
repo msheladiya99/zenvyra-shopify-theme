@@ -1,18 +1,9 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-page",
       "settings": {
-        "bg_color": "#faf6ee"
+        "bg_color": "#0b0b0f"
       }
     },
     "c025329d-7132-4163-b678-b778c06ac8f9": {
@@ -21,9 +12,9 @@
         "animation": "fade",
         "paddingsection": "0px 0px 0px 0px",
         "marginsection": "0px 0px 0px 0px",
-        "bgsection": "#ffffff",
+        "bgsection": "#0b0b0f",
         "setwidth": "full",
-        "bgborder": "#e7e7e7",
+        "bgborder": "rgba(255, 255, 255, 0.08)",
         "wborder": "1px"
       }
     },
@@ -31,14 +22,26 @@
       "type": "contact-form",
       "settings": {
         "animation": "fade-up",
-        "bgsection": "#ffffff",
+        "bgsection": "#0b0b0f",
         "title_top": "",
-        "title": "Got Any Questions?",
-        "des": "Use the form below to get in touch with the sales team",
+        "title": "Send a Confidential Inquiry",
+        "des": "Have questions about novelties, delivery status, or discreet billing? Message our advocacy team.",
+        "card1_enable": true,
+        "card1_title": "Direct Helpline",
+        "card1_phone": "+91 98765 43210",
+        "card1_subtext": "Mon - Sat: 9:00 AM – 9:00 PM IST",
+        "card2_enable": true,
+        "card2_title": "Email Support",
+        "card2_email": "support@zenvyra.com",
+        "card2_subtext": "Response within 24 hours",
+        "card3_enable": true,
+        "card3_title": "Registered Office",
+        "card3_address": "Dreamville, USA & Surat, Gujarat, India",
+        "card3_subtext": "Confidential Pan-India fulfillment",
         "align-heading": "center",
         "answer_content": "<p>This site is protected by reCAPTCHA and the Google <a href=\"https://policies.google.com/privacy\">Privacy Policy</a> and <a href=\"https://policies.google.com/terms\">Terms of Service</a> apply.</p>",
-        "paddingsection": "80px 0px 80px 0px",
-        "paddingmobile": "40px 0px 40px 0px",
+        "paddingsection": "60px 0px 60px 0px",
+        "paddingmobile": "30px 0px 30px 0px",
         "marginsection": "0px 0px 0px 0px",
         "marginmobile": "0px 0px 0px 0px"
       }
@@ -49,22 +52,22 @@
         "template--16736981025086__a1490854-4f8f-471c-864a-2fb0e79e264b-1666770139cd483e01-0": {
           "type": "faq",
           "settings": {
-            "faq_title": "How long will shipping take?",
-            "faq_des": "<p>All orders are shipped within 12-36 hours from our warehouse in Bellingham WA.  Delivery times will depend on your shipping option but all orders are tracked from our facility to your door.  </p>"
+            "faq_title": "How discreet is the shipping & packaging?",
+            "faq_des": "<p>100% plain, unmarked packaging with zero brand names, product references, or intimate wellness logos. Delivery partners never know what is inside.</p>"
           }
         },
         "template--16736981025086__a1490854-4f8f-471c-864a-2fb0e79e264b-1666770139cd483e01-1": {
           "type": "faq",
           "settings": {
-            "faq_title": "How do I know if my order is confirmed?",
-            "faq_des": "<p>This is an example of a response that you might give. It's good to be as thorough as possible in responses as that has a tendency to improve trust overall.</p>"
+            "faq_title": "How will the charge appear on my bank statement?",
+            "faq_des": "<p>Billing statements will only show a neutral corporate merchant code (e.g. 'ZEN-RETAIL' or 'ZW-SERVICES'), ensuring full privacy and peace of mind.</p>"
           }
         },
         "template--16736981025086__a1490854-4f8f-471c-864a-2fb0e79e264b-1666770139cd483e01-2": {
           "type": "faq",
           "settings": {
-            "faq_title": "Can I change my shipping address after my order is placed?",
-            "faq_des": "<p>This is an example of a response that you might give. It's good to be as thorough as possible in responses as that has a tendency to improve trust overall.</p>"
+            "faq_title": "Can I inspect the parcel upon Cash on Delivery (COD)?",
+            "faq_des": "<p>For hygiene and safety protocol, intimate wellness devices cannot be unsealed prior to payment handover. If any manufacturing defect is discovered, our 7-day hassle-free replacement applies immediately.</p>"
           }
         }
       },
@@ -75,30 +78,30 @@
       ],
       "settings": {
         "animation": "fade-up",
-        "setwidth": "container-fluid",
-        "title": "FAQs",
+        "setwidth": "container",
+        "title": "Frequently Asked Questions",
         "align_heading": "center",
-        "heading_color": "#002b20",
-        "heading_size_px": 36,
-        "card_bg": "#004d3a",
+        "heading_color": "#ffffff",
+        "heading_size_px": 32,
+        "card_bg": "#16161f",
         "card_title_color": "#ffffff",
-        "card_text_color": "#f4efe6",
-        "card_radius": 12,
+        "card_text_color": "#a0a0b8",
+        "card_radius": 14,
         "card_padding_v": 18,
         "card_padding_h": 24,
         "e_first_open": false,
-        "bgsection": "#ffffff",
+        "bgsection": "#0b0b0f",
         "e_size": "auto",
         "e_repeat": "no-repeat",
         "e_pos": "center center",
-        "padding_top": 60,
+        "padding_top": 40,
         "padding_bottom": 60,
         "m_padding_top": 40,
         "m_padding_bottom": 40,
-        "e_right": true,
-        "image_right": "shopify://shop_images/b37d455a-628b-4627-a682-43b9145e17b2.png",
-        "e_reverse": true,
-        "e_small": true,
+        "e_right": false,
+        "image_right": "",
+        "e_reverse": false,
+        "e_small": false,
         "left_html": ""
       }
     }

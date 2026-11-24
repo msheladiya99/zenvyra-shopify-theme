@@ -11,10 +11,30 @@
     assign current_handle = 'privacy-policy'
   elsif current_handle == 'about'
     assign current_handle = 'about-us'
+  elsif current_handle == 'delivery' or current_handle == 'shipping'
+    assign current_handle = 'delivery-information'
+  elsif current_handle == 'contact-us' or current_handle == 'contact'
+    assign current_handle = 'contact'
+  elsif current_handle contains 'affiliate' or current_handle contains 'wholesale'
+    assign current_handle = 'affiliates-wholesale'
+  elsif current_handle contains 'gift'
+    assign current_handle = 'gift-certificates'
+  elsif current_handle contains 'sitemap'
+    assign current_handle = 'sitemap'
   endif
 
   if current_handle == blank
-    if current_path contains 'refund' or current_path contains 'return'
+    if current_path contains 'delivery' or current_path contains 'shipping'
+      assign current_handle = 'delivery-information'
+    elsif current_path contains 'contact'
+      assign current_handle = 'contact'
+    elsif current_path contains 'affiliate' or current_path contains 'wholesale'
+      assign current_handle = 'affiliates-wholesale'
+    elsif current_path contains 'gift'
+      assign current_handle = 'gift-certificates'
+    elsif current_path contains 'sitemap'
+      assign current_handle = 'sitemap'
+    elsif current_path contains 'refund' or current_path contains 'return'
       assign current_handle = 'refund-policy'
     elsif current_path contains 'privacy'
       assign current_handle = 'privacy-policy'
@@ -37,9 +57,14 @@
         <span class="zen-breadcrumb-sep">/</span>
         <span class="zen-breadcrumb-curr" id="zenHeroCrumb">
           {%- case current_handle -%}
+            {%- when 'delivery-information' -%}Delivery Information
+            {%- when 'contact' -%}Contact Us
+            {%- when 'affiliates-wholesale' -%}Affiliates &amp; Wholesale
+            {%- when 'gift-certificates' -%}Gift Certificates
+            {%- when 'sitemap' -%}Site Map
             {%- when 'refund-policy' -%}Returns &amp; Exchange
             {%- when 'privacy-policy' -%}Privacy Policy
-            {%- when 'terms-of-service' -%}Terms of Service
+            {%- when 'terms-of-service' -%}Terms &amp; Conditions
             {%- else -%}About Us
           {%- endcase -%}
         </span>
@@ -49,6 +74,11 @@
         <span class="zen-badge-dot"></span>
         <span id="zenHeroBadgeText">
           {%- case current_handle -%}
+            {%- when 'delivery-information' -%}DISCREET PAN-INDIA LOGISTICS
+            {%- when 'contact' -%}24/7 CONFIDENTIAL SUPPORT
+            {%- when 'affiliates-wholesale' -%}PARTNERSHIP &amp; B2B PROGRAM
+            {%- when 'gift-certificates' -%}EXCLUSIVE PLEASURE GIFTING
+            {%- when 'sitemap' -%}COMPLETE STORE DIRECTORY
             {%- when 'refund-policy' -%}HEALTH &amp; HYGIENE PROTOCOL
             {%- when 'privacy-policy' -%}100% CONFIDENTIALITY GUARANTEE
             {%- when 'terms-of-service' -%}18+ ADULT WELLNESS NOVELTY
@@ -59,14 +89,24 @@
 
       <h1 class="zen-page-hero-title" id="zenHeroTitle">
         {%- case current_handle -%}
+          {%- when 'delivery-information' -%}Delivery Information &amp; Discreet Dispatch
+          {%- when 'contact' -%}Contact Zenvyra Support
+          {%- when 'affiliates-wholesale' -%}Affiliate &amp; Wholesale Program
+          {%- when 'gift-certificates' -%}Luxury Gift Certificates
+          {%- when 'sitemap' -%}Website Site Map &amp; Directory
           {%- when 'refund-policy' -%}Returns, Hygiene &amp; Exchange Policy
           {%- when 'privacy-policy' -%}Privacy &amp; Data Security Policy
-          {%- when 'terms-of-service' -%}Terms of Service (18+ Adult Wellness)
+          {%- when 'terms-of-service' -%}Terms of Service &amp; Conditions
           {%- else -%}About Zenvyra
         {%- endcase -%}
       </h1>
       <p class="zen-page-hero-sub" id="zenHeroSub">
         {%- case current_handle -%}
+          {%- when 'delivery-information' -%}100% Plain packaging, zero product mentions, express Pan-India shipping.
+          {%- when 'contact' -%}Have questions? Our confidential customer advocacy team is here 24/7.
+          {%- when 'affiliates-wholesale' -%}Earn premium commissions or access bulk verified wholesale pricing.
+          {%- when 'gift-certificates' -%}The gift of curated intimate discovery and body-safe indulgence.
+          {%- when 'sitemap' -%}Explore all device categories, wellness collections, and brand information.
           {%- when 'refund-policy' -%}100% untouched hygiene guarantee &amp; 7-day hassle-free defect replacement.
           {%- when 'privacy-policy' -%}Discreet Pan-India dispatch, neutral billing &amp; 256-bit bank-grade encryption.
           {%- when 'terms-of-service' -%}Legal conditions of use, age verification &amp; sale terms for consenting adults.
@@ -88,9 +128,14 @@
         </h3>
         <nav class="zen-sidebar-nav" id="zenSidebarNav">
           <a href="/pages/about-us" data-target="about-us" class="zen-nav-item {% if current_handle == 'about-us' or current_handle == blank %}active{% endif %}">About Us</a>
+          <a href="/pages/delivery-information" data-target="delivery-information" class="zen-nav-item {% if current_handle == 'delivery-information' %}active{% endif %}">Delivery Information</a>
           <a href="/pages/refund-policy" data-target="refund-policy" class="zen-nav-item {% if current_handle == 'refund-policy' %}active{% endif %}">Returns &amp; Exchange</a>
           <a href="/pages/privacy-policy" data-target="privacy-policy" class="zen-nav-item {% if current_handle == 'privacy-policy' %}active{% endif %}">Privacy Policy</a>
-          <a href="/pages/terms-of-service" data-target="terms-of-service" class="zen-nav-item {% if current_handle == 'terms-of-service' %}active{% endif %}">Terms of Service</a>
+          <a href="/pages/terms-of-service" data-target="terms-of-service" class="zen-nav-item {% if current_handle == 'terms-of-service' %}active{% endif %}">Terms &amp; Conditions</a>
+          <a href="/pages/contact" data-target="contact" class="zen-nav-item {% if current_handle == 'contact' %}active{% endif %}">Contact Us</a>
+          <a href="/pages/affiliates-wholesale" data-target="affiliates-wholesale" class="zen-nav-item {% if current_handle == 'affiliates-wholesale' %}active{% endif %}">Affiliates &amp; Wholesale</a>
+          <a href="/pages/gift-certificates" data-target="gift-certificates" class="zen-nav-item {% if current_handle == 'gift-certificates' %}active{% endif %}">Gift Certificates</a>
+          <a href="/pages/sitemap" data-target="sitemap" class="zen-nav-item {% if current_handle == 'sitemap' %}active{% endif %}">Site Map</a>
         </nav>
 
         <div class="zen-sidebar-helpbox">
@@ -438,9 +483,211 @@
       </div>
 
       <!-- =========================================================================
+           PAGE 5: DELIVERY INFORMATION PANEL
+           ========================================================================= -->
+      <div class="zen-tab-panel {% if current_handle == 'delivery-information' %}active-panel{% endif %}" id="zen-panel-delivery-information" data-page="delivery-information">
+        <div class="zen-article-wrap">
+          <div class="zen-highlight-badge">100% UNMARKED &amp; DISCREET PAN-INDIA LOGISTICS</div>
+          <h2 class="zen-heading-primary">Delivery Information &amp; Confidential Packaging</h2>
+          <p class="zen-lead-text">
+            At Zenvyra, your privacy is our sacred commitment. Every single parcel leaves our fulfillment center in a 100% plain, unmarked outer cardboard box with zero indication of its intimate contents.
+          </p>
+
+          <div class="zen-alert-box">
+            <div class="zen-alert-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>100% Discreet Billing &amp; Labeling:</strong> The courier label will never mention "Zenvyra", "Sex Toys", or adult products. The sender name is listed strictly as a neutral logistics partner (e.g., <em>"Happy Exports Logistics"</em>).
+            </div>
+          </div>
+
+          <h3 class="zen-heading-secondary">1. Shipping Timelines &amp; Transit Speeds</h3>
+          <p>
+            All confirmed orders are processed and handed over to our verified express courier partners (Blue Dart, Delhivery, DTDC, ExpressBees) within 24 hours of placement.
+          </p>
+          <ul class="zen-styled-list">
+            <li><strong>Tier 1 Metro Cities (Mumbai, Delhi-NCR, Bangalore, Hyderabad, Chennai, Pune, Kolkata):</strong> 2 to 3 business days.</li>
+            <li><strong>Tier 2 &amp; Tier 3 Cities / State Capitals:</strong> 3 to 5 business days.</li>
+            <li><strong>Remote Locations &amp; Special Zones:</strong> 5 to 7 business days.</li>
+          </ul>
+
+          <h3 class="zen-heading-secondary">2. Cash on Delivery (COD) &amp; Pre-paid Options</h3>
+          <p>
+            We offer both seamless pre-paid checkout (Credit/Debit Card, UPI, Net Banking, EMI) and Cash on Delivery (COD) across 19,000+ pin codes in India.
+          </p>
+
+          <h3 class="zen-heading-secondary">3. Real-Time Tracking &amp; Delivery Notification</h3>
+          <p>
+            Once dispatched, you will receive an automated confidential SMS and email containing a private tracking link to monitor your delivery status in real-time.
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           PAGE 6: CONTACT US PANEL
+           ========================================================================= -->
+      <div class="zen-tab-panel {% if current_handle == 'contact' %}active-panel{% endif %}" id="zen-panel-contact" data-page="contact">
+        <div class="zen-article-wrap">
+          <div class="zen-highlight-badge">24/7 CONFIDENTIAL CLIENT ADVOCACY</div>
+          <h2 class="zen-heading-primary">Contact Zenvyra Support</h2>
+          <p class="zen-lead-text">
+            Have questions about novelty features, silicone care, delivery status, or confidential ordering? Our client advocacy team is available round the clock with total discretion.
+          </p>
+
+          <div class="zen-feature-cards-grid">
+            <div class="zen-feature-card">
+              <div class="zen-fcard-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <h4 class="zen-fcard-title">Direct Helpline</h4>
+              <p class="zen-fcard-desc">Call us anytime: <a href="tel:+919876543210" style="color: #FF2D96; font-weight: 700;">+91 98765 43210</a> / <a href="tel:4564564512" style="color: #FF2D96;">456-456-4512</a></p>
+            </div>
+
+            <div class="zen-feature-card">
+              <div class="zen-fcard-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <h4 class="zen-fcard-title">Confidential Email</h4>
+              <p class="zen-fcard-desc"><a href="mailto:support@zenvyra.com" style="color: #FF2D96; font-weight: 700;">support@zenvyra.com</a> / <a href="mailto:company@gmail.com" style="color: #FF2D96;">company@gmail.com</a></p>
+            </div>
+
+            <div class="zen-feature-card">
+              <div class="zen-fcard-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <h4 class="zen-fcard-title">Registered Office</h4>
+              <p class="zen-fcard-desc">42 Dream House, Dreammy street, 71 / 31 Dreamville, USA &amp; Surat, Gujarat, India</p>
+            </div>
+
+            <div class="zen-feature-card">
+              <div class="zen-fcard-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <h4 class="zen-fcard-title">Support Hours</h4>
+              <p class="zen-fcard-desc">Mon - Sat: 9:00 AM – 9:00 PM IST. Emergency WhatsApp support available 24/7.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           PAGE 7: AFFILIATES & WHOLESALE PANEL
+           ========================================================================= -->
+      <div class="zen-tab-panel {% if current_handle == 'affiliates-wholesale' %}active-panel{% endif %}" id="zen-panel-affiliates-wholesale" data-page="affiliates-wholesale">
+        <div class="zen-article-wrap">
+          <div class="zen-highlight-badge">PARTNER &amp; GROW WITH INDIA’S PREMIER LUXURY BRAND</div>
+          <h2 class="zen-heading-primary">Affiliate &amp; Wholesale Program</h2>
+          <p class="zen-lead-text">
+            Join the Zenvyra partner ecosystem. Whether you are a content creator, sex educator, medical wellness consultant, or licensed novelty distributor, our partnership programs provide unmatched commercial benefits.
+          </p>
+
+          <h3 class="zen-heading-secondary">1. Creator &amp; Influencer Affiliate Program</h3>
+          <ul class="zen-styled-list">
+            <li><strong>Up to 20% Lifetime Commissions:</strong> Earn top-tier industry commissions on every successful qualifying purchase.</li>
+            <li><strong>30-Day Cookie Window:</strong> Receive credit for any purchases made within a month of clicking your private link.</li>
+            <li><strong>Free Premium Product Samples:</strong> Top creators receive our newest luxury novelties for confidential product reviews.</li>
+          </ul>
+
+          <h3 class="zen-heading-secondary">2. B2B &amp; Wholesale Distribution</h3>
+          <p>
+            Zenvyra operates certified direct factory partnerships across Europe and Asia. We provide authentic, body-safe medical silicone novelties at volume wholesale pricing for registered retailers.
+          </p>
+          <p>
+            To apply for wholesale accounts or creator affiliate access, reach out directly to our B2B team at <a href="mailto:support@zenvyra.com" style="color: #FF2D96; font-weight: 700;">support@zenvyra.com</a> with your company profile or social handles.
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           PAGE 8: GIFT CERTIFICATES PANEL
+           ========================================================================= -->
+      <div class="zen-tab-panel {% if current_handle == 'gift-certificates' %}active-panel{% endif %}" id="zen-panel-gift-certificates" data-page="gift-certificates">
+        <div class="zen-article-wrap">
+          <div class="zen-highlight-badge">THE GIFT OF UNAPOLOGETIC INTIMACY &amp; JOY</div>
+          <h2 class="zen-heading-primary">Zenvyra Luxury Gift Certificates</h2>
+          <p class="zen-lead-text">
+            Surprise your partner or loved one with the ultimate freedom of sensual discovery. A Zenvyra digital gift card lets them explore our curated world of luxury intimate wellness devices in complete confidentiality.
+          </p>
+
+          <div class="zen-feature-cards-grid">
+            <div class="zen-feature-card">
+              <h4 class="zen-fcard-title" style="color: #FF2D96;">₹1,000 Voucher</h4>
+              <p class="zen-fcard-desc">Ideal for sensual massage oils, body-safe lubricants, or entry novelty accessories.</p>
+            </div>
+            <div class="zen-feature-card">
+              <h4 class="zen-fcard-title" style="color: #FF2D96;">₹2,500 Voucher</h4>
+              <p class="zen-fcard-desc">Perfect for luxury vibrators, textured male sleeves, or couple touch accessories.</p>
+            </div>
+            <div class="zen-feature-card">
+              <h4 class="zen-fcard-title" style="color: #FF2D96;">₹5,000 Voucher</h4>
+              <p class="zen-fcard-desc">Great for dual-stimulation luxury wands, smart app-controlled toys, and premium kits.</p>
+            </div>
+            <div class="zen-feature-card">
+              <h4 class="zen-fcard-title" style="color: #FF2D96;">₹10,000 VIP Suite</h4>
+              <p class="zen-fcard-desc">Full access to our master luxury flagship collection with VIP concierge guidance.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <a href="/collections/all" class="btn btn-theme" style="background: #FF2D96; color: #FFFFFF; padding: 12px 30px; border-radius: 999px; text-decoration: none; font-weight: 700;">EXPLORE ALL NOVELTIES</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           PAGE 9: SITE MAP PANEL
+           ========================================================================= -->
+      <div class="zen-tab-panel {% if current_handle == 'sitemap' %}active-panel{% endif %}" id="zen-panel-sitemap" data-page="sitemap">
+        <div class="zen-article-wrap">
+          <div class="zen-highlight-badge">COMPLETE STORE DIRECTORY</div>
+          <h2 class="zen-heading-primary">Zenvyra Website Site Map</h2>
+          <p class="zen-lead-text">
+            Quickly navigate all device categories, wellness collections, and brand information across our boutique.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px;">
+            <div>
+              <h3 class="zen-heading-secondary" style="margin-top: 0;">Featured Collections</h3>
+              <ul class="zen-styled-list" style="padding-left: 0; list-style: none;">
+                <li><a href="/collections/all" style="color: #b0b0c0; text-decoration: none;">All Intimate Devices</a></li>
+                <li><a href="/collections/all?filter.p.m.custom.gender=women" style="color: #b0b0c0; text-decoration: none;">Luxury for Women</a></li>
+                <li><a href="/collections/all?filter.p.m.custom.gender=men" style="color: #b0b0c0; text-decoration: none;">Luxury for Men</a></li>
+                <li><a href="/collections/all" style="color: #b0b0c0; text-decoration: none;">Couple Pleasure Novelties</a></li>
+                <li><a href="/collections/all?sort_by=price-ascending" style="color: #b0b0c0; text-decoration: none;">Specials &amp; Offers</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="zen-heading-secondary" style="margin-top: 0;">Customer Care &amp; Info</h3>
+              <ul class="zen-styled-list" style="padding-left: 0; list-style: none;">
+                <li><a href="/pages/about-us" style="color: #b0b0c0; text-decoration: none;">About Zenvyra</a></li>
+                <li><a href="/pages/delivery-information" style="color: #b0b0c0; text-decoration: none;">Delivery Information</a></li>
+                <li><a href="/pages/refund-policy" style="color: #b0b0c0; text-decoration: none;">Returns &amp; Exchange</a></li>
+                <li><a href="/pages/privacy-policy" style="color: #b0b0c0; text-decoration: none;">Privacy &amp; Security Policy</a></li>
+                <li><a href="/pages/terms-of-service" style="color: #b0b0c0; text-decoration: none;">Terms &amp; Conditions</a></li>
+                <li><a href="/pages/contact" style="color: #b0b0c0; text-decoration: none;">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="zen-heading-secondary" style="margin-top: 0;">Programs &amp; Account</h3>
+              <ul class="zen-styled-list" style="padding-left: 0; list-style: none;">
+                <li><a href="/pages/affiliates-wholesale" style="color: #b0b0c0; text-decoration: none;">Affiliate &amp; Wholesale</a></li>
+                <li><a href="/pages/gift-certificates" style="color: #b0b0c0; text-decoration: none;">Gift Certificates</a></li>
+                <li><a href="/account" style="color: #b0b0c0; text-decoration: none;">My Account</a></li>
+                <li><a href="/account" style="color: #b0b0c0; text-decoration: none;">Order History</a></li>
+                <li><a href="/pages/wishlist" style="color: #b0b0c0; text-decoration: none;">Wish List</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================================
            FALLBACK PANEL FOR CUSTOM SHOPIFY PAGES
            ========================================================================= -->
-      {%- if page.content != blank and current_handle != 'about-us' and current_handle != 'refund-policy' and current_handle != 'privacy-policy' and current_handle != 'terms-of-service' -%}
+      {%- if page.content != blank and current_handle != 'about-us' and current_handle != 'refund-policy' and current_handle != 'privacy-policy' and current_handle != 'terms-of-service' and current_handle != 'delivery-information' and current_handle != 'contact' and current_handle != 'affiliates-wholesale' and current_handle != 'gift-certificates' and current_handle != 'sitemap' -%}
         <div class="zen-tab-panel active-panel" id="zen-panel-custom" data-page="custom">
           <div class="zen-article-wrap">
             <h2 class="zen-heading-primary">{{ page.title }}</h2>
@@ -502,6 +749,41 @@
         badge: 'OFFICIAL BRAND OVERVIEW',
         url: '/pages/about-us'
       },
+      'delivery-information': {
+        title: 'Delivery Information & Discreet Dispatch',
+        crumb: 'Delivery Information',
+        subtitle: '100% Plain packaging, zero product mentions, express Pan-India shipping.',
+        badge: 'DISCREET PAN-INDIA LOGISTICS',
+        url: '/pages/delivery-information'
+      },
+      'contact': {
+        title: 'Contact Zenvyra Support',
+        crumb: 'Contact Us',
+        subtitle: 'Have questions? Our confidential customer advocacy team is here 24/7.',
+        badge: '24/7 CONFIDENTIAL SUPPORT',
+        url: '/pages/contact'
+      },
+      'affiliates-wholesale': {
+        title: 'Affiliate & Wholesale Program',
+        crumb: 'Affiliates & Wholesale',
+        subtitle: 'Earn premium commissions or access bulk verified wholesale pricing.',
+        badge: 'PARTNERSHIP & B2B PROGRAM',
+        url: '/pages/affiliates-wholesale'
+      },
+      'gift-certificates': {
+        title: 'Luxury Gift Certificates',
+        crumb: 'Gift Certificates',
+        subtitle: 'The gift of curated intimate discovery and body-safe indulgence.',
+        badge: 'EXCLUSIVE PLEASURE GIFTING',
+        url: '/pages/gift-certificates'
+      },
+      'sitemap': {
+        title: 'Website Site Map & Directory',
+        crumb: 'Site Map',
+        subtitle: 'Explore all device categories, wellness collections, and brand information.',
+        badge: 'COMPLETE STORE DIRECTORY',
+        url: '/pages/sitemap'
+      },
       'refund-policy': {
         title: 'Returns, Hygiene & Exchange Policy',
         crumb: 'Returns & Exchange',
@@ -518,7 +800,7 @@
       },
       'terms-of-service': {
         title: 'Terms of Service (18+ Adult Wellness)',
-        crumb: 'Terms of Service',
+        crumb: 'Terms & Conditions',
         subtitle: 'Legal conditions of use, age verification & sale terms for consenting adults.',
         badge: '18+ ADULT WELLNESS NOVELTY',
         url: '/pages/terms-of-service'
@@ -529,11 +811,21 @@
       var pathname = (window.location.pathname || '').toLowerCase();
       var hash = (window.location.hash || '').toLowerCase().replace('#', '');
 
+      if (hash === 'delivery-information' || hash === 'delivery' || hash === 'shipping') return 'delivery-information';
+      if (hash === 'contact-us' || hash === 'contact') return 'contact';
+      if (hash === 'affiliates-wholesale' || hash === 'affiliate' || hash === 'wholesale') return 'affiliates-wholesale';
+      if (hash === 'gift-certificates' || hash === 'gift') return 'gift-certificates';
+      if (hash === 'sitemap') return 'sitemap';
       if (hash === 'refund-policy' || hash === 'returns-exchange' || hash === 'returns' || hash === 'refund') return 'refund-policy';
       if (hash === 'privacy-policy' || hash === 'privacy') return 'privacy-policy';
       if (hash === 'terms-of-service' || hash === 'terms') return 'terms-of-service';
       if (hash === 'about-us' || hash === 'about') return 'about-us';
 
+      if (pathname.indexOf('delivery') !== -1 || pathname.indexOf('shipping') !== -1) return 'delivery-information';
+      if (pathname.indexOf('contact') !== -1) return 'contact';
+      if (pathname.indexOf('affiliate') !== -1 || pathname.indexOf('wholesale') !== -1) return 'affiliates-wholesale';
+      if (pathname.indexOf('gift') !== -1) return 'gift-certificates';
+      if (pathname.indexOf('sitemap') !== -1) return 'sitemap';
       if (pathname.indexOf('refund') !== -1 || pathname.indexOf('return') !== -1) return 'refund-policy';
       if (pathname.indexOf('privacy') !== -1) return 'privacy-policy';
       if (pathname.indexOf('terms') !== -1) return 'terms-of-service';

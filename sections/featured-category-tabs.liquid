@@ -3,7 +3,7 @@
 
 {%- style -%}
   .featured-tabs-section-{{ section.id }} {
-    background-color: {{ section.settings.bg_color | default: '#FAF6EE' }};
+    background-color: {{ section.settings.bg_color | default: '#0B0B0F' }};
     padding-top: {{ section.settings.padding_top | default: 60 }}px;
     padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
     width: 100%;
@@ -16,7 +16,7 @@
   }
 
   .featured-tabs-title-{{ section.id }} {
-    color: {{ section.settings.heading_color | default: '#002B20' }};
+    color: {{ section.settings.heading_color | default: '#FFFFFF' }};
     font-size: {{ section.settings.heading_size | default: 32 }}px;
     font-weight: 800;
     margin-bottom: 6px;
@@ -25,7 +25,7 @@
   }
 
   .featured-tabs-subtitle-{{ section.id }} {
-    color: {{ section.settings.subtitle_color | default: '#555555' }};
+    color: {{ section.settings.subtitle_color | default: '#A0A0B5' }};
     font-size: 15px;
     font-weight: 500;
     margin: 0;
@@ -140,7 +140,7 @@
 
   .featured-tabs-btn-more-{{ section.id }} {
     display: inline-block;
-    background-color: {{ section.settings.accent_color | default: '#004D3A' }};
+    background: linear-gradient(135deg, #FF2D96 0%, #D81B60 100%);
     color: #ffffff !important;
     font-size: 15px;
     font-weight: 700;
@@ -148,14 +148,14 @@
     border-radius: 30px;
     text-decoration: none !important;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(0, 77, 58, 0.2);
+    box-shadow: 0 4px 14px rgba(255, 45, 150, 0.35);
     border: none;
   }
 
   .featured-tabs-btn-more-{{ section.id }}:hover {
-    background-color: {{ section.settings.heading_color | default: '#002B20' }};
+    background: linear-gradient(135deg, #FF45A5 0%, #E81C74 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 43, 32, 0.28);
+    box-shadow: 0 8px 20px rgba(255, 45, 150, 0.5);
   }
 
   @media (max-width: 991px) {
@@ -426,25 +426,25 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background Color",
-      "default": "#FAF6EE"
+      "default": "#0B0B0F"
     },
     {
       "type": "color",
       "id": "heading_color",
       "label": "Heading Color",
-      "default": "#002B20"
+      "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "subtitle_color",
       "label": "Subheading Color",
-      "default": "#555555"
+      "default": "#A0A0B5"
     },
     {
       "type": "color",
       "id": "accent_color",
       "label": "Tab Active & Button Accent Color",
-      "default": "#004D3A"
+      "default": "#FF2D96"
     },
     {
       "type": "checkbox",
