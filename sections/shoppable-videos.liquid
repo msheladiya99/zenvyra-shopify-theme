@@ -562,17 +562,6 @@
   </style>
 
   <section class="shoppable-section-{{ section.id }}" id="shoppable-section-{{ section.id }}">
-        <!-- Floating Cow Decor Between Sections (Right Side) -->
-    {% if st.show_cow_decor != false %}
-      <div class="shoppable-cow-decor-{{ section.id }}">
-        {% if st.cow_image != blank %}
-          <img src="{{ st.cow_image | image_url: width: 350 }}" alt="{{ st.cow_image.alt | default: 'A2 Desi Cow' }}" loading="lazy">
-        {% else %}
-          <img src="{{ 'ghee-journey-cow.png' | asset_url }}" alt="A2 Desi Cow with Calf" loading="lazy">
-        {% endif %}
-      </div>
-    {% endif %}
-
     <!-- Theme Default Container Fluid Wrapper -->
     <div class="{{ st.setwidth | default: 'container-fluid' }}">
       
@@ -945,13 +934,13 @@
         "type": "text",
         "id": "heading",
         "label": "Section Heading",
-        "default": "Watch & Shop Our Traditional Ghee Stories"
+        "default": "Watch & Shop Intimate Wellness Reels"
       },
       {
         "type": "text",
         "id": "subtitle",
         "label": "Section Subtitle",
-        "default": "Explore authentic Vedic preparation reels and shop pure A2 Bilona Ghee directly"
+        "default": "Explore product unboxing, features, and discreetly shop top novelties directly"
       },
       {
         "type": "range",
@@ -965,13 +954,13 @@
       },
       {
         "type": "header",
-      "content": "Section Decor & Cow Illustration"
+        "content": "Section Decor & Ambient Accent"
       },
       {
         "type": "checkbox",
         "id": "show_cow_decor",
-        "label": "Show Right Cow Illustration Between Sections",
-        "default": true
+        "label": "Show Decorative Ambient Illustration",
+        "default": false
       },
       {
         "type": "image_picker",
@@ -1157,20 +1146,20 @@
           {
             "type": "text",
             "id": "badge_tag",
-            "label": "Badge Tag Text (e.g. Pure A2 Ghee)",
-            "default": "A2 Bilona Ghee"
+            "label": "Badge Tag Text (e.g. Medical Silicone)",
+            "default": "Bestseller"
           },
           {
             "type": "text",
             "id": "title",
             "label": "Video Story Title",
-            "default": "Pure A2 Bilona Churning Process"
+            "default": "Premium Medical-Grade Silicone Showcase"
           },
           {
             "type": "textarea",
             "id": "description",
             "label": "Short Video Description",
-            "default": "Hand-churned with traditional wooden bilona for rich aroma and authentic Ayurvedic benefits."
+            "default": "Engineered with whisper-quiet motors and body-safe materials for uncompromising sensation and discretion."
           },
           {
             "type": "product",
@@ -1194,33 +1183,33 @@
           {
             "type": "video_item",
             "settings": {
-              "title": "Traditional Bilona Churning",
-              "badge_tag": "A2 Desi Ghee",
-              "description": "Crafted from pure A2 milk using ancient wooden bilona methods."
+              "title": "Medical-Grade Silicone Feel",
+              "badge_tag": "Bestseller",
+              "description": "Ultra-soft hypoallergenic silicone crafted for maximum comfort and skin safety."
             }
           },
           {
             "type": "video_item",
             "settings": {
-              "title": "Slow Fire Cooking Process",
-              "badge_tag": "100% Organic",
-              "description": "Simmered slowly to create rich golden granular texture."
+              "title": "Whisper-Quiet Motor Test",
+              "badge_tag": "Discreet",
+              "description": "Sub-40dB motor sound isolation test ensuring complete personal privacy."
             }
           },
           {
             "type": "video_item",
             "settings": {
-              "title": "Glass Jar Packaging with Care",
-              "badge_tag": "Fresh Batch",
-              "description": "Poured carefully into eco-friendly glass jars to lock freshness."
+              "title": "100% Plain Discreet Unboxing",
+              "badge_tag": "Privacy First",
+              "description": "Unmarked brown box packaging with zero logos or external labels."
             }
           },
           {
             "type": "video_item",
             "settings": {
-              "title": "Pure Vedic Aroma & Flavor",
-              "badge_tag": "Ayurvedic Purity",
-              "description": "Rich in essential nutrients, natural aroma and health benefits."
+              "title": "100% Waterproof IPX7 Shower Test",
+              "badge_tag": "Waterproof",
+              "description": "Fully submersible design for aquatic pleasure and effortless hygiene cleaning."
             }
           }
         ]

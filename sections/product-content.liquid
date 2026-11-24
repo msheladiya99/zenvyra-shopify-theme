@@ -43,22 +43,22 @@
             margin: 40px 0;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
           }
-          .ghee-tabs-nav-container {
+          .zen-tabs-nav-container {
             padding: 30px 20px 0 20px;
             overflow: hidden;
           }
-          .ghee-tabs-nav-scroll {
+          .zen-tabs-nav-scroll {
             display: flex;
             gap: 15px;
             justify-content: center;
             overflow-x: auto;
             scrollbar-width: none;
           }
-          .ghee-tabs-nav-scroll::-webkit-scrollbar {
+          .zen-tabs-nav-scroll::-webkit-scrollbar {
             display: none;
           }
           
-          .ghee-tab-trigger-btn {
+          .zen-tab-trigger-btn {
             background: none;
             border: none;
             outline: none;
@@ -75,7 +75,7 @@
             text-align: center;
           }
           
-          .ghee-tab-trigger-label {
+          .zen-tab-trigger-label {
             font-size: 15px;
             font-weight: 700;
             line-height: 1.2;
@@ -83,7 +83,7 @@
           }
           
           /* Thick indicator line below active tab text */
-          .ghee-tab-active-line {
+          .zen-tab-active-line {
             display: none;
             width: 45px;
             height: 4px;
@@ -93,18 +93,18 @@
           }
           
           /* Active state merges into the content card below */
-          .ghee-tab-trigger-btn.active {
+          .zen-tab-trigger-btn.active {
             background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }};
             color: {{ section.settings.active_text_color | default: '#FF2D96' }} !important;
             position: relative;
             z-index: 10;
           }
-          .ghee-tab-trigger-btn.active .ghee-tab-active-line {
+          .zen-tab-trigger-btn.active .zen-tab-active-line {
             display: block;
           }
           
           /* Content Card container */
-          .ghee-tabs-content-container {
+          .zen-tabs-content-container {
             background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }};
             border-radius: 0 0 24px 24px;
             padding: 24px 35px 35px 35px;
@@ -114,27 +114,27 @@
             margin-top: 0;
           }
           
-          .ghee-tab-content-panel {
+          .zen-tab-content-panel {
             display: none;
             opacity: 0;
             transition: opacity 0.25s ease-in-out;
           }
-          .ghee-tab-content-panel.active {
+          .zen-tab-content-panel.active {
             display: block;
             opacity: 1;
           }
           
-          .ghee-tab-rich-text {
+          .zen-tab-rich-text {
             font-size: 15px;
             line-height: 1.6;
           }
-          .ghee-tab-rich-text > *:first-child {
+          .zen-tab-rich-text > *:first-child {
             margin-top: 0 !important;
           }
-          .ghee-tab-rich-text p {
+          .zen-tab-rich-text p {
             margin-bottom: 15px;
           }
-          .ghee-tab-rich-text p:last-child {
+          .zen-tab-rich-text p:last-child {
             margin-bottom: 0;
           }
           
@@ -146,11 +146,11 @@
               overflow: hidden !important;
               box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
             }
-            .ghee-tabs-nav-container {
+            .zen-tabs-nav-container {
               padding: 16px 12px 0 12px !important;
               background-color: {{ section.settings.header_bg_color | default: '#16161F' }} !important;
             }
-            .ghee-tabs-nav-scroll {
+            .zen-tabs-nav-scroll {
               display: flex !important;
               flex-direction: row !important;
               gap: 8px !important;
@@ -162,10 +162,10 @@
               width: 100%;
               flex-wrap: nowrap !important;
             }
-            .ghee-tabs-nav-scroll::-webkit-scrollbar {
+            .zen-tabs-nav-scroll::-webkit-scrollbar {
               display: none !important;
             }
-            .ghee-tab-trigger-btn {
+            .zen-tab-trigger-btn {
               width: auto !important;
               min-width: max-content !important;
               padding: 12px 20px !important;
@@ -180,18 +180,18 @@
               text-align: center !important;
               transition: all 0.25s ease-in-out !important;
             }
-            .ghee-tab-trigger-label {
+            .zen-tab-trigger-label {
               font-size: 14px !important;
               font-weight: 700 !important;
             }
-            .ghee-tab-active-line {
+            .zen-tab-active-line {
               display: none !important;
             }
-            .ghee-tab-trigger-btn.active {
+            .zen-tab-trigger-btn.active {
               background-color: {{ section.settings.active_bg_color | default: '#1E1E2B' }} !important;
               color: {{ section.settings.active_text_color | default: '#FF2D96' }} !important;
             }
-            .ghee-tabs-content-container {
+            .zen-tabs-content-container {
               padding: 20px 16px !important;
               border-radius: 0 0 20px 20px !important;
               margin-top: 0 !important;
@@ -203,8 +203,8 @@
 
         <div class="product-content-tabs-section-{{ section.id }}">
           <!-- Tab Headers -->
-          <div class="ghee-tabs-nav-container">
-            <div class="ghee-tabs-nav-scroll">
+          <div class="zen-tabs-nav-container">
+            <div class="zen-tabs-nav-scroll">
               {%- for block in section.blocks -%}
                 {%- liquid
                   if forloop.first == true
@@ -227,10 +227,10 @@
                 -%}
                 
                 {%- if block.type != 'related-product' -%}
-                  <button class="ghee-tab-trigger-btn {{ active_class }}" 
+                  <button class="zen-tab-trigger-btn {{ active_class }}" 
                           data-tab-target="#gtab-content-{{ block.id }}">
-                    <span class="ghee-tab-trigger-label">{{ title }}</span>
-                    <div class="ghee-tab-active-line"></div>
+                    <span class="zen-tab-trigger-label">{{ title }}</span>
+                    <div class="zen-tab-active-line"></div>
                   </button>
                 {%- endif -%}
               {%- endfor -%}
@@ -238,7 +238,7 @@
           </div>
 
           <!-- Tab Content Panel -->
-          <div class="ghee-tabs-content-container">
+          <div class="zen-tabs-content-container">
             {%- for block in section.blocks -%}
               {%- liquid
                 if forloop.first == true
@@ -249,16 +249,16 @@
               -%}
               
               {%- if block.type != 'related-product' -%}
-                <div class="ghee-tab-content-panel {{ active_panel }}" id="gtab-content-{{ block.id }}">
+                <div class="zen-tab-content-panel {{ active_panel }}" id="gtab-content-{{ block.id }}">
                   {%- case block.type -%}
                     {%- when 'description' -%}
-                      <div class="ghee-tab-rich-text">
+                      <div class="zen-tab-rich-text">
                         {{ product.description }}
                       </div>
                     {%- when 'custom_liquid' -%}
                       {{ block.settings.custom_liquid }}
                     {%- when 'content' -%}
-                      <div class="ghee-tab-rich-text">
+                      <div class="zen-tab-rich-text">
                         {{ block.settings.answer_content }}
                         {%- if block.settings.page != blank -%}
                           {{ block.settings.page.content }}
@@ -277,9 +277,9 @@
 
         <script>
           (function() {
-            function initGheeConcernTabs() {
-              var triggers = document.querySelectorAll('.ghee-tab-trigger-btn');
-              var panels = document.querySelectorAll('.ghee-tab-content-panel');
+            function initZenConcernTabs() {
+              var triggers = document.querySelectorAll('.zen-tab-trigger-btn');
+              var panels = document.querySelectorAll('.zen-tab-content-panel');
               triggers.forEach(function(btn) {
                 btn.onclick = function(e) {
                   e.preventDefault();
@@ -293,9 +293,9 @@
               });
             }
             if (document.readyState === 'loading') {
-              document.addEventListener('DOMContentLoaded', initGheeConcernTabs);
+              document.addEventListener('DOMContentLoaded', initZenConcernTabs);
             } else {
-              initGheeConcernTabs();
+              initZenConcernTabs();
             }
           })();
         </script>

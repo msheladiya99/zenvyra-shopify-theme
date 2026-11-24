@@ -237,22 +237,25 @@
                         <circle cx="14" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
                         <path d="M15.5 13V10.8A1.3 1.3 0 0 0 14.2 9.5L12 13.5V19H17.8A1.3 1.3 0 0 0 19 17.9L19.8 13.9A1.3 1.3 0 0 0 18.5 12.5H15.5Z M12 19H10V13.5H12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                       </svg>
-                    {%- when 'ghee' -%}
-                      <!-- Clay Matka / Ghee Jar with Cloth Cover & Ladle -->
-                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 6.5C9 5 11 4.5 14 4.5C17 4.5 19 5 19 6.5C19 7.5 18 8 17.5 8.5C16.2 9 15.2 9.5 14 9.5C12.8 9.5 11.8 9 10.5 8.5C10 8 9 7.5 9 6.5Z" stroke="currentColor" stroke-width="1.3" fill="none"/>
-                        <path d="M9.8 8.8H18.2 M10.8 8.8L9 11 M11.8 8.8L11.2 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-                        <path d="M9.8 9.5C7.5 11.8 7 15 7 17.8C7 21.5 9.8 24.2 14 24.2C18.2 24.2 21 21.5 21 17.8C21 15 20.5 11.8 18.2 9.5" stroke="currentColor" stroke-width="1.3" fill="none"/>
-                        <path d="M6 15L4 22.5 M4.5 22C3.6 22 3.2 22.8 4 23.8C4.8 24.8 5.6 24.2 5.6 23.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+                    {%- when 'vibrator' -%}
+                      <!-- Vibrator / Wand Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a4 4 0 0 1 4 4c0 1.8-1.2 3.3-2.8 3.8L14 20a2 2 0 0 1-4 0l.8-10.2A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/>
+                        <path d="M7 6H5M19 6h-2"/>
                       </svg>
-                    {%- when 'sweets' -%}
-                      <!-- Sweets Tray / Barfi Icon -->
-                      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 19H24 M6 19V21H22V19 M8 21V23 M20 21V23" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M9.5 12L11.8 9.5L14.1 12L11.8 14.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-                        <path d="M14.1 12L16.4 9.5L18.7 12L16.4 14.5Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-                        <path d="M9.5 16.5L11.8 14L14.1 16.5L11.8 19Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-                        <path d="M14.1 16.5L16.4 14L18.7 16.5L16.4 19Z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                    {%- when 'masturbator' -%}
+                      <!-- Masturbator Cup / Sleeve Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="2" width="12" height="20" rx="5"/>
+                        <circle cx="12" cy="7" r="2"/>
+                        <path d="M6 12h12M6 16h12"/>
+                      </svg>
+                    {%- when 'bdsm' -%}
+                      <!-- Restraints / Cuffs Icon -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="7" cy="12" r="4"/>
+                        <circle cx="17" cy="12" r="4"/>
+                        <path d="M11 12h2"/>
                       </svg>
                     {%- when 'oils' -%}
                       <!-- Solid Drop with Crescent Shine Highlight -->
@@ -515,15 +518,12 @@
           "id": "preset_icon",
           "label": "Preset Icon",
           "options": [
-            { "value": "bestseller", "label": "Thumbs Up (Bestseller)" },
-            { "value": "ghee", "label": "Ghee Pot / Jar" },
-            { "value": "sweets", "label": "Healthy Sweets" },
-            { "value": "oils", "label": "Oil Drop" },
-            { "value": "honey", "label": "Honey Jar" },
-            { "value": "nuts", "label": "Dry Fruits / Nuts" },
-            { "value": "spices", "label": "Spices" },
-            { "value": "organic", "label": "Organic Leaf" },
-            { "value": "star", "label": "Star" }
+            { "value": "bestseller", "label": "Bestsellers" },
+            { "value": "vibrator", "label": "Vibrators" },
+            { "value": "masturbator", "label": "Masturbators" },
+            { "value": "oils", "label": "Lubricants & Care" },
+            { "value": "bdsm", "label": "BDSM & Novelties" },
+            { "value": "star", "label": "Featured Stars" }
           ],
           "default": "bestseller"
         },
@@ -547,28 +547,28 @@
         {
           "type": "category_tab",
           "settings": {
-            "title": "Bestseller",
+            "title": "Bestsellers",
             "preset_icon": "bestseller"
           }
         },
         {
           "type": "category_tab",
           "settings": {
-            "title": "Ghee",
-            "preset_icon": "ghee"
+            "title": "Vibrators",
+            "preset_icon": "vibrator"
           }
         },
         {
           "type": "category_tab",
           "settings": {
-            "title": "Healthy Sweets",
-            "preset_icon": "sweets"
+            "title": "Masturbators",
+            "preset_icon": "masturbator"
           }
         },
         {
           "type": "category_tab",
           "settings": {
-            "title": "Oils",
+            "title": "Lubricants",
             "preset_icon": "oils"
           }
         }

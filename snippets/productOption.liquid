@@ -1,7 +1,7 @@
 <!-- productOption.liquid -->
 
 {%- style -%}
-  .ghee-variant-card-container {
+  .zen-variant-card-container {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -11,13 +11,13 @@
     width: 100%;
   }
 
-  .ghee-variant-card-item {
+  .zen-variant-card-item {
     position: relative;
     max-width: 100%;
     min-width: 170px;
   }
 
-  .ghee-variant-card-item input[type="radio"] {
+  .zen-variant-card-item input[type="radio"] {
     position: absolute;
     opacity: 0;
     width: 0;
@@ -25,7 +25,7 @@
     pointer-events: none;
   }
 
-  .ghee-variant-card-label {
+  .zen-variant-card-label {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -39,7 +39,7 @@
     margin: 0;
   }
 
-  .ghee-variant-card-header {
+  .zen-variant-card-header {
     background-color: #F1F5F9;
     color: #334155;
     font-size: 15px;
@@ -49,7 +49,7 @@
     text-align: left;
   }
 
-  .ghee-variant-card-body {
+  .zen-variant-card-body {
     background-color: #ffffff;
     padding: 10px 14px;
     display: flex;
@@ -60,26 +60,26 @@
     flex: 1;
   }
 
-  .ghee-variant-card-prices {
+  .zen-variant-card-prices {
     display: flex;
     align-items: baseline;
     gap: 6px;
     flex-wrap: wrap;
   }
 
-  .ghee-variant-price {
+  .zen-variant-price {
     font-size: 16px;
     font-weight: 800;
     color: #1E293B;
   }
 
-  .ghee-variant-compare {
+  .zen-variant-compare {
     font-size: 13px;
     color: #94A3B8;
     text-decoration: line-through;
   }
 
-  .ghee-variant-card-badge {
+  .zen-variant-card-badge {
     background-color: #94A3B8;
     color: #ffffff;
     font-size: 11.5px;
@@ -90,48 +90,48 @@
   }
 
   /* Active / Selected State with #FF2D96 Color Accent */
-  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label,
-  .ghee-variant-card-item.active .ghee-variant-card-label {
+  .zen-variant-card-item input[type="radio"]:checked + .zen-variant-card-label,
+  .zen-variant-card-item.active .zen-variant-card-label {
     border-color: #FF2D96 !important;
     box-shadow: 0 4px 14px rgba(255, 45, 150, 0.25);
   }
 
-  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-card-header,
-  .ghee-variant-card-item.active .ghee-variant-card-header {
+  .zen-variant-card-item input[type="radio"]:checked + .zen-variant-card-label .zen-variant-card-header,
+  .zen-variant-card-item.active .zen-variant-card-header {
     background-color: #FF2D96 !important;
     color: #ffffff !important;
   }
 
-  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-card-badge,
-  .ghee-variant-card-item.active .ghee-variant-card-badge {
+  .zen-variant-card-item input[type="radio"]:checked + .zen-variant-card-label .zen-variant-card-badge,
+  .zen-variant-card-item.active .zen-variant-card-badge {
     background-color: #FF2D96 !important;
     color: #ffffff !important;
   }
 
-  .ghee-variant-card-item input[type="radio"]:checked + .ghee-variant-card-label .ghee-variant-price,
-  .ghee-variant-card-item.active .ghee-variant-price {
+  .zen-variant-card-item input[type="radio"]:checked + .zen-variant-card-label .zen-variant-price,
+  .zen-variant-card-item.active .zen-variant-price {
     color: #FF2D96 !important;
   }
 
   @media (max-width: 575px) {
-    .ghee-variant-card-item {
+    .zen-variant-card-item {
       flex: 1 1 calc(50% - 6px);
       min-width: 140px;
     }
-    .ghee-variant-card-header {
+    .zen-variant-card-header {
       font-size: 14px;
       padding: 6px 10px;
     }
-    .ghee-variant-card-body {
+    .zen-variant-card-body {
       padding: 8px 10px;
     }
-    .ghee-variant-price {
+    .zen-variant-price {
       font-size: 14.5px;
     }
-    .ghee-variant-compare {
+    .zen-variant-compare {
       font-size: 12px;
     }
-    .ghee-variant-card-badge {
+    .zen-variant-card-badge {
       font-size: 10.5px;
       padding: 2px 8px;
     }
@@ -154,7 +154,7 @@
 {%- endstyle -%}
 
 {%- if product_selector == 'card' -%}
-  <div class="ghee-variant-card-container">
+  <div class="zen-variant-card-container">
     {%- for value in option.values -%}
       {%- liquid
         assign variant_label_state = true 
@@ -187,7 +187,7 @@
         endif
       -%}
 
-      <div class="ghee-variant-card-item {% if option.selected_value == value %}active{% endif %} {% unless variant_label_state %}disabled{% endunless %}">
+      <div class="zen-variant-card-item {% if option.selected_value == value %}active{% endif %} {% unless variant_label_state %}disabled{% endunless %}">
         <input type="radio"
                {% if option.selected_value == value -%} checked="checked"{%- endif %}
                {% unless variant_label_state -%} disabled="disabled"{%- endunless %}
@@ -197,23 +197,23 @@
                class="single-option-selector-{{ section.id }} single-option-selector__radio{% unless variant_label_state %} disabled{% endunless %}"
                id="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}">
 
-        <label for="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}" class="ghee-variant-card-label">
+        <label for="ProductSelect-option-{{ option.name | handleize }}-{{ value | escape }}" class="zen-variant-card-label">
           <!-- Top Header Bar -->
-          <div class="ghee-variant-card-header">
+          <div class="zen-variant-card-header">
             {{ value | escape }}
           </div>
 
           <!-- Bottom Details Bar -->
-          <div class="ghee-variant-card-body">
-            <div class="ghee-variant-card-prices">
-              <span class="ghee-variant-price">{{ v_price | money }}</span>
+          <div class="zen-variant-card-body">
+            <div class="zen-variant-card-prices">
+              <span class="zen-variant-price">{{ v_price | money }}</span>
               {%- if is_on_sale -%}
-                <s class="ghee-variant-compare">{{ v_compare | money }}</s>
+                <s class="zen-variant-compare">{{ v_compare | money }}</s>
               {%- endif -%}
             </div>
 
             {%- if is_on_sale -%}
-              <div class="ghee-variant-card-badge">
+              <div class="zen-variant-card-badge">
                 {{ discount_amt }}% Off
               </div>
             {%- endif -%}

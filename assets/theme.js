@@ -5542,62 +5542,55 @@ theme.productRecentlyViewed = (function () {
     if (productComparePrice) {
       var diff = product.compare_at_price_min - product.price;
       var percent = Math.round((diff * 100) / product.compare_at_price_min);
-      discountBadge = `<span class="ghee-discount-badge-recent">-${percent}% OFF</span>`;
+      discountBadge = `<span class="zen-discount-badge-recent">-${percent}% OFF</span>`;
     }
 
     var weightVal = '';
     if (product.variants && product.variants.length > 0 && product.variants[0].title !== 'Default Title') {
       weightVal = product.variants[0].title;
-    } else if (product.title.indexOf('250') !== -1) {
-      weightVal = '250ml';
-    } else if (product.title.indexOf('500') !== -1) {
-      weightVal = '500ml';
-    } else if (product.title.indexOf('1') !== -1 || product.title.toLowerCase().indexOf('litre') !== -1 || product.title.toLowerCase().indexOf('liter') !== -1) {
-      weightVal = '1 Litre';
     }
-
-    var weightBadgeHtml = weightVal ? `<div class="ghee-weight-badge-recent">${weightVal}</div>` : '';
+    var weightBadgeHtml = weightVal ? `<div class="zen-weight-badge-recent">${weightVal}</div>` : '';
 
     var reviewsHtml = `
-      <div class="ghee-card-rating-recent">
-        <span class="ghee-stars-recent">★★★★★</span>
-        <span class="ghee-review-count-recent">${Math.floor(Math.random() * 50) + 11} reviews</span>
+      <div class="zen-card-rating-recent">
+        <span class="zen-stars-recent">★★★★★</span>
+        <span class="zen-review-count-recent">${Math.floor(Math.random() * 50) + 11} reviews</span>
       </div>`;
 
     var variantId = product.variants && product.variants.length > 0 ? product.variants[0].id : '';
     var cartFormHtml = '';
     if (product.available) {
       cartFormHtml = `
-        <form method="post" action="/cart/add" class="ghee-cart-form-recent">
+        <form method="post" action="/cart/add" class="zen-cart-form-recent">
           <input type="hidden" name="id" value="${variantId}">
-          <button type="submit" class="ghee-add-btn-recent">ADD TO CART</button>
+          <button type="submit" class="zen-add-btn-recent">ADD TO CART</button>
         </form>`;
     } else {
       cartFormHtml = `
-        <button type="button" class="ghee-add-btn-recent ghee-btn-disabled-recent" disabled>SOLD OUT</button>`;
+        <button type="button" class="zen-add-btn-recent zen-btn-disabled-recent" disabled>SOLD OUT</button>`;
     }
 
     var productHtml = `
-      <div class="ghee-product-card-recent js-viewed-item">
+      <div class="zen-product-card-recent js-viewed-item">
         
         <!-- Image Wrapper with Badges -->
-        <div class="ghee-card-img-wrapper-recent">
-          <div class="ghee-sale-badge-recent">Sale</div>
+        <div class="zen-card-img-wrapper-recent">
+          <div class="zen-sale-badge-recent">Sale</div>
           ${weightBadgeHtml}
-          <a href="${product.url}" class="ghee-card-img-link-recent">
-            <img class="ghee-card-img-recent lazyload" loading="lazy" data-src="${product.featured_image}&width=360"/>
+          <a href="${product.url}" class="zen-card-img-link-recent">
+            <img class="zen-card-img-recent lazyload" loading="lazy" data-src="${product.featured_image}&width=360"/>
           </a>
         </div>
 
         <!-- Content Area below Image -->
-        <div class="ghee-card-content-recent">
+        <div class="zen-card-content-recent">
           ${reviewsHtml}
-          <a href="${product.url}" class="ghee-card-title-recent">
+          <a href="${product.url}" class="zen-card-title-recent">
             ${product.title.toUpperCase()}
           </a>
-          <div class="ghee-card-price-container-recent">
-            ${productComparePrice ? `<span class="ghee-compare-price-recent">${productComparePrice}</span>` : ''}
-            <span class="ghee-current-price-recent">${productPrice}${productComparePrice ? '/-' : ''}</span>
+          <div class="zen-card-price-container-recent">
+            ${productComparePrice ? `<span class="zen-compare-price-recent">${productComparePrice}</span>` : ''}
+            <span class="zen-current-price-recent">${productPrice}${productComparePrice ? '/-' : ''}</span>
             ${discountBadge}
           </div>
           ${cartFormHtml}

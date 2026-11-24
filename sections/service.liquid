@@ -15,7 +15,7 @@
   }
 
   /* Main Bar Outer Container matching Screenshot */
-  .ghee-services-bar-{{ section.id }} {
+  .zen-services-bar-{{ section.id }} {
     background-color: {{ section.settings.card_bg | default: '#ffffff' }};
     border-radius: {{ section.settings.card_radius | default: 16 }}px;
     box-shadow: {{ section.settings.card_shadow | default: '0 4px 20px rgba(0, 0, 0, 0.05)' }};
@@ -26,7 +26,7 @@
   }
 
   /* Grid Layout for Desktop & Tablet */
-  .ghee-services-grid-{{ section.id }} {
+  .zen-services-grid-{{ section.id }} {
     display: grid;
     grid-template-columns: repeat({{ section.settings.columns_desktop | default: 6 }}, 1fr);
     gap: {{ section.settings.grid_gap | default: 20 }}px;
@@ -35,7 +35,7 @@
   }
 
   @media (max-width: 1199px) {
-    .ghee-services-grid-{{ section.id }} {
+    .zen-services-grid-{{ section.id }} {
       grid-template-columns: repeat({{ section.settings.columns_tablet | default: 3 }}, 1fr);
       gap: 16px;
     }
@@ -43,10 +43,10 @@
 
   @media (max-width: 767px) {
     {% if section.settings.enable_carousel_mobile %}
-      .ghee-services-grid-{{ section.id }}.slick-initialized {
+      .zen-services-grid-{{ section.id }}.slick-initialized {
         display: block;
       }
-      .ghee-services-grid-{{ section.id }} {
+      .zen-services-grid-{{ section.id }} {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -54,13 +54,13 @@
         padding-bottom: 10px;
         -webkit-overflow-scrolling: touch;
       }
-      .ghee-services-item-{{ section.id }} {
+      .zen-services-item-{{ section.id }} {
         flex: 0 0 calc(50% - 8px);
         min-width: 160px;
         scroll-snap-align: start;
       }
     {% else %}
-      .ghee-services-grid-{{ section.id }} {
+      .zen-services-grid-{{ section.id }} {
         grid-template-columns: repeat({{ section.settings.columns_mobile | default: 2 }}, 1fr);
         gap: 12px;
       }
@@ -68,7 +68,7 @@
   }
 
   /* Single Service Item Row matching Screenshot */
-  .ghee-services-item-{{ section.id }} {
+  .zen-services-item-{{ section.id }} {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -78,12 +78,12 @@
     transition: transform 0.25s ease;
   }
 
-  .ghee-services-item-{{ section.id }}:hover {
+  .zen-services-item-{{ section.id }}:hover {
     transform: translateY(-2px);
   }
 
   /* Icon Container */
-  .ghee-service-icon-wrap-{{ section.id }} {
+  .zen-service-icon-wrap-{{ section.id }} {
     width: {{ section.settings.size | default: 42 }}px;
     height: {{ section.settings.size | default: 42 }}px;
     min-width: {{ section.settings.size | default: 42 }}px;
@@ -94,7 +94,7 @@
     flex-shrink: 0;
   }
 
-  .ghee-service-icon-wrap-{{ section.id }} svg {
+  .zen-service-icon-wrap-{{ section.id }} svg {
     width: 100%;
     height: 100%;
     stroke: currentColor;
@@ -103,21 +103,21 @@
     object-fit: contain;
   }
 
-  .ghee-service-icon-img-{{ section.id }} {
+  .zen-service-icon-img-{{ section.id }} {
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
 
   /* Text Content Body */
-  .ghee-service-text-wrap-{{ section.id }} {
+  .zen-service-text-wrap-{{ section.id }} {
     display: flex;
     flex-direction: column;
     justify-content: center;
     line-height: 1.25;
   }
 
-  .ghee-service-title-{{ section.id }} {
+  .zen-service-title-{{ section.id }} {
     font-size: {{ section.settings.title_font_size | default: 14 }}px;
     font-weight: 700;
     color: {{ section.settings.titlecolor | default: '#111111' }};
@@ -126,7 +126,7 @@
     font-family: inherit;
   }
 
-  .ghee-service-desc-{{ section.id }} {
+  .zen-service-desc-{{ section.id }} {
     font-size: {{ section.settings.sub_font_size | default: 12 }}px;
     font-weight: 500;
     color: {{ section.settings.subcolor | default: '#555555' }};
@@ -135,22 +135,22 @@
   }
 
   @media (max-width: 575px) {
-    .ghee-services-bar-{{ section.id }} {
+    .zen-services-bar-{{ section.id }} {
       padding: 14px 16px;
       border-radius: 12px;
     }
 
-    .ghee-service-icon-wrap-{{ section.id }} {
+    .zen-service-icon-wrap-{{ section.id }} {
       width: calc({{ section.settings.size | default: 42 }}px * 0.85);
       height: calc({{ section.settings.size | default: 42 }}px * 0.85);
       min-width: calc({{ section.settings.size | default: 42 }}px * 0.85);
     }
 
-    .ghee-service-title-{{ section.id }} {
+    .zen-service-title-{{ section.id }} {
       font-size: calc({{ section.settings.title_font_size | default: 14 }}px * 0.95);
     }
 
-    .ghee-service-desc-{{ section.id }} {
+    .zen-service-desc-{{ section.id }} {
       font-size: calc({{ section.settings.sub_font_size | default: 12 }}px * 0.9);
     }
   }
@@ -167,8 +167,8 @@
     
     {%- render 'section-heading' -%}
 
-    <div class="ghee-services-bar-{{ section.id }}">
-      <div class="ghee-services-grid-{{ section.id }} services-slider"
+    <div class="zen-services-bar-{{ section.id }}">
+      <div class="zen-services-grid-{{ section.id }} services-slider"
            id="service-list-{{ section.id }}"
            data-rows="1"
            data-slidesToShow="{{ section.settings.columns_desktop | default: 6 }}"
@@ -183,15 +183,15 @@
            {% endif %}>
 
         {%- for block in section.blocks -%}
-          <div class="ghee-services-item-wrapper" {{ block.shopify_attributes }}>
-            <div class="ghee-services-item-{{ section.id }}">
+          <div class="zen-services-item-wrapper" {{ block.shopify_attributes }}>
+            <div class="zen-services-item-{{ section.id }}">
               
               <!-- Icon Container (Supports Image Upload or SVG Code) -->
-              <div class="ghee-service-icon-wrap-{{ section.id }}">
+              <div class="zen-service-icon-wrap-{{ section.id }}">
                 {%- if block.settings.icon_image != blank -%}
                   <img src="{{ block.settings.icon_image | image_url: width: 120 }}"
                        alt="{{ block.settings.title | escape }}"
-                       class="ghee-service-icon-img-{{ section.id }}"
+                       class="zen-service-icon-img-{{ section.id }}"
                        loading="lazy">
                 {%- elsif block.settings.icon_svg != blank -%}
                   {{ block.settings.icon_svg }}
@@ -206,15 +206,15 @@
               </div>
 
               <!-- Text Content (Title & Subtitle) -->
-              <div class="ghee-service-text-wrap-{{ section.id }}">
+              <div class="zen-service-text-wrap-{{ section.id }}">
                 {%- if block.settings.title != blank -%}
-                  <h4 class="ghee-service-title-{{ section.id }}" style="color: {{ section.settings.titlecolor | default: '#111111' }};">
+                  <h4 class="zen-service-title-{{ section.id }}" style="color: {{ section.settings.titlecolor | default: '#111111' }};">
                     {{ block.settings.title }}
                   </h4>
                 {%- endif -%}
                 
                 {%- if block.settings.description != blank or block.settings.subtitle != blank -%}
-                  <p class="ghee-service-desc-{{ section.id }}" style="color: {{ section.settings.subcolor | default: '#555555' }};">
+                  <p class="zen-service-desc-{{ section.id }}" style="color: {{ section.settings.subcolor | default: '#555555' }};">
                     {{ block.settings.subtitle | default: block.settings.description }}
                   </p>
                 {%- endif -%}
@@ -510,13 +510,13 @@
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "100% Pure"
+          "default": "100% Discreet"
         },
         {
           "type": "text",
           "id": "subtitle",
           "label": "Subtitle",
-          "default": "A2 Ghee"
+          "default": "Plain Packaging"
         },
         {
           "type": "textarea",
@@ -533,37 +533,37 @@
   ],
   "presets": [
     {
-      "name": "Services Bar (Ghee Pure)",
+      "name": "Luxury Services Bar (Discreet & Intimate)",
       "category": "Text",
       "blocks": [
         {
           "type": "service",
           "settings": {
-            "title": "100% Pure",
-            "subtitle": "A2 Ghee",
-            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2z\"/></svg>"
+            "title": "100% Discreet",
+            "subtitle": "Plain Packaging",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
           }
         },
         {
           "type": "service",
           "settings": {
-            "title": "Farm Fresh",
-            "subtitle": "Milk",
-            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 13h18M5 10h14M7 7h10M9 4h6\"/></svg>"
+            "title": "Body-Safe",
+            "subtitle": "Medical Silicone",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>"
           }
         },
         {
           "type": "service",
           "settings": {
-            "title": "No Chemicals",
-            "subtitle": "No Preservatives",
-            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M9 3v4.5L4 17.5A2 2 0 005.8 20h12.4a2 2 0 001.8-2.5L15 7.5V3H9z\"/></svg>"
+            "title": "Pan-India",
+            "subtitle": "Cash on Delivery",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>"
           }
         },
         {
           "type": "service",
           "settings": {
-            "title": "Free",
+            "title": "Free Express",
             "subtitle": "Shipping",
             "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/></svg>"
           }
@@ -571,17 +571,17 @@
         {
           "type": "service",
           "settings": {
-            "title": "Easy",
-            "subtitle": "Returns",
-            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z\"/></svg>"
+            "title": "1-Year Warranty",
+            "subtitle": "100% Authentic",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>"
           }
         },
         {
           "type": "service",
           "settings": {
-            "title": "Premium",
-            "subtitle": "Quality",
-            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>"
+            "title": "Whisper Quiet",
+            "subtitle": "Under 40 dB",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M11 5L6 9H2v6h4l5 4V5z\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg>"
           }
         }
       ]

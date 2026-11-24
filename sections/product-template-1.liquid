@@ -553,7 +553,7 @@
                   {%- endif -%}
                 <!-- Custom Image 1 Style Quantity Stepper + Add To Cart + Buy It Now Buttons -->
                 <style>
-                  .ghee-qty-atc-row-{{ block.id }} {
+                  .zen-qty-atc-row-{{ block.id }} {
                     display: flex;
                     align-items: center;
                     gap: 14px;
@@ -561,7 +561,7 @@
                     width: 100%;
                   }
 
-                  .ghee-qty-pill-{{ block.id }} {
+                  .zen-qty-pill-{{ block.id }} {
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -575,7 +575,7 @@
                     overflow: hidden;
                   }
 
-                  .ghee-qty-btn-{{ block.id }} {
+                  .zen-qty-btn-{{ block.id }} {
                     background: none;
                     border: none;
                     color: {{ block.settings.qty_text_color | default: '#ffffff' }};
@@ -591,7 +591,7 @@
                     padding: 0;
                   }
 
-                  .ghee-qty-input-{{ block.id }} {
+                  .zen-qty-input-{{ block.id }} {
                     width: 48px;
                     height: 38px;
                     background-color: #1A1A24 !important;
@@ -606,13 +606,13 @@
                     -moz-appearance: textfield;
                   }
 
-                  .ghee-qty-input-{{ block.id }}::-webkit-outer-spin-button,
-                  .ghee-qty-input-{{ block.id }}::-webkit-inner-spin-button {
+                  .zen-qty-input-{{ block.id }}::-webkit-outer-spin-button,
+                  .zen-qty-input-{{ block.id }}::-webkit-inner-spin-button {
                     -webkit-appearance: none;
                     margin: 0;
                   }
 
-                  .ghee-atc-btn-{{ block.id }} {
+                  .zen-atc-btn-{{ block.id }} {
                     flex: 1;
                     height: 48px;
                     border-radius: 40px !important;
@@ -630,19 +630,19 @@
                     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
                   }
 
-                  .ghee-atc-btn-{{ block.id }}:hover {
+                  .zen-atc-btn-{{ block.id }}:hover {
                     background-color: #FF2D96 !important;
                     color: #FFFFFF !important;
                     transform: translateY(-1px);
                   }
 
-                  .ghee-buynow-wrap-{{ block.id }} {
+                  .zen-buynow-wrap-{{ block.id }} {
                     width: 100%;
                     margin-top: 4px;
                   }
 
-                  .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button--unbranded,
-                  .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button {
+                  .zen-buynow-wrap-{{ block.id }} .shopify-payment-button__button--unbranded,
+                  .zen-buynow-wrap-{{ block.id }} .shopify-payment-button__button {
                     border-radius: 40px !important;
                     background: linear-gradient(135deg, #FF2D96 0%, #D81B60 100%) !important;
                     color: {{ block.settings.buynow_text_color | default: '#ffffff' }} !important;
@@ -656,20 +656,20 @@
                   }
 
                   @media (max-width: 575px) {
-                    .ghee-qty-atc-row-{{ block.id }} {
+                    .zen-qty-atc-row-{{ block.id }} {
                       gap: 10px;
                     }
-                    .ghee-qty-pill-{{ block.id }} {
+                    .zen-qty-pill-{{ block.id }} {
                       width: 115px;
                       min-width: 115px;
                       height: 44px;
                     }
-                    .ghee-atc-btn-{{ block.id }} {
+                    .zen-atc-btn-{{ block.id }} {
                       height: 44px;
                       font-size: 14.5px !important;
                     }
-                    .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button--unbranded,
-                    .ghee-buynow-wrap-{{ block.id }} .shopify-payment-button__button {
+                    .zen-buynow-wrap-{{ block.id }} .shopify-payment-button__button--unbranded,
+                    .zen-buynow-wrap-{{ block.id }} .shopify-payment-button__button {
                       height: 46px !important;
                       font-size: 15px !important;
                     }
@@ -678,17 +678,17 @@
 
                 <div class="product-form__quantity-submit pt-1 flex-column">
                   <!-- Row 1: Quantity Stepper Pill + Add To Cart Pill Button -->
-                  <div class="ghee-qty-atc-row-{{ block.id }}">
-                    <div class="ghee-qty-pill-{{ block.id }}">
-                      <button type="button" class="ghee-qty-btn-{{ block.id }}" id="GheeQtyMinus-{{ block.id }}">-</button>
-                      <input type="number" id="Quantity" name="quantity" value="1" min="1" class="ghee-qty-input-{{ block.id }}">
-                      <button type="button" class="ghee-qty-btn-{{ block.id }}" id="GheeQtyPlus-{{ block.id }}">+</button>
+                  <div class="zen-qty-atc-row-{{ block.id }}">
+                    <div class="zen-qty-pill-{{ block.id }}">
+                      <button type="button" class="zen-qty-btn-{{ block.id }}" id="ZenQtyMinus-{{ block.id }}">-</button>
+                      <input type="number" id="Quantity" name="quantity" value="1" min="1" class="zen-qty-input-{{ block.id }}">
+                      <button type="button" class="zen-qty-btn-{{ block.id }}" id="ZenQtyPlus-{{ block.id }}">+</button>
                     </div>
 
                     <button type="submit"
                             name="add"
                             id="AddToCart-{{ section.id }}"
-                            class="ghee-atc-btn-{{ block.id }} {% unless current_variant.available %} btn--sold-out{% endunless %}"
+                            class="zen-atc-btn-{{ block.id }} {% unless current_variant.available %} btn--sold-out{% endunless %}"
                             {% unless current_variant.available %}disabled="disabled"{% endunless %}>
                       <div class="product-card__loading spinner-border" role="status"></div>
                       <span id="AddToCartText-{{ section.id }}">
@@ -703,7 +703,7 @@
 
                   <!-- Row 2: Buy It Now Full Width Pill Button -->
                   {% if block.settings.enable_payment_button %}
-                    <div class="ghee-buynow-wrap-{{ block.id }}">
+                    <div class="zen-buynow-wrap-{{ block.id }}">
                       {%- if settings.enable_term -%}
                         <buy-now class="checkbox w-100 buy-now" name="checkout">
                           <div class="d-flex w-100 flex-column">
@@ -746,9 +746,9 @@
                 <script>
                   (function() {
                     function initQtyStepper() {
-                      var minusBtn = document.getElementById('GheeQtyMinus-{{ block.id }}');
-                      var plusBtn = document.getElementById('GheeQtyPlus-{{ block.id }}');
-                      var qtyInput = document.querySelector('.ghee-qty-input-{{ block.id }}');
+                      var minusBtn = document.getElementById('ZenQtyMinus-{{ block.id }}');
+                      var plusBtn = document.getElementById('ZenQtyPlus-{{ block.id }}');
+                      var qtyInput = document.querySelector('.zen-qty-input-{{ block.id }}');
                       if (minusBtn && plusBtn && qtyInput) {
                         minusBtn.onclick = function(e) {
                           e.preventDefault();
@@ -958,21 +958,21 @@
                     page_shipping: block.settings.page_shipping %}
                 </div>
             {%- when 'delivery_timeline' -%}
-              <div class="product-block ghee-delivery-timeline-{{ block.id }}" {{ block.shopify_attributes }}>
+              <div class="product-block zen-delivery-timeline-{{ block.id }}" {{ block.shopify_attributes }}>
                 <style>
-                  .ghee-delivery-timeline-{{ block.id }} {
+                  .zen-delivery-timeline-{{ block.id }} {
                     margin: 16px 0;
                     padding: 6px 0;
                     width: 100%;
                   }
-                  .ghee-dt-track-wrapper {
+                  .zen-dt-track-wrapper {
                     position: relative;
                     display: flex;
                     justify-content: space-between;
                     align-items: flex-start;
                     width: 100%;
                   }
-                  .ghee-dt-line {
+                  .zen-dt-line {
                     position: absolute;
                     top: 18px;
                     left: 15%;
@@ -982,7 +982,7 @@
                     z-index: 1;
                     border-radius: 2px;
                   }
-                  .ghee-dt-node {
+                  .zen-dt-node {
                     position: relative;
                     z-index: 2;
                     display: flex;
@@ -991,7 +991,7 @@
                     width: 30%;
                     text-align: center;
                   }
-                  .ghee-dt-circle {
+                  .zen-dt-circle {
                     width: 36px;
                     height: 36px;
                     border-radius: 50%;
@@ -1003,90 +1003,90 @@
                     box-shadow: 0 3px 8px rgba(255, 45, 150, 0.25);
                     margin-bottom: 8px;
                   }
-                  .ghee-dt-circle svg {
+                  .zen-dt-circle svg {
                     width: 20px;
                     height: 20px;
                     fill: currentColor;
                   }
-                  .ghee-dt-date {
+                  .zen-dt-date {
                     font-size: 14px;
                     font-weight: 700;
                     color: {{ block.settings.timeline_color | default: '#FF2D96' }};
                     margin-bottom: 3px;
                     line-height: 1.2;
                   }
-                  .ghee-dt-title {
+                  .zen-dt-title {
                     font-size: 11.5px;
                     font-weight: 500;
                     color: #666666;
                     line-height: 1.3;
                   }
                   @media (max-width: 575px) {
-                    .ghee-dt-circle {
+                    .zen-dt-circle {
                       width: 36px;
                       height: 36px;
                       margin-bottom: 8px;
                     }
-                    .ghee-dt-circle svg {
+                    .zen-dt-circle svg {
                       width: 18px;
                       height: 18px;
                     }
-                    .ghee-dt-line {
+                    .zen-dt-line {
                       top: 18px;
                     }
-                    .ghee-dt-date {
+                    .zen-dt-date {
                       font-size: 12.5px;
                     }
-                    .ghee-dt-title {
+                    .zen-dt-title {
                       font-size: 10.5px;
                     }
                   }
                 </style>
-                <div class="ghee-dt-track-wrapper">
-                  <div class="ghee-dt-line"></div>
+                <div class="zen-dt-track-wrapper">
+                  <div class="zen-dt-line"></div>
                   
                   <!-- Node 1 -->
-                  <div class="ghee-dt-node">
-                    <div class="ghee-dt-circle">
+                  <div class="zen-dt-node">
+                    <div class="zen-dt-circle">
                       <svg viewBox="0 0 64 64">
                         <circle cx="20" cy="54" r="4" fill="currentColor"/>
                         <circle cx="48" cy="54" r="4" fill="currentColor"/>
                         <path d="M6 10h8l8 32h28l8-24H20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                       </svg>
                     </div>
-                    <div class="ghee-dt-date" id="GheeDate1-{{ block.id }}">-</div>
-                    <div class="ghee-dt-title">{{ block.settings.step1_title | default: 'Order Placed' }}</div>
+                    <div class="zen-dt-date" id="ZenDate1-{{ block.id }}">-</div>
+                    <div class="zen-dt-title">{{ block.settings.step1_title | default: 'Order Placed' }}</div>
                   </div>
 
                   <!-- Node 2 -->
-                  <div class="ghee-dt-node">
-                    <div class="ghee-dt-circle">
+                  <div class="zen-dt-node">
+                    <div class="zen-dt-circle">
                       <svg viewBox="0 0 64 64">
                         <path d="M16.5 43.22H6.88V16.5h33.14v26.72H23.94M45.42 43.22h-5.4V30.4h17.1v12.82h-4.23M57.12 30.4l-6.41-8.56H40.02" stroke="currentColor" stroke-width="4" fill="none"/>
                         <circle cx="20.24" cy="43.76" r="3.74" stroke="currentColor" stroke-width="4" fill="none"/>
                         <path d="M45.42 43.23a3.82 3.82 0 1 1 0 .37v-.37" stroke="currentColor" stroke-width="4" fill="none"/>
                       </svg>
                     </div>
-                    <div class="ghee-dt-date" id="GheeDate2-{{ block.id }}">-</div>
-                    <div class="ghee-dt-title">{{ block.settings.step2_title | default: 'Order Shipped' }}</div>
+                    <div class="zen-dt-date" id="ZenDate2-{{ block.id }}">-</div>
+                    <div class="zen-dt-title">{{ block.settings.step2_title | default: 'Order Shipped' }}</div>
                   </div>
 
                   <!-- Node 3 -->
-                  <div class="ghee-dt-node">
-                    <div class="ghee-dt-circle">
+                  <div class="zen-dt-node">
+                    <div class="zen-dt-circle">
                       <svg viewBox="0 0 64 64">
                         <path d="M32 54.52L10 41.95v-19.9L32 9.48l22 12.57v19.9L32 54.52z" stroke="currentColor" stroke-width="4" fill="none"/>
                         <path d="M32 54.52v-19.9l22-12.57M32 34.62L10 22.05" stroke="currentColor" stroke-width="4" fill="none"/>
                       </svg>
                     </div>
-                    <div class="ghee-dt-date" id="GheeDate3-{{ block.id }}">-</div>
-                    <div class="ghee-dt-title">{{ block.settings.step3_title | default: 'Estimated Delivery' }}</div>
+                    <div class="zen-dt-date" id="ZenDate3-{{ block.id }}">-</div>
+                    <div class="zen-dt-title">{{ block.settings.step3_title | default: 'Estimated Delivery' }}</div>
                   </div>
                 </div>
 
                 <script>
                   (function() {
-                    function formatGheeDate(date) {
+                    function formatZenDate(date) {
                       var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
                       var day = date.getDate();
                       var month = months[date.getMonth()];
@@ -1097,9 +1097,9 @@
                       return month + " " + day + suffix;
                     }
 
-                    function initGheeTimeline() {
+                    function initZenTimeline() {
                       var today = new Date();
-                      var step1Str = formatGheeDate(today);
+                      var step1Str = formatZenDate(today);
 
                       var tomorrow = new Date();
                       tomorrow.setDate(today.getDate() + 1);
@@ -1118,7 +1118,7 @@
                         else if (day2 === 3 || day2 === 23) s2 = "rd";
                         step2Str = mName + " " + day1 + s1 + "-" + day2 + s2;
                       } else {
-                        step2Str = formatGheeDate(today) + "-" + formatGheeDate(tomorrow);
+                        step2Str = formatZenDate(today) + "-" + formatZenDate(tomorrow);
                       }
 
                       var delMin = new Date();
@@ -1140,21 +1140,21 @@
                         else if (dayMax === 3 || dayMax === 23) sMax = "rd";
                         step3Str = mDel + " " + dayMin + sMin + "-" + dayMax + sMax;
                       } else {
-                        step3Str = formatGheeDate(delMin) + "-" + formatGheeDate(delMax);
+                        step3Str = formatZenDate(delMin) + "-" + formatZenDate(delMax);
                       }
 
-                      var el1 = document.getElementById("GheeDate1-{{ block.id }}");
-                      var el2 = document.getElementById("GheeDate2-{{ block.id }}");
-                      var el3 = document.getElementById("GheeDate3-{{ block.id }}");
+                      var el1 = document.getElementById("ZenDate1-{{ block.id }}");
+                      var el2 = document.getElementById("ZenDate2-{{ block.id }}");
+                      var el3 = document.getElementById("ZenDate3-{{ block.id }}");
                       if (el1) el1.innerText = step1Str;
                       if (el2) el2.innerText = step2Str;
                       if (el3) el3.innerText = step3Str;
                     }
 
                     if (document.readyState === 'loading') {
-                      document.addEventListener('DOMContentLoaded', initGheeTimeline);
+                      document.addEventListener('DOMContentLoaded', initZenTimeline);
                     } else {
-                      initGheeTimeline();
+                      initZenTimeline();
                     }
                   })();
                 </script>
