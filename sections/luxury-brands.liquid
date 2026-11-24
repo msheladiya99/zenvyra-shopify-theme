@@ -1,98 +1,305 @@
 <!-- sections/luxury-brands.liquid -->
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
-<section class="lh-brands-section" id="Brands-{{ section.id }}" {{ section.shopify_attributes }}>
+{%- liquid
+  assign enable_marquee = section.settings.enable_marquee
+  if enable_marquee == nil
+    assign enable_marquee = true
+  endif
+  assign marquee_speed = section.settings.marquee_speed | default: 24
+  assign pause_hover = section.settings.pause_on_hover
+  if pause_hover == nil
+    assign pause_hover = true
+  endif
+  assign logo_h = section.settings.logo_height | default: 36
+  assign logo_opacity = section.settings.logo_opacity | default: 70 | divided_by: 100.0
+  assign bg_color = section.settings.bg_color | default: '#0c0d12'
+-%}
+
+<section 
+  class="lh-brands-section" 
+  id="Brands-{{ section.id }}" 
+  style="--lh-brand-bg: {{ bg_color }}; --lh-brand-logo-height: {{ logo_h }}px; --lh-brand-opacity: {{ logo_opacity }}; --lh-brand-speed: {{ marquee_speed }}s;"
+  {{ section.shopify_attributes }}
+>
   <div class="lh-container">
-    <h2 class="lh-brands-title">{{ section.settings.heading | default: 'BRANDS THAT WE CARRY' }}</h2>
-    <div class="lh-brands-slider-wrap">
-      <div class="lh-brands-row">
-        <div class="lh-brand-item"><span class="lh-brand-text">blush</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">GALAKU</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">SVAKOM</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">leten</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">Satisfyer</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">LELO</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">FLESHLIGHT</span></div>
-        <div class="lh-brand-item"><span class="lh-brand-text">TENGA</span></div>
+    {% if section.settings.heading != blank %}
+      <h2 class="lh-brands-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="lh-brands-subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <div class="lh-brands-outer-wrap">
+    {%- capture brand_items_html -%}
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {%- liquid
+            assign brand_url = block.settings.link
+            if block.settings.collection != blank
+              assign col = collections[block.settings.collection]
+              if col != empty
+                assign brand_url = col.url
+              endif
+            endif
+            assign brand_name = block.settings.brand_name
+            if brand_name == blank
+              assign brand_name = 'Brand'
+            endif
+            assign has_image = false
+            if block.settings.image != blank and block.settings.image.src != blank
+              assign has_image = true
+            endif
+          -%}
+          {% if brand_url != blank %}
+            <a 
+              href="{{ brand_url }}" 
+              class="lh-brand-item" 
+              {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
+              aria-label="{{ brand_name | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              {% if has_image %}
+                <img 
+                  src="{{ block.settings.image | image_url: height: 120 }}" 
+                  alt="{{ brand_name | escape }}" 
+                  height="{{ logo_h }}" 
+                  loading="lazy" 
+                  class="lh-brand-img"
+                >
+              {% else %}
+                <span class="lh-brand-text">{{ brand_name }}</span>
+              {% endif %}
+            </a>
+          {% else %}
+            <div class="lh-brand-item" {{ block.shopify_attributes }}>
+              {% if has_image %}
+                <img 
+                  src="{{ block.settings.image | image_url: height: 120 }}" 
+                  alt="{{ brand_name | escape }}" 
+                  height="{{ logo_h }}" 
+                  loading="lazy" 
+                  class="lh-brand-img"
+                >
+              {% else %}
+                <span class="lh-brand-text">{{ brand_name }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <!-- Default Curated 8 Adult Luxury Brands -->
+        {% assign default_brands = "blush,GALAKU,SVAKOM,leten,Satisfyer,LELO,FLESHLIGHT,TENGA" | split: "," %}
+        {% for b_name in default_brands %}
+          <div class="lh-brand-item">
+            <span class="lh-brand-text">{{ b_name }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {%- endcapture -%}
+
+    {% if enable_marquee %}
+      <!-- Infinite Continuous Marquee Scroller -->
+      <div class="lh-brands-marquee-viewport{% if pause_hover %} lh-marquee-hover-pause{% endif %}">
+        <div class="lh-brands-marquee-track">
+          <div class="lh-brands-track-group">
+            {{ brand_items_html }}
+          </div>
+          <div class="lh-brands-track-group" aria-hidden="true">
+            {{ brand_items_html }}
+          </div>
+          <div class="lh-brands-track-group" aria-hidden="true">
+            {{ brand_items_html }}
+          </div>
+          <div class="lh-brands-track-group" aria-hidden="true">
+            {{ brand_items_html }}
+          </div>
+        </div>
       </div>
-    </div>
+    {% else %}
+      <!-- Static Centered Grid / Row -->
+      <div class="lh-brands-static-row">
+        {{ brand_items_html }}
+      </div>
+    {% endif %}
   </div>
 </section>
 
 <style>
   .lh-brands-section {
-    background-color: #121218;
-    padding: 32px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--lh-brand-bg, #0c0d12);
+    padding: 36px 0 40px 0;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
   }
   .lh-brands-title {
     color: #FFFFFF;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 800;
     text-align: center;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin: 0 0 24px 0;
-  }
-  .lh-brands-slider-wrap {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding: 6px 0;
-  }
-  .lh-brands-slider-wrap::-webkit-scrollbar {
-    display: none;
-  }
-  .lh-brands-row {
+    margin: 0 0 6px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 38px;
-    min-width: max-content;
-    margin: 0 auto;
+    gap: 12px;
   }
+  .lh-brands-title::before,
+  .lh-brands-title::after {
+    content: "";
+    height: 1px;
+    width: 35px;
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 150, 0.5));
+  }
+  .lh-brands-title::after {
+    background: linear-gradient(90deg, rgba(255, 45, 150, 0.5), transparent);
+  }
+  .lh-brands-subheading {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 22px 0;
+  }
+
+  /* Outer Marquee Container with Luxury Edge Gradient Mask */
+  .lh-brands-outer-wrap {
+    width: 100%;
+    position: relative;
+  }
+  .lh-brands-marquee-viewport {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+
+  .lh-brands-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: lhBrandsMarqueeLoop var(--lh-brand-speed, 24s) linear infinite;
+  }
+
+  .lh-marquee-hover-pause:hover .lh-brands-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .lh-brands-track-group {
+    display: flex;
+    align-items: center;
+    gap: 52px;
+    padding-right: 52px;
+    flex-shrink: 0;
+  }
+
+  /* Marquee Keyframes: seamless 4-group infinite translation */
+  @keyframes lhBrandsMarqueeLoop {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-25%);
+    }
+  }
+
+  /* Static Grid Row */
+  .lh-brands-static-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  /* Individual Brand Item */
   .lh-brand-item {
-    opacity: 0.6;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: var(--lh-brand-opacity, 0.7);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
     cursor: pointer;
+    text-decoration: none !important;
+    flex-shrink: 0;
+    padding: 6px 12px;
   }
+
   .lh-brand-item:hover {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1.12);
   }
+
+  /* Brand Image Type */
+  .lh-brand-img {
+    height: var(--lh-brand-logo-height, 36px);
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    filter: brightness(0.9) contrast(1.1);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .lh-brand-item:hover .lh-brand-img {
+    filter: brightness(1.2) drop-shadow(0 0 12px rgba(255, 45, 150, 0.6));
+  }
+
+  /* Brand Text Type */
   .lh-brand-text {
     color: #E2E2EC;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     font-family: var(--g-font-1), serif;
+    white-space: nowrap;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+    text-transform: uppercase;
   }
+
+  .lh-brand-item:hover .lh-brand-text {
+    color: #FF2D96;
+    text-shadow: 0 0 14px rgba(255, 45, 150, 0.7);
+  }
+
   @media (max-width: 991px) {
-    .lh-brands-row {
-      justify-content: flex-start;
-      padding: 0 16px;
-      gap: 26px;
+    .lh-brands-track-group {
+      gap: 36px;
+      padding-right: 36px;
     }
     .lh-brand-text {
-      font-size: 18px;
+      font-size: 17px;
+    }
+    .lh-brand-img {
+      height: calc(var(--lh-brand-logo-height, 36px) * 0.85);
     }
   }
+
   @media (max-width: 767px) {
     .lh-brands-section {
-      padding: 24px 0;
+      padding: 24px 0 28px 0;
     }
     .lh-brands-title {
-      font-size: 16px;
-      letter-spacing: 0.08em;
-      margin-bottom: 18px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
     }
-    .lh-brands-row {
-      gap: 22px;
-      padding: 0 14px;
+    .lh-brands-subheading {
+      font-size: 9.5px;
+      margin-bottom: 16px;
+    }
+    .lh-brands-track-group {
+      gap: 26px;
+      padding-right: 26px;
     }
     .lh-brand-text {
-      font-size: 16px;
+      font-size: 15px;
     }
   }
 </style>
@@ -107,11 +314,123 @@
       "id": "heading",
       "label": "Heading",
       "default": "BRANDS THAT WE CARRY"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading (Optional)",
+      "default": "WORLD'S LEADING ADULT NOVELTY BRANDS"
+    },
+    {
+      "type": "header",
+      "content": "Marquee Scrolling Animation"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_marquee",
+      "label": "Enable Auto-Scrolling (Marquee)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "Scrolling Speed",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 24,
+      "info": "Lower value = faster scrolling, higher value = slower scrolling"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Appearance & Sizing"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Brand Logo Max Height",
+      "min": 20,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "logo_opacity",
+      "label": "Default Logo Opacity",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#0c0d12"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand Logo / Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Brand Logo Image (PNG / SVG / WebP)",
+          "info": "Upload brand logo. Transparent background recommended."
+        },
+        {
+          "type": "text",
+          "id": "brand_name",
+          "label": "Brand Name",
+          "default": "Brand Name",
+          "info": "Displays as styled text if no image is uploaded, or as image alt text."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection (Optional)",
+          "info": "Links this brand directly to a collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Or Custom URL Link (Optional)",
+          "info": "Used if no collection is selected"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Brands That We Carry"
+      "name": "Brands That We Carry",
+      "blocks": [
+        { "type": "brand", "settings": { "brand_name": "blush" } },
+        { "type": "brand", "settings": { "brand_name": "GALAKU" } },
+        { "type": "brand", "settings": { "brand_name": "SVAKOM" } },
+        { "type": "brand", "settings": { "brand_name": "leten" } },
+        { "type": "brand", "settings": { "brand_name": "Satisfyer" } },
+        { "type": "brand", "settings": { "brand_name": "LELO" } },
+        { "type": "brand", "settings": { "brand_name": "FLESHLIGHT" } },
+        { "type": "brand", "settings": { "brand_name": "TENGA" } }
+      ]
     }
   ]
 }

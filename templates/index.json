@@ -123,8 +123,74 @@
     },
     "luxury_brands": {
       "type": "luxury-brands",
+      "blocks": {
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "blush"
+          }
+        },
+        "brand_2": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "GALAKU"
+          }
+        },
+        "brand_3": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "SVAKOM"
+          }
+        },
+        "brand_4": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "leten"
+          }
+        },
+        "brand_5": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "Satisfyer"
+          }
+        },
+        "brand_6": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "LELO"
+          }
+        },
+        "brand_7": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "FLESHLIGHT"
+          }
+        },
+        "brand_8": {
+          "type": "brand",
+          "settings": {
+            "brand_name": "TENGA"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6",
+        "brand_7",
+        "brand_8"
+      ],
       "settings": {
-        "heading": "BRANDS THAT WE CARRY"
+        "heading": "BRANDS THAT WE CARRY",
+        "subheading": "WORLD'S LEADING ADULT NOVELTY BRANDS",
+        "enable_marquee": true,
+        "marquee_speed": 24,
+        "pause_on_hover": true,
+        "logo_height": 36,
+        "logo_opacity": 70
       }
     },
     "luxury_women_products": {
