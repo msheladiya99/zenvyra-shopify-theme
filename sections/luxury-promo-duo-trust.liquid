@@ -3,14 +3,32 @@
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  assign b1_img = 'promo-grid-purple-retina.jpg' | asset_url
-  if section.settings.banner_1_image != blank
-    assign b1_img = section.settings.banner_1_image | image_url: width: 1000
+  assign banner_style = section.settings.banner_style | default: 'original_4k'
+
+  if banner_style == 'modern_luxury_4k'
+    assign default_b1_4k = 'promo-grid-purple-4k.jpg' | asset_url
+    assign default_b1_2k = 'promo-grid-purple-2k.jpg' | asset_url
+    assign default_b2_4k = 'promo-grid-pink-4k.jpg' | asset_url
+    assign default_b2_2k = 'promo-grid-pink-2k.jpg' | asset_url
+  else
+    assign default_b1_4k = 'promo-grid-purple-original-4k.jpg' | asset_url
+    assign default_b1_2k = 'promo-grid-purple-original-2k.jpg' | asset_url
+    assign default_b2_4k = 'promo-grid-pink-original-4k.jpg' | asset_url
+    assign default_b2_2k = 'promo-grid-pink-original-2k.jpg' | asset_url
   endif
 
-  assign b2_img = 'promo-grid-pink-retina.jpg' | asset_url
+  assign b1_img = default_b1_4k
+  assign b1_srcset = default_b1_2k | append: ' 1920w, ' | append: default_b1_4k | append: ' 3840w'
+  if section.settings.banner_1_image != blank
+    assign b1_img = section.settings.banner_1_image | image_url: width: 3840
+    assign b1_srcset = ''
+  endif
+
+  assign b2_img = default_b2_4k
+  assign b2_srcset = default_b2_2k | append: ' 1920w, ' | append: default_b2_4k | append: ' 3840w'
   if section.settings.banner_2_image != blank
-    assign b2_img = section.settings.banner_2_image | image_url: width: 1000
+    assign b2_img = section.settings.banner_2_image | image_url: width: 3840
+    assign b2_srcset = ''
   endif
 
   assign b1_link = section.settings.banner_1_link | default: '/collections/all'
@@ -39,7 +57,7 @@
   <div class="lh-container">
     
     <!-- =======================================================================
-         1. TWO SIDE-BY-SIDE PROMOTIONAL BANNERS
+         1. TWO SIDE-BY-SIDE PROMOTIONAL BANNERS (4K Ultra-Clarity)
          ======================================================================= -->
     <div class="lh-duo-banners-grid">
       
@@ -48,12 +66,18 @@
         <div class="lh-duo-img-wrap">
           <img 
             src="{{ b1_img }}" 
+            {% if b1_srcset != blank %}
+              srcset="{{ b1_srcset }}"
+            {% elsif section.settings.banner_1_image != blank %}
+              srcset="{{ section.settings.banner_1_image | image_url: width: 900 }} 900w, {{ section.settings.banner_1_image | image_url: width: 1920 }} 1920w, {{ section.settings.banner_1_image | image_url: width: 3840 }} 3840w"
+            {% endif %}
+            sizes="(max-width: 768px) 100vw, 50vw"
             alt="{{ b1_alt | escape }}" 
             class="lh-duo-img" 
             loading="lazy" 
             decoding="async" 
-            width="443" 
-            height="176"
+            width="1920" 
+            height="763"
           >
           <div class="lh-duo-sheen" aria-hidden="true"></div>
         </div>
@@ -64,12 +88,18 @@
         <div class="lh-duo-img-wrap">
           <img 
             src="{{ b2_img }}" 
+            {% if b2_srcset != blank %}
+              srcset="{{ b2_srcset }}"
+            {% elsif section.settings.banner_2_image != blank %}
+              srcset="{{ section.settings.banner_2_image | image_url: width: 900 }} 900w, {{ section.settings.banner_2_image | image_url: width: 1920 }} 1920w, {{ section.settings.banner_2_image | image_url: width: 3840 }} 3840w"
+            {% endif %}
+            sizes="(max-width: 768px) 100vw, 50vw"
             alt="{{ b2_alt | escape }}" 
             class="lh-duo-img" 
             loading="lazy" 
             decoding="async" 
-            width="443" 
-            height="176"
+            width="1920" 
+            height="763"
           >
           <div class="lh-duo-sheen" aria-hidden="true"></div>
         </div>
@@ -441,6 +471,27 @@
   "tag": "section",
   "class": "section-promo-duo",
   "settings": [
+    {
+      "type": "header",
+      "content": "Banner Images (4K Ultra-Clarity Edition)"
+    },
+    {
+      "type": "select",
+      "id": "banner_style",
+      "label": "4K Banner Edition",
+      "options": [
+        {
+          "value": "original_4k",
+          "label": "Original Couple (4K Remaster)"
+        },
+        {
+          "value": "modern_luxury_4k",
+          "label": "Modern Luxury Studio (4K)"
+        }
+      ],
+      "default": "original_4k",
+      "info": "Choose between original couple or modern studio 4K."
+    },
     {
       "type": "header",
       "content": "Banner 1 (Left - Purple)"
