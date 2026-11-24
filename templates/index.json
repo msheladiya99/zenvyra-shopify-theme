@@ -210,6 +210,16 @@
         "heading": "TOP WOMEN PRODUCTS"
       }
     },
+    "luxury_promo_duo_trust": {
+      "type": "luxury-promo-duo-trust",
+      "settings": {
+        "show_trust_bar": true,
+        "trust_color_mode": "dark",
+        "border_radius": 6,
+        "padding_top": 35,
+        "padding_bottom": 35
+      }
+    },
     "luxury_press_buzz": {
       "type": "luxury-press-buzz",
       "settings": {
@@ -221,10 +231,6 @@
       "settings": {
         "heading": "BUY INTIMATE WELLNESS & ADULT NOVELTIES ONLINE IN INDIA - ZENVYRA"
       }
-    },
-    "luxury_trust_pillars": {
-      "type": "luxury-trust-pillars",
-      "settings": {}
     },
     "luxury_faq": {
       "type": "luxury-faq",
@@ -246,9 +252,9 @@
     "luxury_promo_banner",
     "luxury_brands",
     "luxury_women_products",
+    "luxury_promo_duo_trust",
     "luxury_press_buzz",
     "luxury_seo_text",
-    "luxury_trust_pillars",
     "luxury_faq",
     "luxury_journal"
   ]

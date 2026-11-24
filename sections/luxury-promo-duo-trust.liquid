@@ -1,0 +1,615 @@
+<!-- sections/luxury-promo-duo-trust.liquid -->
+<!-- Exact OpenCart Reference: 2 Side-by-Side Banners (Purple & Pink Collections) + 5-Column Trust Strip (Dark Theme) -->
+{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign b1_img = 'promo-grid-purple-retina.jpg' | asset_url
+  if section.settings.banner_1_image != blank
+    assign b1_img = section.settings.banner_1_image | image_url: width: 1000
+  endif
+
+  assign b2_img = 'promo-grid-pink-retina.jpg' | asset_url
+  if section.settings.banner_2_image != blank
+    assign b2_img = section.settings.banner_2_image | image_url: width: 1000
+  endif
+
+  assign b1_link = section.settings.banner_1_link | default: '/collections/all'
+  assign b2_link = section.settings.banner_2_link | default: '/collections/all'
+  assign b1_alt = section.settings.banner_1_alt | default: 'Best Choice of items COLLECTION - SHOP NOW'
+  assign b2_alt = section.settings.banner_2_alt | default: 'Luxury Novelties COLLECTION - SHOP NOW'
+
+  assign show_trust = section.settings.show_trust_bar
+  if show_trust == nil
+    assign show_trust = true
+  endif
+
+  assign trust_mode = section.settings.trust_color_mode | default: 'dark'
+
+  assign pt = section.settings.padding_top | default: 35
+  assign pb = section.settings.padding_bottom | default: 35
+  assign border_radius = section.settings.border_radius | default: 6
+-%}
+
+<section 
+  class="lh-promo-duo-section" 
+  id="PromoDuo-{{ section.id }}" 
+  style="--lh-duo-pt: {{ pt }}px; --lh-duo-pb: {{ pb }}px; --lh-duo-radius: {{ border_radius }}px;"
+  {{ section.shopify_attributes }}
+>
+  <div class="lh-container">
+    
+    <!-- =======================================================================
+         1. TWO SIDE-BY-SIDE PROMOTIONAL BANNERS
+         ======================================================================= -->
+    <div class="lh-duo-banners-grid">
+      
+      <!-- Banner 1 (Left: Purple Collection) -->
+      <a href="{{ b1_link }}" class="lh-duo-banner-card lh-duo-card-1" aria-label="{{ b1_alt }}">
+        <div class="lh-duo-img-wrap">
+          <img 
+            src="{{ b1_img }}" 
+            alt="{{ b1_alt | escape }}" 
+            class="lh-duo-img" 
+            loading="lazy" 
+            decoding="async" 
+            width="443" 
+            height="176"
+          >
+          <div class="lh-duo-sheen" aria-hidden="true"></div>
+        </div>
+      </a>
+
+      <!-- Banner 2 (Right: Pink Collection) -->
+      <a href="{{ b2_link }}" class="lh-duo-banner-card lh-duo-card-2" aria-label="{{ b2_alt }}">
+        <div class="lh-duo-img-wrap">
+          <img 
+            src="{{ b2_img }}" 
+            alt="{{ b2_alt | escape }}" 
+            class="lh-duo-img" 
+            loading="lazy" 
+            decoding="async" 
+            width="443" 
+            height="176"
+          >
+          <div class="lh-duo-sheen" aria-hidden="true"></div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- =======================================================================
+         2. FIVE-COLUMN TRUST / FEATURE STRIP (Dark Luxury Palette)
+         ======================================================================= -->
+    {% if show_trust %}
+      <div class="lh-duo-trust-strip-wrapper lh-trust-mode-{{ trust_mode }}">
+        <div class="lh-duo-trust-strip-grid">
+          
+          <!-- Item 1: 100% SETISFACTION (Smiley Face) -->
+          <div class="lh-duo-trust-item">
+            <div class="lh-duo-trust-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+            </div>
+            <div class="lh-duo-trust-content">
+              <span class="lh-duo-trust-title">{{ section.settings.item_1_title | default: '100% SETISFACTION' }}</span>
+              <span class="lh-duo-trust-sub">{{ section.settings.item_1_sub | default: 'If you are unable.' }}</span>
+            </div>
+          </div>
+
+          <!-- Item 2: SAVE 20% WHEN YOU (Cash Banknote) -->
+          <div class="lh-duo-trust-item">
+            <div class="lh-duo-trust-icon-box" aria-hidden="true">
+              <svg width="25" height="18" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="24" height="16" rx="2"></rect>
+                <circle cx="14" cy="10" r="3.5"></circle>
+                <line x1="6" y1="2" x2="6" y2="5"></line>
+                <line x1="22" y1="2" x2="22" y2="5"></line>
+                <line x1="6" y1="15" x2="6" y2="18"></line>
+                <line x1="22" y1="15" x2="22" y2="18"></line>
+              </svg>
+            </div>
+            <div class="lh-duo-trust-content">
+              <span class="lh-duo-trust-title">{{ section.settings.item_2_title | default: 'SAVE 20% WHEN YOU' }}</span>
+              <span class="lh-duo-trust-sub">{{ section.settings.item_2_sub | default: 'use Credit Card' }}</span>
+            </div>
+          </div>
+
+          <!-- Item 3: FAST FREE SHIPMENT (Cargo Boat / Delivery) -->
+          <div class="lh-duo-trust-item">
+            <div class="lh-duo-trust-icon-box" aria-hidden="true">
+              <svg width="24" height="21" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 17c1.5 1 3.5 1 5 0 1.5-1 3.5-1 5 0 1.5 1 3.5 1 5 0 1.5-1 3.5-1 5 0"></path>
+                <path d="M2 21c1.5 1 3.5 1 5 0 1.5-1 3.5-1 5 0 1.5 1 3.5 1 5 0 1.5-1 3.5-1 5 0"></path>
+                <path d="M4 14l2-8h14l2 8H4z"></path>
+                <rect x="8" y="2" width="4" height="4"></rect>
+                <rect x="14" y="2" width="4" height="4"></rect>
+              </svg>
+            </div>
+            <div class="lh-duo-trust-content">
+              <span class="lh-duo-trust-title">{{ section.settings.item_3_title | default: 'FAST FREE SHIPMENT' }}</span>
+              <span class="lh-duo-trust-sub">{{ section.settings.item_3_sub | default: 'Load any Computers.' }}</span>
+            </div>
+          </div>
+
+          <!-- Item 4: 14 DAYS MONEY BACK (Exchange Refresh Arrows) -->
+          <div class="lh-duo-trust-item">
+            <div class="lh-duo-trust-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </div>
+            <div class="lh-duo-trust-content">
+              <span class="lh-duo-trust-title">{{ section.settings.item_4_title | default: '14 DAYS MONEY BACK' }}</span>
+              <span class="lh-duo-trust-sub">{{ section.settings.item_4_sub | default: 'If you are unable.' }}</span>
+            </div>
+          </div>
+
+          <!-- Item 5: PAYMENT METHOD (Credit Card) -->
+          <div class="lh-duo-trust-item">
+            <div class="lh-duo-trust-icon-box" aria-hidden="true">
+              <svg width="24" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="22" height="14" rx="2"></rect>
+                <line x1="2" y1="8" x2="24" y2="8"></line>
+                <line x1="6" y1="13" x2="10" y2="13"></line>
+              </svg>
+            </div>
+            <div class="lh-duo-trust-content">
+              <span class="lh-duo-trust-title">{{ section.settings.item_5_title | default: 'PAYMENT METHOD' }}</span>
+              <span class="lh-duo-trust-sub">{{ section.settings.item_5_sub | default: 'Secure payment' }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  /* ==========================================================================
+     DUO BANNERS & TRUST STRIP STYLING
+     Exact reference match to OpenCart sex toys adult lingerie demo
+     ========================================================================== */
+  .lh-promo-duo-section {
+    padding-top: var(--lh-duo-pt, 35px);
+    padding-bottom: var(--lh-duo-pb, 35px);
+    width: 100%;
+    position: relative;
+    background-color: transparent;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. DUO BANNERS GRID (Side-by-side 2 Columns)
+     -------------------------------------------------------------------------- */
+  .lh-duo-banners-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .lh-duo-banner-card {
+    display: block;
+    position: relative;
+    width: 100%;
+    border-radius: var(--lh-duo-radius, 6px);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  }
+
+  .lh-duo-banner-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(216, 27, 96, 0.32), 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  .lh-duo-img-wrap {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .lh-duo-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 443 / 176;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lh-duo-banner-card:hover .lh-duo-img {
+    transform: scale(1.02);
+  }
+
+  /* Hover sheen light reflection */
+  .lh-duo-sheen {
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent 100%
+    );
+    transform: skewX(-25deg);
+    pointer-events: none;
+    transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .lh-duo-banner-card:hover .lh-duo-sheen {
+    left: 150%;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. FIVE-COLUMN TRUST / FEATURE STRIP (DARK COLOR SCHEME)
+     Matching dark luxury theme: obsidian card, subtle borders, pink icons
+     -------------------------------------------------------------------------- */
+  .lh-duo-trust-strip-wrapper {
+    width: 100% !important;
+    border-radius: var(--lh-duo-radius, 6px) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    transition: all 0.3s ease;
+  }
+
+  .lh-duo-trust-strip-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .lh-duo-trust-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 14px 10px !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.2s ease !important;
+    min-width: 0 !important;
+  }
+
+  .lh-duo-trust-icon-box {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .lh-duo-trust-content {
+    display: flex !important;
+    flex-direction: column !important;
+    line-height: 1.25 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .lh-duo-trust-strip-wrapper .lh-duo-trust-title {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.015em !important;
+    margin: 0 0 2px 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  .lh-duo-trust-strip-wrapper .lh-duo-trust-sub {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  /* --- DARK MODE (Default: Perfect seamless luxury dark match) --- */
+  .lh-trust-mode-dark {
+    background-color: #121217 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-item {
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-item:last-child {
+    border-right: none !important;
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-item:hover {
+    background-color: rgba(255, 255, 255, 0.035) !important;
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-icon-box {
+    color: #FF2D96 !important;
+    filter: drop-shadow(0 0 8px rgba(255, 45, 150, 0.35));
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-title {
+    color: #FFFFFF !important;
+  }
+
+  .lh-trust-mode-dark .lh-duo-trust-sub {
+    color: #A0A0B2 !important;
+  }
+
+  /* --- LIGHT MODE (Clean white card option) --- */
+  .lh-trust-mode-light {
+    background-color: #FFFFFF !important;
+    border: 1px solid #ECECEC !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-item {
+    border-right: 1px solid #ECECEC !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-item:last-child {
+    border-right: none !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-item:hover {
+    background-color: #FAFAFA !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-icon-box {
+    color: #D81B60 !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-title {
+    color: #111116 !important;
+  }
+
+  .lh-trust-mode-light .lh-duo-trust-sub {
+    color: #777777 !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     RESPONSIVE BREAKPOINTS
+     -------------------------------------------------------------------------- */
+  @media (max-width: 1024px) {
+    .lh-duo-trust-strip-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    .lh-duo-trust-item:nth-child(3) {
+      border-right: none !important;
+    }
+    .lh-trust-mode-dark .lh-duo-trust-item:nth-child(4),
+    .lh-trust-mode-dark .lh-duo-trust-item:nth-child(5) {
+      border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+    .lh-trust-mode-light .lh-duo-trust-item:nth-child(4),
+    .lh-trust-mode-light .lh-duo-trust-item:nth-child(5) {
+      border-top: 1px solid #ECECEC !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .lh-promo-duo-section {
+      padding-top: calc(var(--lh-duo-pt, 35px) * 0.75);
+      padding-bottom: calc(var(--lh-duo-pb, 35px) * 0.75);
+    }
+    .lh-duo-banners-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .lh-duo-trust-strip-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .lh-trust-mode-dark .lh-duo-trust-item {
+      border-right: none !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      padding: 12px 14px !important;
+    }
+    .lh-trust-mode-light .lh-duo-trust-item {
+      border-right: none !important;
+      border-bottom: 1px solid #ECECEC !important;
+      padding: 12px 14px !important;
+    }
+    .lh-duo-trust-item:last-child {
+      border-bottom: none !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Duo Banners & Trust Strip",
+  "tag": "section",
+  "class": "section-promo-duo",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner 1 (Left - Purple)"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_1_image",
+      "label": "Banner 1 Image",
+      "info": "Defaults to the Purple Best Choice Collection banner."
+    },
+    {
+      "type": "url",
+      "id": "banner_1_link",
+      "label": "Banner 1 Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "banner_1_alt",
+      "label": "Banner 1 Alt Text",
+      "default": "Best Choice of items COLLECTION - SHOP NOW"
+    },
+    {
+      "type": "header",
+      "content": "Banner 2 (Right - Pink)"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_2_image",
+      "label": "Banner 2 Image",
+      "info": "Defaults to the Pink Luxury Novelties Collection banner."
+    },
+    {
+      "type": "url",
+      "id": "banner_2_link",
+      "label": "Banner 2 Link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "banner_2_alt",
+      "label": "Banner 2 Alt Text",
+      "default": "Luxury Novelties COLLECTION - SHOP NOW"
+    },
+    {
+      "type": "header",
+      "content": "5-Column Trust / Feature Strip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_bar",
+      "label": "Show Trust Strip",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "trust_color_mode",
+      "label": "Trust Strip Color Mode",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Luxury Dark (Matches Theme)"
+        },
+        {
+          "value": "light",
+          "label": "Clean White Card"
+        }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Item 1 Title",
+      "default": "100% SETISFACTION"
+    },
+    {
+      "type": "text",
+      "id": "item_1_sub",
+      "label": "Item 1 Subtitle",
+      "default": "If you are unable."
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Item 2 Title",
+      "default": "SAVE 20% WHEN YOU"
+    },
+    {
+      "type": "text",
+      "id": "item_2_sub",
+      "label": "Item 2 Subtitle",
+      "default": "use Credit Card"
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Item 3 Title",
+      "default": "FAST FREE SHIPMENT"
+    },
+    {
+      "type": "text",
+      "id": "item_3_sub",
+      "label": "Item 3 Subtitle",
+      "default": "Load any Computers."
+    },
+    {
+      "type": "text",
+      "id": "item_4_title",
+      "label": "Item 4 Title",
+      "default": "14 DAYS MONEY BACK"
+    },
+    {
+      "type": "text",
+      "id": "item_4_sub",
+      "label": "Item 4 Subtitle",
+      "default": "If you are unable."
+    },
+    {
+      "type": "text",
+      "id": "item_5_title",
+      "label": "Item 5 Title",
+      "default": "PAYMENT METHOD"
+    },
+    {
+      "type": "text",
+      "id": "item_5_sub",
+      "label": "Item 5 Subtitle",
+      "default": "Secure payment"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing & Styling"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top Spacing",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom Spacing",
+      "default": 35
+    }
+  ],
+  "presets": [
+    {
+      "name": "Duo Banners & Trust Strip"
+    }
+  ]
+}
+{% endschema %}
