@@ -291,12 +291,6 @@
       "settings": {
         "heading": "FAQ's"
       }
-    },
-    "luxury_journal": {
-      "type": "luxury-home-journal",
-      "settings": {
-        "heading": "Latest Story"
-      }
     }
   },
   "order": [
@@ -309,7 +303,6 @@
     "luxury_promo_duo_trust",
     "luxury_press_buzz",
     "luxury_seo_text",
-    "luxury_faq",
-    "luxury_journal"
+    "luxury_faq"
   ]
 }
