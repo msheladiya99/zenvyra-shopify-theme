@@ -4434,59 +4434,43 @@ theme.miniCart = (function () {
     numberDisplayed = 5,
     buttonHtml = '<a class="btn btn-outline w-100 mt-5" href=' + theme.strings.cartCollection + '>' + theme.strings.cartEmptyButton + '</a>',
     emptyCartHTML = '<div class="alert mini-cart-empty h-100 d-flex align-items-center flex-column justify-content-center"><div class=""><div class="iconcart-empty">' + theme.strings.cartIcon + '</div><div class="txtcart-empty mt-4">' + theme.strings.cartEmpty + '</div>' + buttonHtml + '</div></div>',
-    cartimgsize = $(cartContent).attr('data-sizeimg');
+    cartimgsize = $(cartContent).attr('data-sizeimg'),
+    cartFetchPromise = null,
+    cartUpdateXhr = null,
+    cartDebounceTimer = null;
 
-
-  function updateElements() {
-    Shopify.getCart(function (cart) {
-      if (cart.item_count === 0) {
-        $(cartContent).html(emptyCartHTML);
-        //$btnCheckout.addClass('disabled');
-        $(`${$cartBottom}, ${$crosellcart}`).hide(100);
-        styleCart === 'true' ? $(miniCart).removeClass('active') : null;
-
-      } else {
-        //$(cartContent).html(emptyCartHTML).fadeOut(1000);
-        //$btnCheckout.removeClass('disabled');
-        $(`${$cartBottom}, ${$crosellcart}`).show(100);
-        styleCart === 'true' ? $(miniCart).addClass('active') : null;
+  function formatMoney(cents) {
+    try {
+      if (theme.Currency && typeof theme.Currency.formatMoney === 'function') {
+        return theme.Currency.formatMoney(cents, theme.moneyFormat);
       }
-      $(cartCount).text(cart.item_count);
-      $(cartTotal).html(theme.Currency.formatMoney(cart.total_price, theme.moneyFormat));
-      theme.freeShipping.load(cart);
-      //theme.updateCurrencies();
-    })
+      if (window.Shopify && typeof window.Shopify.formatMoney === 'function') {
+        return window.Shopify.formatMoney(cents, theme.moneyFormat);
+      }
+    } catch (e) {}
+    return 'Rs. ' + (cents / 100).toFixed(2);
   }
-  function generateCart() {
-    Shopify.getCart(function (cart) {
-      try {
-        var htmlCart = cart.item_count === 0 ? emptyCartHTML : '',
-          itemCount = cart.items ? cart.items.length : 0,
-          forLoop = itemCount < numberDisplayed ? itemCount : numberDisplayed;
-        if (cart.item_count === 0) {
-          $(`${$cartBottom}, ${$crosellcart}`).hide(100);
-        } else {
-          $(`${$cartBottom}, ${$crosellcart}`).show(100);
-        }
 
-        // add list items
-        for (let i = 0; i < forLoop; i++) {
+  function renderCartData(cart) {
+    if (!cart) return;
+    try {
+      var htmlCart = (cart.item_count === 0) ? emptyCartHTML : '',
+        itemCount = cart.items ? cart.items.length : 0,
+        forLoop = itemCount < numberDisplayed ? itemCount : numberDisplayed;
+
+      if (cart.item_count === 0) {
+        $(`${$cartBottom}, ${$crosellcart}`).hide(100);
+        $(cartContent).html(emptyCartHTML);
+      } else {
+        $(`${$cartBottom}, ${$crosellcart}`).show(100);
+
+        for (var i = 0; i < forLoop; i++) {
           var line = i + 1;
           var product = cart.items[i];
           if (!product) continue;
 
-          var productPrice = '', finalPrice = '';
-          try {
-            productPrice = (theme.Currency && typeof theme.Currency.formatMoney === 'function') 
-              ? theme.Currency.formatMoney(product.price, theme.moneyFormat) 
-              : (Shopify.formatMoney ? Shopify.formatMoney(product.price, theme.moneyFormat) : 'Rs. ' + (product.price / 100).toFixed(2));
-            finalPrice = (theme.Currency && typeof theme.Currency.formatMoney === 'function') 
-              ? theme.Currency.formatMoney(product.final_price, theme.moneyFormat) 
-              : (Shopify.formatMoney ? Shopify.formatMoney(product.final_price, theme.moneyFormat) : 'Rs. ' + (product.final_price / 100).toFixed(2));
-          } catch (e) {
-            productPrice = 'Rs. ' + (product.price / 100).toFixed(2);
-            finalPrice = 'Rs. ' + (product.final_price / 100).toFixed(2);
-          }
+          var productPrice = formatMoney(product.price);
+          var finalPrice = formatMoney(product.final_price);
 
           var ItemPrice = (product.final_price < product.price) 
             ? `<s>${productPrice}</s>  ${finalPrice}` 
@@ -4514,7 +4498,7 @@ theme.miniCart = (function () {
           htmlCart += `	</span></a>`;
           htmlCart += `	<div class="mini-cart-meta">`;
           htmlCart += `		<div class="mb-1"><a href="${product.url}">${product.title}</a></div>`;
-          htmlCart += `		<span>${ItemPrice}</span> x ${product.quantity}<div class="d-flex align-items-center mt-2 justify-content-between"><div class="js-qty mt-1"><input data-line="` + line + `" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="${product.quantity}"><button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">−</span></button><button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">+</span></button></div><button class="btn js-remove-mini-cart link pr-0" data-id="${product.id}">Remove</button></div>`;
+          htmlCart += `		<span>${ItemPrice}</span> x <span class="js-item-qty">${product.quantity}</span><div class="d-flex align-items-center mt-2 justify-content-between"><div class="js-qty mt-1" data-line="${line}" data-key="${product.key || ''}"><button type="button" class="js-qty__adjust js-qty__minus" aria-label="Reduce item quantity by one" data-line="${line}" data-key="${product.key || ''}"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 22 3"><path fill="currentColor" d="M21.5.5v2H.5v-2z" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">−</span></button><input data-line="${line}" data-key="${product.key || ''}" type="text" min="0" class="change-minicart js-qty__input" pattern="[0-9]*" value="${product.quantity}"><button type="button" class="js-qty__adjust js-qty__plus" aria-label="Increase item quantity by one" data-line="${line}" data-key="${product.key || ''}"><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 22 21"><path d="M12 11.5h9.5v-2H12V0h-2v9.5H.5v2H10V21h2v-9.5z" fill="currentColor" fill-rule="evenodd"></path></svg><span class="icon__fallback-text">+</span></button></div><button class="btn js-remove-mini-cart link pr-0" data-id="${product.id}" data-key="${product.key || ''}">Remove</button></div>`;
           htmlCart += `	</div>`;
           htmlCart += `</div>`;
         }
@@ -4522,73 +4506,197 @@ theme.miniCart = (function () {
           htmlCart += '<p><a class="js-btn-viewmore small" href="/cart">' + theme.strings.cartMore + ' (' + (itemCount - numberDisplayed) + ')</a></p>';
         }
         $(cartContent).html(htmlCart);
-
-        $(".js-qty__minus").unbind('click').click(function () {
-          var input = $(this).parent().find('input');
-          var currentVal = parseInt(input.val(), 10) || 0;
-          var newVal = currentVal <= 1 ? 0 : currentVal - 1;
-          input.val(newVal);
-          var line = input.data('line');
-          jQuery.post('/cart/change.js', { quantity: newVal, line: line }, null, "json").done(function () {
-            theme.miniCart.updateElements();
-            theme.miniCart.generateCart();
-          });
-        });
-
-        $(".js-qty__plus").unbind('click').click(function () {
-          var input = $(this).parent().find('input');
-          var currentVal = parseInt(input.val(), 10) || 0;
-          var newVal = currentVal + 1;
-          input.val(newVal);
-          var line = input.data('line');
-          jQuery.post('/cart/change.js', { quantity: newVal, line: line }, null, "json").done(function () {
-            theme.miniCart.updateElements();
-            theme.miniCart.generateCart();
-          });
-        });
-
-        try {
-          $(cartTotal).html(theme.Currency.formatMoney(cart.total_price, theme.moneyFormat));
-        } catch (e) {
-          $(cartTotal).text('Rs. ' + (cart.total_price / 100).toFixed(2));
-        }
-      } catch (err) {
-        console.error('generateCart error:', err);
       }
-    });
+
+      // Update header & badge count elements
+      $(cartCount).not('.mini-cart-header-count').text(cart.item_count);
+      $('.mini-cart-header-count').text('(' + cart.item_count + ')');
+
+      // Update total price
+      $(cartTotal).html(formatMoney(cart.total_price));
+
+      // Update free shipping bar
+      if (theme.freeShipping && typeof theme.freeShipping.load === 'function') {
+        try { theme.freeShipping.load(cart); } catch (e) {}
+      }
+    } catch (err) {
+      console.error('renderCartData error:', err);
+    }
   }
-  // 2. Button remove items
-  $(document).on('click', '.js-remove-mini-cart', function () {
-    var itemId = $(this).data('id');
-    $(this).parents('.mini-cart-item').fadeOut();
+
+  function refreshCart(callback) {
+    if (cartFetchPromise) {
+      return cartFetchPromise;
+    }
+    cartFetchPromise = jQuery.getJSON('/cart.js').done(function (cart) {
+      cartFetchPromise = null;
+      renderCartData(cart);
+      if (typeof callback === 'function') callback(cart);
+    }).fail(function () {
+      cartFetchPromise = null;
+    });
+    return cartFetchPromise;
+  }
+
+  function updateMiniCartQuantity($wrap, newVal) {
+    var $item = $wrap.closest('.mini-cart-item');
+    var $input = $wrap.find('input.change-minicart');
+    var line = $input.attr('data-line') || $wrap.attr('data-line');
+    var key = $input.attr('data-key') || $wrap.attr('data-key');
+    var $qtySpan = $item.find('.js-item-qty');
+
+    // 1. Immediate optimistic UI sync so input and "x [qty]" match instantly
+    $input.val(newVal);
+    if ($qtySpan.length) {
+      $qtySpan.text(newVal);
+    }
+
+    if (newVal === 0) {
+      $item.css('opacity', '0.4');
+    } else {
+      $item.css('opacity', '1');
+    }
+
+    // 2. Clear previous pending debounce timer
+    if (cartDebounceTimer) {
+      clearTimeout(cartDebounceTimer);
+    }
+
+    // 3. Debounce network request (150ms) to coalesce rapid clicks
+    cartDebounceTimer = setTimeout(function () {
+      $wrap.addClass('is-loading');
+
+      if (cartUpdateXhr && cartUpdateXhr.readyState !== 4) {
+        cartUpdateXhr.abort();
+      }
+
+      var postData = {};
+      if (key && key.length > 0) {
+        postData = { id: key, quantity: newVal };
+      } else if (line) {
+        postData = { line: parseInt(line, 10), quantity: newVal };
+      } else {
+        postData = { quantity: newVal };
+      }
+
+      cartUpdateXhr = jQuery.ajax({
+        type: 'POST',
+        url: '/cart/change.js',
+        data: postData,
+        dataType: 'json'
+      }).done(function (cart) {
+        cartUpdateXhr = null;
+        $wrap.removeClass('is-loading');
+        renderCartData(cart);
+      }).fail(function (xhr, status) {
+        if (status === 'abort') return;
+        cartUpdateXhr = null;
+        $wrap.removeClass('is-loading');
+        console.error('Cart update error:', xhr);
+        refreshCart();
+      });
+    }, 150);
+  }
+
+  // Delegated event handlers for quantity adjustments
+  $(document).on('click', '.mini-cart-item .js-qty__plus', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var $btn = $(this);
+    var $wrap = $btn.closest('.js-qty');
+    var $input = $wrap.find('input.change-minicart');
+    var currentVal = parseInt($input.val(), 10) || 0;
+    var newVal = currentVal + 1;
+    updateMiniCartQuantity($wrap, newVal);
+  });
+
+  $(document).on('click', '.mini-cart-item .js-qty__minus', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var $btn = $(this);
+    var $wrap = $btn.closest('.js-qty');
+    var $input = $wrap.find('input.change-minicart');
+    var currentVal = parseInt($input.val(), 10) || 0;
+    var newVal = currentVal <= 1 ? 0 : currentVal - 1;
+    updateMiniCartQuantity($wrap, newVal);
+  });
+
+  $(document).on('change', '.mini-cart-item input.change-minicart', function (e) {
+    var $input = $(this);
+    var $wrap = $input.closest('.js-qty');
+    var val = parseInt($input.val(), 10);
+    if (isNaN(val) || val < 0) {
+      val = 1;
+    }
+    updateMiniCartQuantity($wrap, val);
+  });
+
+  // Delegated remove item button
+  $(document).on('click', '.js-remove-mini-cart', function (e) {
+    e.preventDefault();
+    var $btn = $(this);
+    var itemId = $btn.data('id');
+    var itemKey = $btn.data('key');
+    $btn.closest('.mini-cart-item').fadeOut(200);
+
     if (window.theme && theme.GiftWrap && typeof theme.GiftWrap.checkGift === 'function') {
       try { theme.GiftWrap.checkGift(itemId); } catch (e) {}
     }
-    Shopify.changeItem(itemId, 0, function() {
-      updateElements();
-      generateCart();
+
+    var postData = (itemKey && itemKey.length > 0) ? { id: itemKey, quantity: 0 } : { id: itemId, quantity: 0 };
+    jQuery.post('/cart/change.js', postData, null, "json").done(function (cart) {
+      renderCartData(cart);
+    }).fail(function () {
+      refreshCart();
     });
   });
 
-  //Keep popup when click cart / UX
+  // Keep popup when click cart / UX
   $(document).on('click', cartToggle, function (e) {
     e.preventDefault();
-    $(this).parent(miniCart).toggleClass('active');
-    if ($(this).parent(miniCart).hasClass('active')) {
-      generateCart();
-      updateElements();
+    var $mCart = $(this).parent(miniCart);
+    $mCart.toggleClass('active');
+    if ($mCart.hasClass('active')) {
+      $('body').addClass('cart-drawer-open');
+      $('#ocBackToTopBtn, .oc-back-to-top').addClass('hide-drawer').hide();
+      refreshCart();
+    } else {
+      $('body').removeClass('cart-drawer-open');
+      $('#ocBackToTopBtn, .oc-back-to-top').removeClass('hide-drawer').show();
     }
   });
+
   $(document).on('click', '.overlaycart, .close', function () {
     $(this).parents(miniCart).removeClass('active');
+    $('body').removeClass('cart-drawer-open');
+    $('#ocBackToTopBtn, .oc-back-to-top').removeClass('hide-drawer').show();
   });
 
-  // gen minicart when load page
-  generateCart();
+  function updateElements(cart) {
+    if (cart && typeof cart === 'object') {
+      renderCartData(cart);
+    } else {
+      refreshCart();
+    }
+  }
+
+  function generateCart(cart) {
+    if (cart && typeof cart === 'object') {
+      renderCartData(cart);
+    } else {
+      refreshCart();
+    }
+  }
+
+  // Generate minicart when page loads
+  refreshCart();
+
   return {
     updateElements: updateElements,
-    generateCart: generateCart
-  }
+    generateCart: generateCart,
+    renderCartData: renderCartData,
+    refreshCart: refreshCart
+  };
 })()
 
 // Free shipping

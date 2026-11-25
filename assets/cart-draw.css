@@ -9,6 +9,35 @@
   cursor: auto;
   border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: -15px 0 50px rgba(0, 0, 0, 0.8) !important;
+  z-index: 999999 !important;
+}
+
+/* Hide header cart toggle / count badge when drawer is open so it does not leak into top-right */
+.cardraw.active > .js-toggle-cart,
+body.cart-drawer-open .site-header .js-toggle-cart {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Hide floating scroll-to-top button (OpenCart hot pink button) and sticky widgets when cart drawer is open */
+body.cart-drawer-open .oc-back-to-top,
+body:has(.cardraw.active) .oc-back-to-top,
+.cardraw.active ~ * .oc-back-to-top,
+.cardraw.active ~ .oc-back-to-top,
+#ocBackToTopBtn.hide-drawer,
+body.cart-drawer-open .progress-wrap,
+body:has(.cardraw.active) .progress-wrap,
+.cardraw.active ~ .progress-wrap,
+.cardraw.active .progress-wrap,
+body.cart-drawer-open .sticky-cart-wr,
+body:has(.cardraw.active) .sticky-cart-wr,
+body.cart-drawer-open #ZenBottomDock,
+body:has(.cardraw.active) #ZenBottomDock {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
 }
 
 @media (max-width: 575px) {
@@ -165,53 +194,94 @@
 
 .mini-cart-item .js-qty {
   display: inline-flex !important;
+  flex-direction: row !important;
   align-items: center !important;
+  justify-content: center !important;
   background: #181820 !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 6px !important;
-  overflow: hidden;
+  overflow: hidden !important;
   height: 32px !important;
   width: auto !important;
+  position: relative !important;
+  max-width: 96px !important;
+  min-width: 90px !important;
 }
 
-.mini-cart-item .js-qty input.change-minicart,
-.mini-cart-item .js-qty input.js-qty__input {
-  background: transparent !important;
-  color: #FFFFFF !important;
-  border: none !important;
-  width: 36px !important;
-  height: 30px !important;
-  text-align: center !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
-  padding: 0 !important;
-}
-
-.mini-cart-item .js-qty button.js-qty__adjust {
+.mini-cart-item .js-qty button.js-qty__minus {
+  order: 1 !important;
+  position: static !important;
   background: transparent !important;
   border: none !important;
   color: #FFFFFF !important;
-  width: 26px !important;
+  width: 28px !important;
   height: 30px !important;
   padding: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  cursor: pointer;
+  cursor: pointer !important;
   transition: background 0.2s ease;
+  flex-shrink: 0 !important;
+}
+
+.mini-cart-item .js-qty input.change-minicart,
+.mini-cart-item .js-qty input.js-qty__input {
+  order: 2 !important;
+  position: static !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  width: 34px !important;
+  height: 30px !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 30px !important;
+  flex-shrink: 0 !important;
+}
+
+.mini-cart-item .js-qty button.js-qty__plus {
+  order: 3 !important;
+  position: static !important;
+  background: transparent !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  width: 28px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease;
+  flex-shrink: 0 !important;
+}
+
+.mini-cart-item .js-qty.is-loading {
+  opacity: 0.65 !important;
+  pointer-events: none !important;
+}
+
+.mini-cart-item .js-qty button.js-qty__adjust {
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
 .mini-cart-item .js-qty button.js-qty__adjust:hover {
-  background: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 45, 150, 0.25) !important;
+  color: #FF2D96 !important;
 }
 
 .mini-cart-item .js-qty button.js-qty__adjust svg {
-  width: 10px !important;
-  height: 10px !important;
+  width: 11px !important;
+  height: 11px !important;
 }
 
 .mini-cart-item .js-qty button.js-qty__adjust svg path {
-  fill: #FFFFFF !important;
+  fill: currentColor !important;
 }
 
 .mini-cart-item .js-remove-mini-cart {
@@ -246,7 +316,7 @@
   position: relative !important;
   background-color: #101015 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 16px 0 24px 0 !important;
+  padding: 16px 0 20px 0 !important;
   margin: 0 !important;
 }
 
@@ -257,19 +327,47 @@
 .mini-cart-footer .block-addon {
   gap: 1.5rem !important;
   justify-content: flex-start !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 12px !important;
 }
 
 .mini-cart-footer .block-addon .block-addon__box {
   color: #B8B8C2 !important;
   font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  transition: color 0.2s ease !important;
 }
 
 .mini-cart-footer .block-addon .block-addon__box:hover {
-  color: #FFFFFF !important;
+  color: #FF2D96 !important;
+}
+
+.mini-cart-footer .block-addon .edit-notecart {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+}
+
+.mini-cart-footer .block-addon .edit-notecart span {
+  display: inline-block !important;
+  color: #B8B8C2 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
 }
 
 .mini-cart-footer .block-addon svg {
+  width: 16px !important;
+  height: 16px !important;
   stroke: #FF2D96 !important;
+  fill: none !important;
+  flex-shrink: 0 !important;
 }
 
 .js-note-cart,
@@ -314,14 +412,21 @@
   border-radius: 6px !important;
 }
 
-.mini-cart-total,
+.mini-cart-total {
+  display: block !important;
+  width: 100% !important;
+}
+
 .mini-cart-footer .bottom-total {
   color: #B8B8C2 !important;
   font-size: 15px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  width: 100% !important;
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
 }
 
 .mini-cart-total .js-cart-total,
@@ -339,29 +444,68 @@
   text-align: left !important;
 }
 
-.mini-cart-btns .js-cart-btn-checkout {
+.mini-cart-btns .js-cart-btn-checkout,
+.mini-cart-btns .js-cart-btn-checkout:link,
+.mini-cart-btns .js-cart-btn-checkout:visited,
+.mini-cart-btns .js-cart-btn-checkout:focus,
+.mini-cart-btns .js-cart-btn-checkout:active {
   background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   font-size: 14px !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   border-radius: 8px !important;
   border: none !important;
   height: 48px !important;
   box-shadow: 0 4px 20px rgba(255, 45, 150, 0.35) !important;
-  transition: all 0.3s ease !important;
+  transition: all 0.25s ease !important;
+  text-decoration: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.mini-cart-btns .js-cart-btn-checkout:before,
+.mini-cart-btns .js-cart-btn-checkout:after {
+  display: none !important;
+  content: none !important;
 }
 
 .mini-cart-btns .js-cart-btn-checkout:hover {
-  background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%) !important;
-  box-shadow: 0 8px 30px rgba(255, 45, 150, 0.55) !important;
+  background: linear-gradient(135deg, #FF58AD 0%, #E81C74 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 8px 30px rgba(255, 45, 150, 0.65) !important;
   transform: translateY(-1px);
 }
 
-.mini-cart-btns .js-cart-btn-cart {
+.mini-cart-btns .js-cart-btn-checkout .js-checkout-btn-text,
+.mini-cart-btns .js-cart-btn-checkout span {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  display: inline-block !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.mini-cart-btns .js-cart-btn-checkout:hover .js-checkout-btn-text,
+.mini-cart-btns .js-cart-btn-checkout:hover span {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.mini-cart-btns .js-cart-btn-cart,
+.mini-cart-btns .js-cart-btn-cart:link,
+.mini-cart-btns .js-cart-btn-cart:visited,
+.mini-cart-btns .js-cart-btn-cart:focus,
+.mini-cart-btns .js-cart-btn-cart:active {
   background: rgba(255, 255, 255, 0.05) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 8px !important;
   font-size: 13px !important;
@@ -376,10 +520,17 @@
   transition: all 0.2s ease !important;
 }
 
+.mini-cart-btns .js-cart-btn-cart:before,
+.mini-cart-btns .js-cart-btn-cart:after {
+  display: none !important;
+  content: none !important;
+}
+
 .mini-cart-btns .js-cart-btn-cart:hover {
   background: rgba(255, 255, 255, 0.1) !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
   color: #FF2D96 !important;
+  -webkit-text-fill-color: #FF2D96 !important;
 }
 
 .drawer-crossell {
@@ -465,6 +616,7 @@
 .cardraw .overlaycart {
   background: rgba(0, 0, 0, 0.75) !important;
   backdrop-filter: blur(4px) !important;
+  z-index: 99998 !important;
 }
 
 .mini-cart-content.overlay:before {

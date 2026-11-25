@@ -1641,10 +1641,15 @@ h4.site-footer__section-title,
   color: #7E7E90 !important;
 }
 
-.mini-cart-btns .js-cart-btn-checkout {
+.mini-cart-btns .js-cart-btn-checkout,
+.mini-cart-btns .js-cart-btn-checkout:hover,
+.mini-cart-btns .js-cart-btn-checkout:focus,
+.mini-cart-btns .js-cart-btn-checkout:active,
+.mini-cart-btns .js-cart-btn-checkout:visited {
   background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%) !important;
   color: #FFFFFF !important;
-  font-weight: 700 !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
   border-radius: 8px !important;
   border: none !important;
   box-shadow: 0 4px 20px rgba(255, 45, 150, 0.35) !important;
@@ -1653,11 +1658,21 @@ h4.site-footer__section-title,
 .mini-cart-btns .js-cart-btn-checkout:hover {
   background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%) !important;
   box-shadow: 0 8px 30px rgba(255, 45, 150, 0.55) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.mini-cart-btns .js-cart-btn-checkout .js-checkout-btn-text,
+.mini-cart-btns .js-cart-btn-checkout span {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
 }
 
 .mini-cart-btns .js-cart-btn-cart {
   background: rgba(255, 255, 255, 0.05) !important;
   color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 8px !important;
 }
@@ -1665,6 +1680,7 @@ h4.site-footer__section-title,
 .mini-cart-btns .js-cart-btn-cart:hover {
   background: rgba(255, 255, 255, 0.1) !important;
   color: #FF2D96 !important;
+  -webkit-text-fill-color: #FF2D96 !important;
 }
 
 /* ==========================================================================

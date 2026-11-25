@@ -893,9 +893,18 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 99999;
+    z-index: 900;
     box-shadow: 0 4px 14px rgba(232, 28, 116, 0.45);
     transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  body.cart-drawer-open .oc-back-to-top,
+  body:has(.cardraw.active) .oc-back-to-top,
+  .cardraw.active ~ * .oc-back-to-top {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: scale(0.8) !important;
   }
 
   .oc-back-to-top:hover {

@@ -1,7 +1,7 @@
 <!-- sections/luxury-category-icons.liquid -->
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
-<section class="lh-cat-icons-section" id="CategoryIcons-{{ section.id }}" {{ section.shopify_attributes }}>
+<section class="lh-cat-icons-section{% if section.settings.show_trust_bar %} has-trust-bar{% else %} no-trust-bar{% endif %}" id="CategoryIcons-{{ section.id }}" {{ section.shopify_attributes }}>
   {% if section.settings.show_trust_bar %}
     <!-- High-Impact Trust & Delivery Strip -->
     <div class="lh-cat-trust-strip">
@@ -313,10 +313,18 @@
      ========================================================================== */
   .lh-cat-icons-section {
     background-color: #0c0d12;
-    padding: 30px 0 36px 0;
+    padding: 24px 0 !important;
     position: relative;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     overflow: hidden;
+  }
+  .lh-cat-icons-section.no-trust-bar {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  .lh-cat-icons-section.has-trust-bar {
+    padding-top: 0 !important;
+    padding-bottom: 24px !important;
   }
 
   /* High-Impact Trust Bar */
@@ -395,7 +403,7 @@
   /* Horizontal Grid / Scroll */
   .lh-cat-icons-scroll-wrap {
     overflow-x: auto;
-    padding: 8px 4px 14px 4px;
+    padding: 8px 4px 8px 4px !important;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -500,6 +508,7 @@
   /* Label */
   .lh-cat-icon-label {
     margin-top: 10px;
+    margin-bottom: 0;
     font-size: 13px;
     font-weight: 700;
     color: #FFFFFF;
@@ -544,7 +553,19 @@
 
   @media (max-width: 767px) {
     .lh-cat-icons-section {
-      padding-bottom: 24px;
+      padding: 18px 0 !important;
+    }
+    .lh-cat-icons-section.no-trust-bar {
+      padding-top: 18px !important;
+      padding-bottom: 18px !important;
+    }
+    .lh-cat-icons-section.has-trust-bar {
+      padding-top: 0 !important;
+      padding-bottom: 18px !important;
+    }
+    .lh-cat-icons-scroll-wrap {
+      padding: 6px 2px 6px 2px !important;
+      scroll-snap-type: x mandatory;
     }
     .lh-cat-trust-strip {
       padding: 9px 12px;

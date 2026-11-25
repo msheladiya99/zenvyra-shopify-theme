@@ -1876,10 +1876,18 @@ footer h4 {
    ========================================================================== */
 .lh-cat-icons-section {
   background-color: #0b0b0f;
-  padding: 0 0 32px 0;
+  padding: 24px 0 !important;
   position: relative;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
+}
+.lh-cat-icons-section.no-trust-bar {
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+.lh-cat-icons-section.has-trust-bar {
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
 }
 
 .lh-cat-trust-strip {
@@ -1931,7 +1939,7 @@ footer h4 {
 
 .lh-cat-icons-scroll-wrap {
   overflow-x: auto;
-  padding: 8px 4px 14px 4px;
+  padding: 8px 4px 8px 4px !important;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -2000,6 +2008,7 @@ footer h4 {
 
 .lh-cat-icon-label {
   margin-top: 10px;
+  margin-bottom: 0;
   font-size: 13px;
   font-weight: 700;
   color: #FFFFFF;

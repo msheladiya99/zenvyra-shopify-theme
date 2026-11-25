@@ -32,6 +32,12 @@
     visibility: visible;
     transform: translateY(0);
   }
+  body.cart-drawer-open .progress-wrap,
+  body:has(.cardraw.active) .progress-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
   .progress-wrap:hover::after {
     opacity: 0;
   }
