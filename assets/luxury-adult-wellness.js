@@ -431,12 +431,12 @@
           position: fixed;
           top: 24px;
           right: 24px;
-          background: #241E23;
+          background: #202029;
           border: 1px solid #ED0D82;
           box-shadow: 0 14px 40px rgba(0,0,0,0.65);
           border-radius: 12px;
           padding: 14px 20px;
-          color: #F7EFEB;
+          color: #FFFFFF;
           font-size: 14px;
           font-weight: 600;
           z-index: 1000000;

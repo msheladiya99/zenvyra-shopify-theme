@@ -7,11 +7,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
 
 :root {
-  /* Page backgrounds */
-  --law-bg-main: #151317;
-  --law-bg-secondary: #1A1619;
-  --law-bg-card: #241E23;
-  --law-bg-card-hover: #2C2429;
+  /* Homepage obsidian dark backgrounds */
+  --law-bg-main: #0D0D12;
+  --law-bg-secondary: #17171E;
+  --law-bg-card: #202029;
+  --law-bg-card-hover: #282834;
   /* Brand accent requested by user (#ED0D82) */
   --law-accent: #ED0D82;
   --law-accent-hover: #FF2E99;
@@ -19,12 +19,12 @@
   --law-accent-subtle: rgba(237, 13, 130, 0.12);
   --law-accent-text: #FFFFFF;
   /* Text */
-  --law-text-main: #F7EFEB;
-  --law-text-secondary: #CEBFC2;
-  --law-text-muted: #8A7A7E;
+  --law-text-main: #FFFFFF;
+  --law-text-secondary: #B9B9C4;
+  --law-text-muted: #7E7E8E;
   /* Borders */
-  --law-border: #49383F;
-  --law-border-subtle: rgba(247, 239, 235, 0.08);
+  --law-border: #34343E;
+  --law-border-subtle: rgba(255, 255, 255, 0.08);
   --law-border-focus: #ED0D82;
   /* Radii */
   --law-radius-sm: 8px;
@@ -2332,24 +2332,24 @@ body {
    ========================================================================== */
 body.template-product .announcement-bar,
 body.template-product .announcement-wrapper {
-  background-color: #151317 !important;
-  color: #CEBFC2 !important;
-  border-bottom: 1px solid #49383F !important;
+  background-color: #0D0D12 !important;
+  color: #B9B9C4 !important;
+  border-bottom: 1px solid #34343E !important;
 }
 body.template-product .announcement-bar a,
 body.template-product .announcement-bar p,
 body.template-product .announcement-bar span {
-  color: #CEBFC2 !important;
+  color: #B9B9C4 !important;
 }
 
 body.template-product .zen-main-header {
-  background-color: #151317 !important;
-  border-bottom: 1px solid #49383F !important;
+  background-color: #0D0D12 !important;
+  border-bottom: 1px solid #34343E !important;
 }
 body.template-product .zen-search-input {
-  background-color: #241E23 !important;
-  border: 1px solid #49383F !important;
-  color: #F7EFEB !important;
+  background-color: #202029 !important;
+  border: 1px solid #34343E !important;
+  color: #FFFFFF !important;
 }
 body.template-product .zen-search-submit-btn {
   background-color: #ED0D82 !important;
@@ -2365,11 +2365,11 @@ body.template-product .header-cart-count {
   color: #FFFFFF !important;
 }
 body.template-product .zen-category-navbar {
-  background-color: #1A1619 !important;
-  border-bottom: 1px solid #49383F !important;
+  background-color: #17171E !important;
+  border-bottom: 1px solid #34343E !important;
 }
 body.template-product .zen-category-nav-link {
-  color: #CEBFC2 !important;
+  color: #B9B9C4 !important;
 }
 body.template-product .zen-category-nav-link:hover,
 body.template-product .zen-category-fresh-picks {
@@ -2395,7 +2395,7 @@ body.template-product .zen-category-fresh-picks {
 body.template-product .oc-newsletter-strip {
   background-color: #ED0D82 !important;
   color: #FFFFFF !important;
-  border-top: 1px solid #49383F !important;
+  border-top: 1px solid #34343E !important;
 }
 body.template-product .oc-newsletter-title,
 body.template-product .oc-newsletter-sub {
@@ -2407,13 +2407,13 @@ body.template-product .oc-newsletter-svg line {
   stroke: #FFFFFF !important;
 }
 body.template-product .oc-newsletter-input {
-  background: #F7EFEB !important;
-  color: #21171C !important;
+  background: #FFFFFF !important;
+  color: #0D0D12 !important;
   border-radius: 9999px 0 0 9999px !important;
 }
 body.template-product .oc-newsletter-btn {
-  background: #151317 !important;
-  color: #F7EFEB !important;
+  background: #0D0D12 !important;
+  color: #FFFFFF !important;
   border-radius: 0 9999px 9999px 0 !important;
 }
 
@@ -2422,19 +2422,19 @@ body.template-product .oc-footer-root,
 body.template-product .oc-footer-main,
 body.template-product .oc-footer-apps-payments,
 body.template-product .oc-copyright-bar {
-  background-color: #151317 !important;
-  color: #CEBFC2 !important;
-  border-color: #49383F !important;
+  background-color: #0D0D12 !important;
+  color: #B9B9C4 !important;
+  border-color: #34343E !important;
 }
 body.template-product .oc-col-title {
-  color: #F7EFEB !important;
+  color: #FFFFFF !important;
 }
 body.template-product .oc-icon-pink svg {
   stroke: #ED0D82 !important;
 }
 body.template-product .oc-social-btn {
-  background-color: #241E23 !important;
-  border: 1px solid #49383F !important;
+  background-color: #202029 !important;
+  border: 1px solid #34343E !important;
   color: #ED0D82 !important;
 }
 body.template-product .oc-back-to-top {
