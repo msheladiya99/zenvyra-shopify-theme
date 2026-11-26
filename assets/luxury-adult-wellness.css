@@ -121,8 +121,8 @@ body.template-product,
   .law-info-panel {
     display: contents;
   }
-  .law-title-rating-group { order: 1; }
-  .law-gallery-wrapper { order: 2; width: 100%; }
+  .law-gallery-wrapper { order: 1; width: 100%; }
+  .law-title-rating-group { order: 2; }
   .law-pricing-stock-group { order: 3; }
   .law-product-intro { order: 4; }
   .law-product-form { order: 5; }
