@@ -1,30 +1,42 @@
 /* ==========================================================================
    LUXURY ADULT WELLNESS & SEX TOY PRODUCT PAGE DESIGN SYSTEM
-   Theme: Luxury Dark • Accent: Electric Rose (#FF2D96)
+   Theme: Zenvyra Refined Dark • Accent: Dusty Rose (#D3A3A7)
    ========================================================================== */
 
+/* Cormorant Garamond for headings */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
 :root {
-  --law-bg-main: #101014;
-  --law-bg-secondary: #19191F;
-  --law-bg-card: #222229;
-  --law-bg-card-hover: #2A2A33;
-  --law-accent: #FF2D96;
-  --law-accent-hover: #FF58AD;
-  --law-accent-glow: rgba(255, 45, 150, 0.25);
-  --law-accent-subtle: rgba(255, 45, 150, 0.12);
-  --law-text-main: #FFFFFF;
-  --law-text-secondary: #B8B8C2;
-  --law-text-muted: #7E7E8C;
-  --law-border: #34343D;
-  --law-border-subtle: rgba(255, 255, 255, 0.08);
-  --law-border-focus: #FF2D96;
+  /* Page backgrounds */
+  --law-bg-main: #151317;
+  --law-bg-secondary: #1A1619;
+  --law-bg-card: #241E23;
+  --law-bg-card-hover: #2C2429;
+  /* Muted rose accent (replaces neon pink) */
+  --law-accent: #D3A3A7;
+  --law-accent-hover: #E0B8BC;
+  --law-accent-glow: rgba(211, 163, 167, 0.18);
+  --law-accent-subtle: rgba(211, 163, 167, 0.10);
+  --law-accent-text: #21171C;
+  /* Text */
+  --law-text-main: #F7EFEB;
+  --law-text-secondary: #CEBFC2;
+  --law-text-muted: #8A7A7E;
+  /* Borders */
+  --law-border: #49383F;
+  --law-border-subtle: rgba(247, 239, 235, 0.08);
+  --law-border-focus: #D3A3A7;
+  /* Radii */
   --law-radius-sm: 8px;
   --law-radius-md: 12px;
   --law-radius-lg: 18px;
   --law-radius-pill: 9999px;
+  /* Shadows */
   --law-shadow-card: 0 14px 40px rgba(0, 0, 0, 0.55);
-  --law-shadow-accent: 0 8px 30px rgba(255, 45, 150, 0.4);
+  --law-shadow-accent: 0 6px 24px rgba(211, 163, 167, 0.22);
   --law-transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Typography */
+  --law-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 /* Base product page dark wrapper */
@@ -163,7 +175,7 @@ body.template-product,
   width: 100%;
   aspect-ratio: 1 / 1;
   position: relative;
-  background: radial-gradient(circle at center, #22222B 0%, var(--law-bg-secondary) 100%);
+  background: radial-gradient(circle at center, #2C2229 0%, var(--law-bg-secondary) 100%);
   border: 1px solid var(--law-border);
   border-radius: var(--law-radius-lg);
   overflow: hidden;
@@ -236,10 +248,9 @@ body.template-product,
   border-radius: var(--law-radius-pill);
 }
 .law-pill-badge--accent {
-  background: var(--law-accent);
+  background: rgba(211, 163, 167, 0.15);
   border-color: var(--law-accent);
-  color: #FFFFFF;
-  box-shadow: var(--law-shadow-accent);
+  color: var(--law-accent);
 }
 
 .law-gallery-actions {
@@ -267,7 +278,7 @@ body.template-product,
 .law-action-circle-btn:hover {
   background: var(--law-accent);
   border-color: var(--law-accent);
-  color: #FFFFFF;
+  color: var(--law-accent-text);
   transform: scale(1.08);
 }
 .law-action-circle-btn svg {
@@ -301,8 +312,7 @@ body.template-product,
     width: 24px;
     border-radius: var(--law-radius-pill);
     background: var(--law-accent);
-  }
-}
+  }}
 
 /* ==========================================================================
    RIGHT COLUMN: LUXURY PURCHASE & PRODUCT INFO PANEL
@@ -337,12 +347,14 @@ body.template-product,
 }
 
 .law-product-title {
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  font-family: var(--law-font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   color: var(--law-text-main);
   margin: 0;
+  font-style: normal;
 }
 @media (max-width: 768px) {
   .law-product-title {
@@ -424,14 +436,13 @@ body.template-product,
   text-decoration: line-through;
 }
 .law-discount-badge {
-  background: linear-gradient(135deg, #FF2D96 0%, #BA1364 100%);
-  color: #FFFFFF;
+  background: var(--law-accent);
+  color: var(--law-accent-text);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   padding: 4px 10px;
   border-radius: var(--law-radius-pill);
-  box-shadow: var(--law-shadow-accent);
 }
 .law-savings-text {
   font-size: 13px;
@@ -517,8 +528,8 @@ body.template-product,
 .law-variant-btn.active {
   border-color: var(--law-accent);
   background: var(--law-bg-card-hover);
-  color: #FFFFFF;
-  box-shadow: 0 0 0 1px var(--law-accent), var(--law-shadow-accent);
+  color: var(--law-text-main);
+  box-shadow: 0 0 0 1px var(--law-accent);
 }
 .law-variant-btn.sold-out {
   opacity: 0.45;
@@ -579,13 +590,13 @@ body.template-product,
 .law-btn-add-to-cart {
   flex-grow: 1;
   height: 54px;
-  background: linear-gradient(135deg, #FF2D96 0%, #BA1364 100%);
+  background: var(--law-accent);
   border: none;
-  border-radius: var(--law-radius-md);
-  color: #FFFFFF;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  border-radius: var(--law-radius-pill);
+  color: var(--law-accent-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   transition: var(--law-transition);
@@ -598,9 +609,9 @@ body.template-product,
   overflow: hidden;
 }
 .law-btn-add-to-cart:hover {
-  background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%);
+  background: var(--law-accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(255, 45, 150, 0.55);
+  box-shadow: 0 10px 30px rgba(211, 163, 167, 0.35);
 }
 .law-btn-add-to-cart:active {
   transform: translateY(0);
@@ -614,8 +625,8 @@ body.template-product,
   position: absolute;
   width: 22px;
   height: 22px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #FFFFFF;
+  border: 3px solid rgba(33, 23, 28, 0.25);
+  border-top-color: var(--law-accent-text);
   border-radius: 50%;
   animation: lawSpin 0.75s linear infinite;
 }
@@ -626,12 +637,12 @@ body.template-product,
 .law-btn-buy-now {
   width: 100%;
   height: 52px;
-  background: #FFFFFF;
-  border: 1px solid #FFFFFF;
-  border-radius: var(--law-radius-md);
-  color: #101014;
-  font-size: 15px;
-  font-weight: 800;
+  background: transparent;
+  border: 1.5px solid var(--law-border);
+  border-radius: var(--law-radius-pill);
+  color: var(--law-text-main);
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
@@ -642,9 +653,10 @@ body.template-product,
   gap: 10px;
 }
 .law-btn-buy-now:hover {
-  background: #F0F0F5;
+  border-color: var(--law-accent);
+  color: var(--law-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 20px rgba(211, 163, 167, 0.18);
 }
 
 /* Discreet Trust Feature Strip */
@@ -763,23 +775,26 @@ body.template-product,
 }
 .law-section-tag {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--law-accent);
   margin-bottom: 8px;
   display: block;
+  font-family: inherit;
 }
 .law-section-title {
-  font-size: 32px;
-  font-weight: 800;
+  font-family: var(--law-font-serif);
+  font-size: 36px;
+  font-weight: 600;
   color: var(--law-text-main);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 0 0 12px;
+  font-style: normal;
 }
 @media (max-width: 768px) {
   .law-section-title {
-    font-size: 24px;
+    font-size: 28px;
   }
 }
 .law-section-sub {
@@ -817,7 +832,7 @@ body.template-product,
 }
 .law-benefit-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 45, 150, 0.4);
+  border-color: rgba(211, 163, 167, 0.35);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 .law-benefit-icon-wrap {
@@ -825,7 +840,7 @@ body.template-product,
   height: 52px;
   border-radius: var(--law-radius-md);
   background: var(--law-accent-subtle);
-  border: 1px solid rgba(255, 45, 150, 0.25);
+  border: 1px solid rgba(211, 163, 167, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -873,7 +888,7 @@ body.template-product,
   transition: var(--law-transition);
 }
 .law-accordion-item.active {
-  border-color: rgba(255, 45, 150, 0.4);
+  border-color: rgba(211, 163, 167, 0.35);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 .law-accordion-header {
@@ -911,7 +926,7 @@ body.template-product,
 .law-accordion-item.active .law-accordion-icon {
   transform: rotate(180deg);
   background: var(--law-accent);
-  color: #FFFFFF;
+  color: var(--law-accent-text);
 }
 .law-accordion-content {
   max-height: 0;
@@ -969,7 +984,7 @@ body.template-product,
    SECTION: DISCREET SHIPPING & TRUST PILLARS
    ========================================================================== */
 .law-discreet-section {
-  background: radial-gradient(circle at center, #191924 0%, var(--law-bg-main) 100%);
+  background: var(--law-bg-main);
   border-top: 1px solid var(--law-border);
   padding: 70px 0;
 }
@@ -1151,7 +1166,7 @@ body.template-product,
   transition: var(--law-transition);
 }
 .law-review-card:hover {
-  border-color: rgba(255, 45, 150, 0.4);
+  border-color: rgba(211, 163, 167, 0.35);
   transform: translateY(-3px);
 }
 .law-review-card-top {
@@ -1198,9 +1213,9 @@ body.template-product,
 }
 
 .law-review-photo-thumb:hover {
-  border-color: #FF2D96;
+  border-color: var(--law-accent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(255, 45, 150, 0.35);
+  box-shadow: 0 6px 18px rgba(211, 163, 167, 0.25);
 }
 
 .law-review-photo-thumb img {
@@ -1236,7 +1251,7 @@ body.template-product,
 }
 
 .law-photo-badge svg {
-  stroke: #FF2D96;
+  stroke: var(--law-accent);
 }
 
 /* Lightbox Modal for Full Resolution Review Photos */
@@ -1308,8 +1323,8 @@ body.template-product,
 }
 
 .law-lightbox-close:hover {
-  background: #FF2D96;
-  border-color: #FF2D96;
+  background: var(--law-accent);
+  border-color: var(--law-accent);
 }
 
 .law-lightbox-img-wrap {
@@ -1414,13 +1429,13 @@ body.law-lightbox-open {
 }
 .law-sticky-btn {
   height: 44px;
-  padding: 0 18px;
-  background: linear-gradient(135deg, #FF2D96 0%, #BA1364 100%);
+  padding: 0 20px;
+  background: var(--law-accent);
   border: none;
-  border-radius: var(--law-radius-md);
-  color: #FFFFFF;
+  border-radius: var(--law-radius-pill);
+  color: var(--law-accent-text);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1572,8 +1587,9 @@ body.law-lightbox-open {
 .law-recommendations-section h3,
 .law-section-title,
 h2.law-section-title {
-  color: #FFFFFF !important;
-  font-weight: 800 !important;
+  color: var(--law-text-main) !important;
+  font-family: var(--law-font-serif) !important;
+  font-weight: 600 !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
@@ -1622,7 +1638,6 @@ h2.law-section-title {
 .law-accordion-header:hover span:first-child {
   color: var(--law-accent) !important;
 }
-
 /* 3. Comprehensive Global Footer Overrides */
 .site-footer,
 .site-footer-wrapper,
@@ -1707,7 +1722,7 @@ h4.site-footer__section-title,
 .footer a:hover,
 .footer ul li a:hover,
 .footer .linklist li a:hover {
-  color: #FF2D96 !important;
+  color: var(--law-accent) !important;
   padding-left: 3px;
 }
 
@@ -1718,14 +1733,14 @@ h4.site-footer__section-title,
 .footer .social-icons li a,
 .footer .social-icons a,
 .footer .list-social__link {
-  color: #FF2D96 !important;
-  fill: #FF2D96 !important;
+  color: var(--law-accent) !important;
+  fill: var(--law-accent) !important;
 }
 
 .site-footer .social-icons a:hover,
 .footer .social-icons a:hover {
-  color: #FF58AD !important;
-  fill: #FF58AD !important;
+  color: var(--law-accent-hover) !important;
+  fill: var(--law-accent-hover) !important;
   transform: translateY(-2px);
 }
 
@@ -1788,11 +1803,11 @@ h4.site-footer__section-title,
 }
 
 .mini-cart-meta a:hover {
-  color: #FF2D96 !important;
+  color: var(--law-accent) !important;
 }
 
 .mini-cart-meta span {
-  color: #FF58AD !important;
+  color: var(--law-accent) !important;
   font-weight: 700 !important;
 }
 
@@ -1824,26 +1839,26 @@ h4.site-footer__section-title,
 .mini-cart-btns .js-cart-btn-checkout:focus,
 .mini-cart-btns .js-cart-btn-checkout:active,
 .mini-cart-btns .js-cart-btn-checkout:visited {
-  background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%) !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  background: var(--law-accent) !important;
+  color: var(--law-accent-text) !important;
+  -webkit-text-fill-color: var(--law-accent-text) !important;
   font-weight: 800 !important;
   border-radius: 8px !important;
   border: none !important;
-  box-shadow: 0 4px 20px rgba(255, 45, 150, 0.35) !important;
+  box-shadow: var(--law-shadow-accent) !important;
 }
 
 .mini-cart-btns .js-cart-btn-checkout:hover {
-  background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%) !important;
-  box-shadow: 0 8px 30px rgba(255, 45, 150, 0.55) !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  background: var(--law-accent-hover) !important;
+  box-shadow: 0 8px 25px rgba(211, 163, 167, 0.35) !important;
+  color: var(--law-accent-text) !important;
+  -webkit-text-fill-color: var(--law-accent-text) !important;
 }
 
 .mini-cart-btns .js-cart-btn-checkout .js-checkout-btn-text,
 .mini-cart-btns .js-cart-btn-checkout span {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: var(--law-accent-text) !important;
+  -webkit-text-fill-color: var(--law-accent-text) !important;
   font-weight: 800 !important;
 }
 
@@ -1857,8 +1872,8 @@ h4.site-footer__section-title,
 
 .mini-cart-btns .js-cart-btn-cart:hover {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #FF2D96 !important;
-  -webkit-text-fill-color: #FF2D96 !important;
+  color: var(--law-accent) !important;
+  -webkit-text-fill-color: var(--law-accent) !important;
 }
 
 /* ==========================================================================
