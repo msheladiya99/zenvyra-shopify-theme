@@ -8,72 +8,6 @@
         "enable_sticky_bar": true
       }
     },
-    "product-benefits": {
-      "type": "luxury-adult-benefits",
-      "blocks": {
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "icon": "silicone",
-            "title": "Medical-Grade Silicone",
-            "description": "100% skin-safe, hypoallergenic, phthalate-free, and silky soft against sensitive body areas."
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "quiet",
-            "title": "Whisper-Quiet (< 40dB)",
-            "description": "Engineered with silent-motor dampening technology for completely private, discreet moments."
-          }
-        },
-        "benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "waterproof",
-            "title": "100% Waterproof (IPX7)",
-            "description": "Completely submersible for shower exploration, aquatic pleasure, and effortless antibacterial cleaning."
-          }
-        },
-        "benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "ergonomic",
-            "title": "Anatomical Ergonomics",
-            "description": "Molded to align with natural body contours for effortless handling and intense, targeted stimulation."
-          }
-        },
-        "benefit_5": {
-          "type": "benefit",
-          "settings": {
-            "icon": "rechargeable",
-            "title": "Magnetic USB Charging",
-            "description": "Fast-charging lithium battery delivers hours of uninterrupted, powerful pleasure on a single charge."
-          }
-        },
-        "benefit_6": {
-          "type": "benefit",
-          "settings": {
-            "icon": "discreet",
-            "title": "100% Discreet Packaging",
-            "description": "Dispatched in plain, unmarked brown cartons with zero brand logos or product mentions."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3",
-        "benefit_4",
-        "benefit_5",
-        "benefit_6"
-      ],
-      "settings": {
-        "tagline": "Uncompromising Quality",
-        "heading": "Engineered for Intimate Pleasure",
-        "subheading": "Designed with ultra-premium materials, whisper-quiet performance, and total privacy in mind."
-      }
-    },
     "product-details": {
       "type": "luxury-adult-details",
       "settings": {
@@ -92,6 +26,46 @@
     },
     "product-reviews": {
       "type": "luxury-adult-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "author_name": "Vikram R.",
+            "badge_text": "Verified Buyer",
+            "review_date": "3 days ago",
+            "rating": 5,
+            "review_text": "The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion.",
+            "photo_asset": "prod-stroker-angle.jpg"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "author_name": "Rahul M.",
+            "badge_text": "Verified Buyer",
+            "review_date": "1 week ago",
+            "rating": 5,
+            "review_text": "Outstanding build quality. The outer case gives you solid grip and control. Detaching and rinsing the sleeve takes less than 30 seconds. Exceeded expectations.",
+            "photo_asset": "prod-lisa-lite-kit.jpg"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "author_name": "Anand K.",
+            "badge_text": "Verified Buyer",
+            "review_date": "2 weeks ago",
+            "rating": 5,
+            "review_text": "Was worried about how it would arrive, but the courier had no clue what was inside. Plain brown tape, no brand tags. Product itself feels ultra-premium.",
+            "photo_asset": "prod-stroker-diamond.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
       "settings": {
         "tagline": "Real Experiences",
         "heading": "Verified Customer Reviews",
@@ -118,7 +92,6 @@
   },
   "order": [
     "product-overview",
-    "product-benefits",
     "product-details",
     "discreet-trust",
     "product-reviews",

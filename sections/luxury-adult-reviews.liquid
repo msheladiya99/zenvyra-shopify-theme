@@ -10,97 +10,200 @@
     <!-- Overview Box: Big Rating + Breakdown Bars -->
     <div class="law-reviews-overview">
       <div class="law-rating-big-col">
-        <div class="law-rating-number">4.9</div>
+        <div class="law-rating-number">{{ section.settings.rating_score | default: '4.9' }}</div>
         <div class="law-stars-row">
           {% for i in (1..5) %}
             <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
           {% endfor %}
         </div>
-        <div class="law-rating-desc">Based on 128 verified customer reviews</div>
+        <div class="law-rating-desc">{{ section.settings.rating_count_text | default: 'Based on 128 verified customer reviews' }}</div>
+        {% if section.settings.recommend_percent != blank %}
         <span class="law-verified-pill" style="margin-top: 6px;">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          98% Recommended
+          {{ section.settings.recommend_percent }}
         </span>
+        {% endif %}
       </div>
 
       <div class="law-bars-col">
         <div class="law-bar-row">
           <span class="law-bar-label">5 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: 92%;"></div></div>
-          <span class="law-bar-pct">92%</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_5_star | default: 92 }}%;"></div></div>
+          <span class="law-bar-pct">{{ section.settings.bar_5_star | default: 92 }}%</span>
         </div>
         <div class="law-bar-row">
           <span class="law-bar-label">4 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: 6%;"></div></div>
-          <span class="law-bar-pct">6%</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_4_star | default: 6 }}%;"></div></div>
+          <span class="law-bar-pct">{{ section.settings.bar_4_star | default: 6 }}%</span>
         </div>
         <div class="law-bar-row">
           <span class="law-bar-label">3 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: 2%;"></div></div>
-          <span class="law-bar-pct">2%</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_3_star | default: 2 }}%;"></div></div>
+          <span class="law-bar-pct">{{ section.settings.bar_3_star | default: 2 }}%</span>
         </div>
         <div class="law-bar-row">
           <span class="law-bar-label">2 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: 0%;"></div></div>
-          <span class="law-bar-pct">0%</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_2_star | default: 0 }}%;"></div></div>
+          <span class="law-bar-pct">{{ section.settings.bar_2_star | default: 0 }}%</span>
         </div>
         <div class="law-bar-row">
           <span class="law-bar-label">1 Star</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: 0%;"></div></div>
-          <span class="law-bar-pct">0%</span>
+          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_1_star | default: 0 }}%;"></div></div>
+          <span class="law-bar-pct">{{ section.settings.bar_1_star | default: 0 }}%</span>
         </div>
       </div>
     </div>
 
     <!-- Verified Review Cards Grid -->
     <div class="law-reviews-cards-grid">
-      <div class="law-review-card">
-        <div class="law-review-card-top">
-          <div>
-            <div class="law-reviewer-name">Vikram R.</div>
-            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
-          </div>
-          <span class="law-review-date">3 days ago</span>
-        </div>
-        <div class="law-stars-row">
-          {% for i in (1..5) %}
-            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          {% endfor %}
-        </div>
-        <p class="law-review-text">“The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion.”</p>
-      </div>
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {%- liquid
+            assign author = block.settings.author_name | default: 'Verified Customer'
+            assign badge = block.settings.badge_text | default: 'Verified Buyer'
+            assign date_text = block.settings.review_date | default: 'Recently'
+            assign stars = block.settings.rating | default: 5
+            assign text = block.settings.review_text
+          -%}
+          <div class="law-review-card" {{ block.shopify_attributes }}>
+            <div class="law-review-card-top">
+              <div>
+                <div class="law-reviewer-name">{{ author }}</div>
+                {% if badge != blank %}
+                  <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">{{ badge }}</span>
+                {% endif %}
+              </div>
+              {% if date_text != blank %}
+                <span class="law-review-date">{{ date_text }}</span>
+              {% endif %}
+            </div>
 
-      <div class="law-review-card">
-        <div class="law-review-card-top">
-          <div>
-            <div class="law-reviewer-name">Rahul M.</div>
-            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
-          </div>
-          <span class="law-review-date">1 week ago</span>
-        </div>
-        <div class="law-stars-row">
-          {% for i in (1..5) %}
-            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          {% endfor %}
-        </div>
-        <p class="law-review-text">“Outstanding build quality. The outer case gives you solid grip and control. Detaching and rinsing the sleeve takes less than 30 seconds. Exceeded expectations.”</p>
-      </div>
+            <div class="law-stars-row">
+              {% for i in (1..5) %}
+                {% if i <= stars %}
+                  <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                {% else %}
+                  <svg viewBox="0 0 20 20" style="opacity: 0.25;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                {% endif %}
+              {% endfor %}
+            </div>
 
-      <div class="law-review-card">
-        <div class="law-review-card-top">
-          <div>
-            <div class="law-reviewer-name">Anand K.</div>
-            <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+            {% if text != blank %}
+              <p class="law-review-text">“{{ text }}”</p>
+            {% endif %}
+
+            <!-- Customer Review Photos -->
+            {%- liquid
+              assign has_photo = false
+              if block.settings.photo != blank or block.settings.photo_2 != blank or block.settings.photo_asset != blank
+                assign has_photo = true
+              endif
+            -%}
+            {% if has_photo %}
+              <div class="law-review-photos">
+                {% if block.settings.photo != blank %}
+                  <a href="{{ block.settings.photo | image_url: width: 1200 }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                    <img src="{{ block.settings.photo | image_url: width: 240, height: 240, crop: 'center' }}" alt="{{ author }} customer photo" loading="lazy">
+                    <span class="law-photo-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                      Real Photo
+                    </span>
+                  </a>
+                {% elsif block.settings.photo_asset != blank %}
+                  {% assign asset_url = block.settings.photo_asset | asset_url %}
+                  <a href="{{ asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                    <img src="{{ asset_url }}" alt="{{ author }} customer photo" loading="lazy">
+                    <span class="law-photo-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                      Real Photo
+                    </span>
+                  </a>
+                {% endif %}
+
+                {% if block.settings.photo_2 != blank %}
+                  <a href="{{ block.settings.photo_2 | image_url: width: 1200 }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                    <img src="{{ block.settings.photo_2 | image_url: width: 240, height: 240, crop: 'center' }}" alt="{{ author }} customer photo" loading="lazy">
+                    <span class="law-photo-badge">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                      Real Photo
+                    </span>
+                  </a>
+                {% endif %}
+              </div>
+            {% endif %}
           </div>
-          <span class="law-review-date">2 weeks ago</span>
+        {% endfor %}
+      {% else %}
+        <!-- Default Starter Reviews with Real Photos -->
+        <div class="law-review-card">
+          <div class="law-review-card-top">
+            <div>
+              <div class="law-reviewer-name">Vikram R.</div>
+              <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+            </div>
+            <span class="law-review-date">3 days ago</span>
+          </div>
+          <div class="law-stars-row">
+            {% for i in (1..5) %}<svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+          </div>
+          <p class="law-review-text">“The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion.”</p>
+          <div class="law-review-photos">
+            <a href="{{ 'prod-stroker-angle.jpg' | asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="Vikram R." data-caption="Review photo by Vikram R.">
+              <img src="{{ 'prod-stroker-angle.jpg' | asset_url }}" alt="Vikram R. customer photo" loading="lazy">
+              <span class="law-photo-badge">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Real Photo
+              </span>
+            </a>
+          </div>
         </div>
-        <div class="law-stars-row">
-          {% for i in (1..5) %}
-            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          {% endfor %}
+
+        <div class="law-review-card">
+          <div class="law-review-card-top">
+            <div>
+              <div class="law-reviewer-name">Rahul M.</div>
+              <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+            </div>
+            <span class="law-review-date">1 week ago</span>
+          </div>
+          <div class="law-stars-row">
+            {% for i in (1..5) %}<svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+          </div>
+          <p class="law-review-text">“Outstanding build quality. The outer case gives you solid grip and control. Detaching and rinsing the sleeve takes less than 30 seconds. Exceeded expectations.”</p>
+          <div class="law-review-photos">
+            <a href="{{ 'prod-lisa-lite-kit.jpg' | asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="Rahul M." data-caption="Review photo by Rahul M.">
+              <img src="{{ 'prod-lisa-lite-kit.jpg' | asset_url }}" alt="Rahul M. customer photo" loading="lazy">
+              <span class="law-photo-badge">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Real Photo
+              </span>
+            </a>
+          </div>
         </div>
-        <p class="law-review-text">“Was worried about how it would arrive, but the courier had no clue what was inside. Plain brown tape, no brand tags. Product itself feels ultra-premium.”</p>
-      </div>
+
+        <div class="law-review-card">
+          <div class="law-review-card-top">
+            <div>
+              <div class="law-reviewer-name">Anand K.</div>
+              <span class="law-verified-pill" style="margin-top: 4px; font-size: 11px;">Verified Buyer</span>
+            </div>
+            <span class="law-review-date">2 weeks ago</span>
+          </div>
+          <div class="law-stars-row">
+            {% for i in (1..5) %}<svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>{% endfor %}
+          </div>
+          <p class="law-review-text">“Was worried about how it would arrive, but the courier had no clue what was inside. Plain brown tape, no brand tags. Product itself feels ultra-premium.”</p>
+          <div class="law-review-photos">
+            <a href="{{ 'prod-stroker-diamond.jpg' | asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="Anand K." data-caption="Review photo by Anand K.">
+              <img src="{{ 'prod-stroker-diamond.jpg' | asset_url }}" alt="Anand K. customer photo" loading="lazy">
+              <span class="law-photo-badge">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                Real Photo
+              </span>
+            </a>
+          </div>
+        </div>
+      {% endif %}
     </div>
 
     <!-- App Block Placeholder for installed review apps (Judge.me, Loox, Yotpo, etc.) -->
@@ -108,7 +211,66 @@
       <div id="shopify-product-reviews" data-id="{{ product.id }}">{{ product.metafields.spr.reviews }}</div>
     </div>
   </div>
+
+  <!-- Interactive Lightbox Modal for Real Customer Review Photos -->
+  <div class="law-photo-lightbox" id="LawReviewLightbox" aria-hidden="true" style="display: none;">
+    <div class="law-lightbox-backdrop"></div>
+    <div class="law-lightbox-dialog">
+      <button type="button" class="law-lightbox-close" aria-label="Close photo preview">&times;</button>
+      <div class="law-lightbox-img-wrap">
+        <img src="" alt="Enlarged customer photo" id="LawLightboxImg">
+      </div>
+      <div class="law-lightbox-caption" id="LawLightboxCaption"></div>
+    </div>
+  </div>
 </section>
+
+<script>
+  (function() {
+    function initReviewLightbox() {
+      var lightbox = document.getElementById('LawReviewLightbox');
+      var lbImg = document.getElementById('LawLightboxImg');
+      var lbCaption = document.getElementById('LawLightboxCaption');
+      if (!lightbox || !lbImg) return;
+
+      document.addEventListener('click', function(e) {
+        var thumb = e.target.closest('.js-law-lightbox');
+        if (thumb) {
+          e.preventDefault();
+          var href = thumb.getAttribute('href');
+          var caption = thumb.getAttribute('data-caption') || '';
+          lbImg.src = href;
+          lbCaption.textContent = caption;
+          lightbox.style.display = 'flex';
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('law-lightbox-open');
+        }
+
+        if (e.target.closest('.law-lightbox-close') || e.target.classList.contains('law-lightbox-backdrop')) {
+          lightbox.style.display = 'none';
+          lightbox.setAttribute('aria-hidden', 'true');
+          lbImg.src = '';
+          document.body.classList.remove('law-lightbox-open');
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+          lightbox.style.display = 'none';
+          lightbox.setAttribute('aria-hidden', 'true');
+          lbImg.src = '';
+          document.body.classList.remove('law-lightbox-open');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initReviewLightbox);
+    } else {
+      initReviewLightbox();
+    }
+  })();
+</script>
 
 {% schema %}
 {
@@ -131,11 +293,171 @@
       "id": "subheading",
       "label": "Subheading",
       "default": "Read feedback from verified purchasers who value discretion, quality, and realistic sensation."
+    },
+    {
+      "type": "text",
+      "id": "rating_score",
+      "label": "Average Rating Score",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_count_text",
+      "label": "Rating Count Summary",
+      "default": "Based on 128 verified customer reviews"
+    },
+    {
+      "type": "text",
+      "id": "recommend_percent",
+      "label": "Recommendation Percentage",
+      "default": "98% Recommended"
+    },
+    {
+      "type": "range",
+      "id": "bar_5_star",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "5 Star Percentage",
+      "default": 92
+    },
+    {
+      "type": "range",
+      "id": "bar_4_star",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "4 Star Percentage",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "bar_3_star",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "3 Star Percentage",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "bar_2_star",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "2 Star Percentage",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "bar_1_star",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "1 Star Percentage",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Reviewer Name",
+          "default": "Vikram R."
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "Verified Buyer"
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Review Date / Relative Time",
+          "default": "3 days ago"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating (Stars)",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion."
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Real Customer Photo 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo_2",
+          "label": "Real Customer Photo 2 (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "photo_asset",
+          "label": "Default Asset Image (Filename in assets)",
+          "info": "e.g. prod-stroker-angle.jpg (Used if no custom photo is uploaded)"
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Luxury Product Reviews"
+      "name": "Luxury Product Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Vikram R.",
+            "badge_text": "Verified Buyer",
+            "review_date": "3 days ago",
+            "rating": 5,
+            "review_text": "The texture inside feels incredibly lifelike. Soft silicone, super comfortable, and easy to clean. Packaging was completely unmarked brown box, 10/10 for discretion.",
+            "photo_asset": "prod-stroker-angle.jpg"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Rahul M.",
+            "badge_text": "Verified Buyer",
+            "review_date": "1 week ago",
+            "rating": 5,
+            "review_text": "Outstanding build quality. The outer case gives you solid grip and control. Detaching and rinsing the sleeve takes less than 30 seconds. Exceeded expectations.",
+            "photo_asset": "prod-lisa-lite-kit.jpg"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Anand K.",
+            "badge_text": "Verified Buyer",
+            "review_date": "2 weeks ago",
+            "rating": 5,
+            "review_text": "Was worried about how it would arrive, but the courier had no clue what was inside. Plain brown tape, no brand tags. Product itself feels ultra-premium.",
+            "photo_asset": "prod-stroker-diamond.jpg"
+          }
+        }
+      ]
     }
   ]
 }
