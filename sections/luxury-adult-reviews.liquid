@@ -215,14 +215,14 @@
   </div>
 
   <!-- Interactive Lightbox Modal for Real Customer Review Photos -->
-  <div class="law-photo-lightbox" id="LawReviewLightbox" aria-hidden="true" style="display: none;">
+  <div class="law-photo-lightbox" id="LawReviewPhotoLightbox" aria-hidden="true" style="display: none;">
     <div class="law-lightbox-backdrop"></div>
     <div class="law-lightbox-dialog">
       <button type="button" class="law-lightbox-close" aria-label="Close photo preview">&times;</button>
       <div class="law-lightbox-img-wrap">
-        <img src="" alt="Enlarged customer photo" id="LawLightboxImg">
+        <img src="" alt="Enlarged customer photo" id="LawReviewLightboxImg">
       </div>
-      <div class="law-lightbox-caption" id="LawLightboxCaption"></div>
+      <div class="law-lightbox-caption" id="LawReviewLightboxCaption"></div>
     </div>
   </div>
 </section>
@@ -230,9 +230,9 @@
 <script>
   (function() {
     function initReviewLightbox() {
-      var lightbox = document.getElementById('LawReviewLightbox');
-      var lbImg = document.getElementById('LawLightboxImg');
-      var lbCaption = document.getElementById('LawLightboxCaption');
+      var lightbox = document.getElementById('LawReviewPhotoLightbox');
+      var lbImg = document.getElementById('LawReviewLightboxImg');
+      var lbCaption = document.getElementById('LawReviewLightboxCaption');
       if (!lightbox || !lbImg) return;
 
       document.addEventListener('click', function(e) {
