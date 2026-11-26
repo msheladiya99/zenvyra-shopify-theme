@@ -102,7 +102,8 @@
             {% if has_photo %}
               <div class="law-review-photos">
                 {% if block.settings.photo != blank %}
-                  <a href="{{ block.settings.photo | image_url: width: 1200 }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                  {% assign p_url = block.settings.photo | image_url: width: 1200 %}
+                  <a href="{{ p_url }}" data-full-src="{{ p_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
                     <img src="{{ block.settings.photo | image_url: width: 240, height: 240, crop: 'center' }}" alt="{{ author }} customer photo" loading="lazy">
                     <span class="law-photo-badge">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -111,7 +112,7 @@
                   </a>
                 {% elsif block.settings.photo_asset != blank %}
                   {% assign asset_url = block.settings.photo_asset | asset_url %}
-                  <a href="{{ asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                  <a href="{{ asset_url }}" data-full-src="{{ asset_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
                     <img src="{{ asset_url }}" alt="{{ author }} customer photo" loading="lazy">
                     <span class="law-photo-badge">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -121,7 +122,8 @@
                 {% endif %}
 
                 {% if block.settings.photo_2 != blank %}
-                  <a href="{{ block.settings.photo_2 | image_url: width: 1200 }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
+                  {% assign p2_url = block.settings.photo_2 | image_url: width: 1200 %}
+                  <a href="{{ p2_url }}" data-full-src="{{ p2_url }}" class="law-review-photo-thumb js-law-lightbox" data-author="{{ author }}" data-caption="Review photo by {{ author }}" title="Click to enlarge">
                     <img src="{{ block.settings.photo_2 | image_url: width: 240, height: 240, crop: 'center' }}" alt="{{ author }} customer photo" loading="lazy">
                     <span class="law-photo-badge">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -234,23 +236,33 @@
       if (!lightbox || !lbImg) return;
 
       document.addEventListener('click', function(e) {
-        var thumb = e.target.closest('.js-law-lightbox');
-        if (thumb) {
+        var closeBtn = e.target.closest('.law-lightbox-close');
+        var backdrop = e.target.classList.contains('law-lightbox-backdrop');
+        if (closeBtn || backdrop) {
           e.preventDefault();
-          var href = thumb.getAttribute('href');
-          var caption = thumb.getAttribute('data-caption') || '';
-          lbImg.src = href;
-          lbCaption.textContent = caption;
-          lightbox.style.display = 'flex';
-          lightbox.setAttribute('aria-hidden', 'false');
-          document.body.classList.add('law-lightbox-open');
-        }
-
-        if (e.target.closest('.law-lightbox-close') || e.target.classList.contains('law-lightbox-backdrop')) {
+          e.stopPropagation();
           lightbox.style.display = 'none';
           lightbox.setAttribute('aria-hidden', 'true');
           lbImg.src = '';
           document.body.classList.remove('law-lightbox-open');
+          return;
+        }
+
+        var thumb = e.target.closest('.js-law-lightbox');
+        if (thumb) {
+          e.preventDefault();
+          e.stopPropagation();
+          var innerImg = thumb.querySelector('img');
+          var fullUrl = thumb.getAttribute('data-full-src') || thumb.getAttribute('href') || (innerImg ? (innerImg.currentSrc || innerImg.src) : '');
+          if (!fullUrl && thumb.href) {
+            fullUrl = thumb.href;
+          }
+          var caption = thumb.getAttribute('data-caption') || (innerImg ? innerImg.alt : '');
+          lbImg.src = fullUrl;
+          lbCaption.textContent = caption;
+          lightbox.style.display = 'flex';
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('law-lightbox-open');
         }
       });
 
