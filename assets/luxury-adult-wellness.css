@@ -2330,65 +2330,89 @@ body {
 /* ==========================================================================
    SCOPED PRODUCT PAGE HEADER, NEWSLETTER STRIP, FOOTER & CHROME
    ========================================================================== */
+html body.template-product .zen-top-utility-bar,
 body.template-product .announcement-bar,
 body.template-product .announcement-wrapper {
-  background-color: #151317 !important;
+  background: #151317 !important;
+  background-image: none !important;
   color: #CEBFC2 !important;
   border-bottom: 1px solid #49383F !important;
 }
+html body.template-product .zen-top-utility-bar a,
+html body.template-product .zen-top-utility-bar span,
+html body.template-product .zen-top-utility-bar svg,
 body.template-product .announcement-bar a,
 body.template-product .announcement-bar p,
 body.template-product .announcement-bar span {
   color: #CEBFC2 !important;
 }
 
-body.template-product .zen-main-header {
-  background-color: #151317 !important;
+html body.template-product .zen-navbar-wrapper .zen-main-header {
+  background: #151317 !important;
   border-bottom: 1px solid #49383F !important;
 }
-body.template-product .zen-search-input {
-  background-color: #241E23 !important;
+html body.template-product .zen-navbar-wrapper .zen-search-input {
+  background: #241E23 !important;
   border: 1px solid #49383F !important;
   color: #F7EFEB !important;
 }
-body.template-product .zen-search-submit-btn {
+html body.template-product .zen-navbar-wrapper .zen-search-submit-btn {
+  background: #D3A3A7 !important;
   background-color: #D3A3A7 !important;
   color: #21171C !important;
 }
-body.template-product .zen-search-submit-btn svg {
+html body.template-product .zen-navbar-wrapper .zen-search-submit-btn svg {
   stroke: #21171C !important;
 }
-body.template-product .zen-cart-count,
+html body.template-product .zen-navbar-wrapper .zen-cart-count,
+html body.template-product .zen-navbar-wrapper .js-cart-count,
 body.template-product .cart-count,
 body.template-product .header-cart-count {
   background-color: #D3A3A7 !important;
   color: #21171C !important;
 }
-body.template-product .zen-category-navbar {
-  background-color: #1A1619 !important;
+html body.template-product .zen-navbar-wrapper .zen-category-navbar {
+  background: #1A1619 !important;
   border-bottom: 1px solid #49383F !important;
 }
-body.template-product .zen-category-nav-link {
+html body.template-product .zen-navbar-wrapper .zen-category-nav-link {
   color: #CEBFC2 !important;
 }
-body.template-product .zen-category-nav-link:hover,
-body.template-product .zen-category-fresh-picks {
+html body.template-product .zen-navbar-wrapper .zen-category-nav-link:hover,
+html body.template-product .zen-navbar-wrapper .zen-category-fresh-picks {
   color: #D3A3A7 !important;
 }
 
 @media (max-width: 767px) {
-  body.template-product .zen-category-navbar {
+  html body.template-product .zen-top-utility-item:nth-child(n+2) {
     display: none !important;
   }
-  body.template-product .zen-main-header {
+  html body.template-product .zen-navbar-wrapper .zen-category-navbar {
+    display: none !important;
+  }
+  html body.template-product .zen-navbar-wrapper .zen-main-header {
     padding: 6px 0 !important;
   }
-  body.template-product .mobile-bottom-dock {
+  html body.template-product .mobile-bottom-dock {
     display: none !important;
   }
-  body.template-product {
+  html body.template-product {
     padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
+  html body.template-product .law-product-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  html body.template-product .law-info-panel {
+    display: contents !important;
+  }
+  html body.template-product .law-gallery-wrapper { order: 1 !important; width: 100% !important; }
+  html body.template-product .law-title-rating-group { order: 2 !important; }
+  html body.template-product .law-pricing-stock-group { order: 3 !important; }
+  html body.template-product .law-product-intro { order: 4 !important; }
+  html body.template-product .law-product-form { order: 5 !important; }
+  html body.template-product .law-trust-strip { order: 6 !important; }
 }
 
 /* Dusty Rose Newsletter Strip (Product Page) */
@@ -2437,12 +2461,15 @@ body.template-product .oc-social-btn {
   border: 1px solid #49383F !important;
   color: #D3A3A7 !important;
 }
+html body.template-product .oc-footer-root .oc-back-to-top,
 body.template-product .oc-back-to-top {
+  background: #241E23 !important;
   background-color: #241E23 !important;
   border: 1px solid #49383F !important;
   color: #D3A3A7 !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
 }
+html body.template-product .oc-footer-root .oc-back-to-top svg,
 body.template-product .oc-back-to-top svg {
   stroke: #D3A3A7 !important;
 }

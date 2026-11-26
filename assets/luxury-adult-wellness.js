@@ -301,6 +301,14 @@
             if (typeof window.theme.miniCart.generateCart === 'function') window.theme.miniCart.generateCart();
           }
 
+          const miniCartEl = document.querySelector('.js-mini-cart');
+          if (miniCartEl && !miniCartEl.classList.contains('active')) {
+            const toggleBtn = miniCartEl.querySelector('.js-toggle-cart');
+            if (toggleBtn) toggleBtn.click();
+            else miniCartEl.classList.add('active');
+          }
+          syncStickyVisibility();
+
           showDiscreetToast(titleOverride || lineItem.product_title || 'Added to cart');
         })
         .catch((err) => {
@@ -348,7 +356,7 @@
 
         buyNowBtn.textContent = 'Redirecting to checkout...';
         buyNowBtn.disabled = true;
-        window.location.href = `/cart/${variantId}:${quantity}?checkout`;
+        window.location.href = `/cart/${variantId}:${quantity}`;
       });
     }
 
@@ -358,7 +366,7 @@
     function isAnyOverlayOpen() {
       const cartOpen = document.body.classList.contains('js-drawer-open')
         || document.body.classList.contains('drawer--is-open')
-        || Boolean(document.querySelector('.mini-cart-content.active, .js-mini-cart-wrapper.active, #CartDrawer.is-open, .cardraw.active'));
+        || Boolean(document.querySelector('.js-mini-cart.active, .mini-cart-content.active, .js-mini-cart-wrapper.active, #CartDrawer.is-open, .cardraw.active'));
       const galleryLightboxOpen = Boolean(lightboxModal && lightboxModal.classList.contains('is-open'));
       const reviewLightbox = document.getElementById('LawReviewPhotoLightbox');
       const reviewLightboxOpen = Boolean(reviewLightbox && reviewLightbox.style.display === 'flex');
@@ -389,6 +397,10 @@
 
       const bodyObserver = new MutationObserver(() => syncStickyVisibility());
       bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+      const miniCartNode = document.querySelector('.js-mini-cart');
+      if (miniCartNode) {
+        bodyObserver.observe(miniCartNode, { attributes: true, attributeFilter: ['class'] });
+      }
     }
 
     // --- 9. ACCESSIBLE ACCORDION ---
