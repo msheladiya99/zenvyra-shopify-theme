@@ -301,14 +301,6 @@
             if (typeof window.theme.miniCart.generateCart === 'function') window.theme.miniCart.generateCart();
           }
 
-          const miniCartEl = document.querySelector('.js-mini-cart');
-          if (miniCartEl && !miniCartEl.classList.contains('active')) {
-            const toggleBtn = miniCartEl.querySelector('.js-toggle-cart');
-            if (toggleBtn) toggleBtn.click();
-            else miniCartEl.classList.add('active');
-          }
-          syncStickyVisibility();
-
           showDiscreetToast(titleOverride || lineItem.product_title || 'Added to cart');
         })
         .catch((err) => {
@@ -356,7 +348,7 @@
 
         buyNowBtn.textContent = 'Redirecting to checkout...';
         buyNowBtn.disabled = true;
-        window.location.href = `/cart/${variantId}:${quantity}`;
+        window.location.href = `/cart/${variantId}:${quantity}?checkout`;
       });
     }
 
@@ -366,7 +358,7 @@
     function isAnyOverlayOpen() {
       const cartOpen = document.body.classList.contains('js-drawer-open')
         || document.body.classList.contains('drawer--is-open')
-        || Boolean(document.querySelector('.js-mini-cart.active, .mini-cart-content.active, .js-mini-cart-wrapper.active, #CartDrawer.is-open, .cardraw.active'));
+        || Boolean(document.querySelector('.mini-cart-content.active, .js-mini-cart-wrapper.active, #CartDrawer.is-open, .cardraw.active'));
       const galleryLightboxOpen = Boolean(lightboxModal && lightboxModal.classList.contains('is-open'));
       const reviewLightbox = document.getElementById('LawReviewPhotoLightbox');
       const reviewLightboxOpen = Boolean(reviewLightbox && reviewLightbox.style.display === 'flex');
@@ -397,10 +389,6 @@
 
       const bodyObserver = new MutationObserver(() => syncStickyVisibility());
       bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
-      const miniCartNode = document.querySelector('.js-mini-cart');
-      if (miniCartNode) {
-        bodyObserver.observe(miniCartNode, { attributes: true, attributeFilter: ['class'] });
-      }
     }
 
     // --- 9. ACCESSIBLE ACCORDION ---
@@ -443,12 +431,12 @@
           position: fixed;
           top: 24px;
           right: 24px;
-          background: #241E23;
-          border: 1px solid #D3A3A7;
+          background: #202029;
+          border: 1px solid #ED0D82;
           box-shadow: 0 14px 40px rgba(0,0,0,0.65);
           border-radius: 12px;
           padding: 14px 20px;
-          color: #F7EFEB;
+          color: #FFFFFF;
           font-size: 14px;
           font-weight: 600;
           z-index: 1000000;
@@ -462,9 +450,9 @@
         document.body.appendChild(toast);
       }
       toast.innerHTML = `
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#D3A3A7;color:#21171C;font-size:12px;font-weight:700;">&#10003;</span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#ED0D82;color:#FFFFFF;font-size:12px;font-weight:700;">&#10003;</span>
         <div>
-          <div style="font-size:11px;color:#D3A3A7;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Discreet Order</div>
+          <div style="font-size:11px;color:#ED0D82;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Discreet Order</div>
           <div>${message}</div>
         </div>
       `;
