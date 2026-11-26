@@ -431,12 +431,12 @@
           position: fixed;
           top: 24px;
           right: 24px;
-          background: #202029;
-          border: 1px solid #ED0D82;
+          background: #241E23;
+          border: 1px solid #D3A3A7;
           box-shadow: 0 14px 40px rgba(0,0,0,0.65);
           border-radius: 12px;
           padding: 14px 20px;
-          color: #FFFFFF;
+          color: #F7EFEB;
           font-size: 14px;
           font-weight: 600;
           z-index: 1000000;
@@ -450,9 +450,9 @@
         document.body.appendChild(toast);
       }
       toast.innerHTML = `
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#ED0D82;color:#FFFFFF;font-size:12px;font-weight:700;">&#10003;</span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#D3A3A7;color:#21171C;font-size:12px;font-weight:700;">&#10003;</span>
         <div>
-          <div style="font-size:11px;color:#ED0D82;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Discreet Order</div>
+          <div style="font-size:11px;color:#D3A3A7;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;">Discreet Order</div>
           <div>${message}</div>
         </div>
       `;
