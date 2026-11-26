@@ -54,7 +54,29 @@
       }
     }
 
-    // --- 1. GALLERY: SWITCH IMAGES ---
+    // --- 1. GALLERY: SWITCH IMAGES & AUTO-FIT VIEWPORT ---
+    const mainViewport = section.querySelector('.law-main-viewport');
+
+    function fitViewportToImage() {
+      if (!mainViewport || !mainImg || !mainImg.naturalWidth || !mainImg.naturalHeight) return;
+      const ratio = mainImg.naturalWidth / mainImg.naturalHeight;
+      const maxH = 640;
+      if (ratio < 1 && mainViewport.parentElement) {
+        const parentW = mainViewport.parentElement.clientWidth || 640;
+        if (parentW / ratio > maxH) {
+          mainViewport.style.maxWidth = Math.round(maxH * ratio) + 'px';
+          return;
+        }
+      }
+      mainViewport.style.maxWidth = '';
+    }
+
+    if (mainImg) {
+      mainImg.addEventListener('load', fitViewportToImage);
+      if (mainImg.complete) fitViewportToImage();
+      window.addEventListener('resize', fitViewportToImage);
+    }
+
     function setActiveImage(index, src, fullSrc) {
       if (!mainImg || !src) return;
       mainImg.style.opacity = '0.35';
