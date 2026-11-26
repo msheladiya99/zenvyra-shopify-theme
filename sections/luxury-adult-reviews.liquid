@@ -1,61 +1,17 @@
 <!-- sections/luxury-adult-reviews.liquid -->
-<section class="law-reviews-section" id="LawReviews-{{ section.id }}">
+<section class="law-reviews-section" id="LawReviewsAnchor">
   <div class="law-container">
-    <div class="law-section-header">
-      <span class="law-section-tag">{{ section.settings.tagline | default: 'Real Experiences' }}</span>
+    <div class="law-section-header law-section-header--left">
       <h2 class="law-section-title">{{ section.settings.heading | default: 'Verified Customer Reviews' }}</h2>
-      <p class="law-section-sub">{{ section.settings.subheading | default: 'Read feedback from verified purchasers who value discretion, quality, and realistic sensation.' }}</p>
+      {% if section.settings.subheading != blank %}
+        <p class="law-section-sub">{{ section.settings.subheading }}</p>
+      {% endif %}
     </div>
 
-    <!-- Overview Box: Big Rating + Breakdown Bars -->
-    <div class="law-reviews-overview">
-      <div class="law-rating-big-col">
-        <div class="law-rating-number">{{ section.settings.rating_score | default: '4.9' }}</div>
-        <div class="law-stars-row">
-          {% for i in (1..5) %}
-            <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          {% endfor %}
-        </div>
-        <div class="law-rating-desc">{{ section.settings.rating_count_text | default: 'Based on 128 verified customer reviews' }}</div>
-        {% if section.settings.recommend_percent != blank %}
-        <span class="law-verified-pill" style="margin-top: 6px;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          {{ section.settings.recommend_percent }}
-        </span>
-        {% endif %}
-      </div>
-
-      <div class="law-bars-col">
-        <div class="law-bar-row">
-          <span class="law-bar-label">5 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_5_star | default: 92 }}%;"></div></div>
-          <span class="law-bar-pct">{{ section.settings.bar_5_star | default: 92 }}%</span>
-        </div>
-        <div class="law-bar-row">
-          <span class="law-bar-label">4 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_4_star | default: 6 }}%;"></div></div>
-          <span class="law-bar-pct">{{ section.settings.bar_4_star | default: 6 }}%</span>
-        </div>
-        <div class="law-bar-row">
-          <span class="law-bar-label">3 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_3_star | default: 2 }}%;"></div></div>
-          <span class="law-bar-pct">{{ section.settings.bar_3_star | default: 2 }}%</span>
-        </div>
-        <div class="law-bar-row">
-          <span class="law-bar-label">2 Stars</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_2_star | default: 0 }}%;"></div></div>
-          <span class="law-bar-pct">{{ section.settings.bar_2_star | default: 0 }}%</span>
-        </div>
-        <div class="law-bar-row">
-          <span class="law-bar-label">1 Star</span>
-          <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_1_star | default: 0 }}%;"></div></div>
-          <span class="law-bar-pct">{{ section.settings.bar_1_star | default: 0 }}%</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Verified Review Cards Grid -->
-    <div class="law-reviews-cards-grid">
+    <div class="law-reviews-split">
+      <!-- LEFT COLUMN (Desktop): Review Excerpts -->
+      <div class="law-reviews-left">
+        <div class="law-reviews-cards-grid">
       {% if section.blocks.size > 0 %}
         {% for block in section.blocks %}
           {%- liquid
@@ -206,6 +162,51 @@
           </div>
         </div>
       {% endif %}
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (Desktop) / TOP (Mobile): Rating Breakdown -->
+      <div class="law-reviews-right">
+        <div class="law-reviews-overview">
+          <div class="law-rating-big-col">
+            <div class="law-rating-number">{{ section.settings.rating_score | default: '4.9' }}</div>
+            <div class="law-stars-row" aria-hidden="true">
+              {% for i in (1..5) %}
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              {% endfor %}
+            </div>
+            <div class="law-rating-desc">{{ section.settings.rating_count_text | default: 'Based on 128 verified customer reviews' }}</div>
+          </div>
+
+          <div class="law-bars-col">
+            <div class="law-bar-row">
+              <span class="law-bar-label">5 Stars</span>
+              <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_5_star | default: 92 }}%;"></div></div>
+              <span class="law-bar-pct">{{ section.settings.bar_5_star | default: 92 }}%</span>
+            </div>
+            <div class="law-bar-row">
+              <span class="law-bar-label">4 Stars</span>
+              <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_4_star | default: 6 }}%;"></div></div>
+              <span class="law-bar-pct">{{ section.settings.bar_4_star | default: 6 }}%</span>
+            </div>
+            <div class="law-bar-row">
+              <span class="law-bar-label">3 Stars</span>
+              <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_3_star | default: 2 }}%;"></div></div>
+              <span class="law-bar-pct">{{ section.settings.bar_3_star | default: 2 }}%</span>
+            </div>
+            <div class="law-bar-row">
+              <span class="law-bar-label">2 Stars</span>
+              <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_2_star | default: 0 }}%;"></div></div>
+              <span class="law-bar-pct">{{ section.settings.bar_2_star | default: 0 }}%</span>
+            </div>
+            <div class="law-bar-row">
+              <span class="law-bar-label">1 Star</span>
+              <div class="law-bar-track"><div class="law-bar-fill" style="width: {{ section.settings.bar_1_star | default: 0 }}%;"></div></div>
+              <span class="law-bar-pct">{{ section.settings.bar_1_star | default: 0 }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- App Block Placeholder for installed review apps (Judge.me, Loox, Yotpo, etc.) -->

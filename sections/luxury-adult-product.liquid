@@ -13,6 +13,7 @@
     assign savings = compare_price | minus: price
     assign discount_pct = savings | times: 100 | divided_by: compare_price
   endif
+  assign media_count = product.media.size
 -%}
 
 <section class="law-product-section" id="ProductSection-{{ section.id }}" data-section-id="{{ section.id }}">
@@ -20,23 +21,25 @@
     <div class="law-product-grid">
 
       <!-- ==========================================
-           LEFT: LUXURY MEDIA GALLERY (54%)
+           GALLERY (58% Desktop / Ordered on Mobile)
            ========================================== -->
       <div class="law-gallery-wrapper">
-        
-        <!-- Vertical Thumbnails -->
-        {% if product.media.size > 1 %}
+
+        <!-- Vertical Thumbnail Rail (Desktop) / Horizontal Strip (Tablet & Mobile) -->
+        {% if media_count > 1 %}
           <div class="law-thumbnails-col" role="tablist" aria-label="Product thumbnails">
             {% for media in product.media %}
-              <button 
+              <button
                 type="button"
                 class="law-thumbnail-btn {% if forloop.first %}active{% endif %}"
-                data-image-src="{{ media | image_url: width: 900 }}"
+                data-index="{{ forloop.index0 }}"
+                data-image-src="{{ media | image_url: width: 1000 }}"
                 data-full-src="{{ media | image_url: width: 1800 }}"
-                aria-label="View product image {{ forloop.index }}"
+                aria-label="View product image {{ forloop.index }} of {{ media_count }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
               >
-                <img 
-                  src="{{ media | image_url: width: 120, height: 120, crop: 'center' }}" 
+                <img
+                  src="{{ media | image_url: width: 160, height: 160, crop: 'center' }}"
                   alt="{{ media.alt | default: product.title | escape }}"
                   loading="lazy"
                   width="80"
@@ -49,136 +52,113 @@
 
         <!-- Main Display Viewport -->
         <div class="law-main-viewport">
-          
-          <!-- Top Left Badges -->
-          <div class="law-badge-top-left">
-            <span class="law-pill-badge law-pill-badge--accent">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              18+ Adult Wellness
-            </span>
-            <span class="law-pill-badge">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Body-Safe Silicone
-            </span>
-          </div>
-
-          <!-- Top Right Action Controls -->
           <div class="law-gallery-actions">
-            <button type="button" class="law-action-circle-btn" id="LawOpenLightbox" aria-label="Enlarge image">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <button type="button" class="law-action-circle-btn" id="LawOpenLightbox" aria-label="Enlarge product image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             </button>
           </div>
 
-          <!-- Main Zoomable Image -->
-          <div class="law-main-image-container">
-            <img 
-              id="LawMainImage"
-              src="{{ featured_img | image_url: width: 900 }}"
-              data-full-src="{{ featured_img | image_url: width: 1800 }}"
-              alt="{{ product.title | escape }}"
-              width="800"
-              height="800"
-            >
+          {% if media_count > 1 %}
+            <div class="law-gallery-counter" id="LawGalleryCounter" aria-live="polite">
+              1 / {{ media_count }}
+            </div>
+          {% endif %}
+
+          <div
+            class="law-main-image-container"
+            id="LawMainImageTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="Open enlarged view of {{ product.title | escape }}"
+          >
+            {% if featured_img %}
+              <img
+                id="LawMainImage"
+                src="{{ featured_img | image_url: width: 1000 }}"
+                data-full-src="{{ featured_img | image_url: width: 1800 }}"
+                alt="{{ featured_img.alt | default: product.title | escape }}"
+                width="800"
+                height="800"
+              >
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'law-placeholder-svg' }}
+            {% endif %}
           </div>
         </div>
       </div>
 
-      <!-- Mobile Dots for quick swipe navigation -->
-      {% if product.media.size > 1 %}
-        <div class="law-mobile-gallery-dots">
-          {% for media in product.media %}
-            <span class="law-dot {% if forloop.first %}active{% endif %}"></span>
-          {% endfor %}
-        </div>
-      {% endif %}
-
       <!-- ==========================================
-           RIGHT: LUXURY PRODUCT PURCHASE PANEL (46%)
+           PURCHASE PANEL (42% Desktop)
            ========================================== -->
       <div class="law-info-panel">
 
-        <!-- Category & 18+ Label -->
-        <div class="law-meta-header">
-          <span class="law-category-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            Premium Intimate Wellness
-          </span>
-          <span style="font-size: 12px; color: var(--law-text-muted); font-weight: 600;">SKU: {{ current_variant.sku | default: 'AW-LISA-01' }}</span>
+        <!-- 1. Title & Rating -->
+        <div class="law-title-rating-group">
+          <h1 class="law-product-title">{{ product.title }}</h1>
+
+          {%- liquid
+            assign rating_val = product.metafields.reviews.rating.value.rating | default: '4.9'
+            assign rating_count = product.metafields.reviews.rating_count.value | default: 128
+          -%}
+          <a href="#LawReviewsAnchor" class="law-reviews-strip" aria-label="Read customer reviews">
+            <div class="law-stars-row" aria-hidden="true">
+              {% for i in (1..5) %}
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              {% endfor %}
+            </div>
+            <span class="law-rating-score">{{ rating_val }}</span>
+            <span class="law-review-count">({{ rating_count }} Verified Reviews)</span>
+          </a>
         </div>
 
-        <!-- Product Title -->
-        <h1 class="law-product-title">{{ product.title }}</h1>
-
-        <!-- Reviews & Rating Summary -->
-        <div class="law-reviews-strip">
-          <div class="law-stars-row">
-            {% for i in (1..5) %}
-              <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            {% endfor %}
+        <!-- 2. Short Product Description -->
+        {% if product.description != blank %}
+          <div class="law-product-intro">
+            {{ product.description | strip_html | truncatewords: 28 }}
           </div>
-          <span class="law-rating-score">4.9</span>
-          <span class="law-review-count">(128 Verified Reviews)</span>
-          <span class="law-verified-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Certified Discreet
-          </span>
-        </div>
+        {% endif %}
 
-        <!-- Short Description Highlights -->
-        <div class="law-product-intro">
-          {% if product.description != blank %}
-            {{ product.description | strip_html | truncatewords: 34 }}
-          {% else %}
-            Engineered with body-safe, ultra-soft medical silicone for hyper-realistic sensations. Designed for complete ergonomic control and whisper-quiet discretion.
-          {% endif %}
-        </div>
-
-        <!-- Live Pricing Card -->
-        <div class="law-pricing-box">
-          <div class="law-price-row">
-            <span class="law-current-price" id="LawCurrentPrice">{{ price | money }}</span>
-            <span class="law-compare-price" id="LawComparePrice" {% unless on_sale %}style="display:none;"{% endunless %}>
-              {{ compare_price | money }}
-            </span>
-            <span class="law-discount-badge" id="LawDiscountBadge" {% unless on_sale %}style="display:none;"{% endunless %}>
-              SAVE {{ discount_pct }}%
-            </span>
+        <!-- 3. Price & Availability -->
+        <div class="law-pricing-stock-group">
+          <div class="law-pricing-box">
+            <div class="law-price-row">
+              <span class="law-current-price" id="LawCurrentPrice">{{ price | money }}</span>
+              <span class="law-compare-price" id="LawComparePrice" {% unless on_sale %}style="display:none;"{% endunless %}>
+                {{ compare_price | money }}
+              </span>
+              <span class="law-discount-badge" id="LawDiscountBadge" {% unless on_sale %}style="display:none;"{% endunless %}>
+                Save {{ discount_pct }}%
+              </span>
+            </div>
+            <div class="law-tax-note">
+              Inclusive of all taxes &bull; Free discreet shipping
+            </div>
           </div>
 
-          <div class="law-savings-text" id="LawSavingsText" {% unless on_sale %}style="display:none;"{% endunless %}>
-            You save {{ savings | money }} today
-          </div>
-
-          <div class="law-tax-note">
-            Inclusive of all taxes • 100% Free discreet shipping across India
+          <div class="law-stock-status {% unless current_variant.available %}is-sold-out{% endunless %}" id="LawStockStatus">
+            {% if current_variant.available %}
+              <span class="law-pulse-dot" aria-hidden="true"></span>
+              <span>In stock &mdash; Discreet dispatch within 24 hours</span>
+            {% else %}
+              <span>Out of stock</span>
+            {% endif %}
           </div>
         </div>
 
-        <!-- Live Stock Availability Indicator -->
-        <div class="law-stock-status" id="LawStockStatus">
-          {% if current_variant.available %}
-            <span class="law-pulse-dot"></span>
-            In Stock • Ready for Discreet Dispatch in 24 Hours
-          {% else %}
-            <span style="color:#EF4444;">Out of Stock • Notify When Available</span>
-          {% endif %}
-        </div>
-
-        <!-- Product Purchase Form -->
+        <!-- 4. Variant Selection, Quantity, Add to Cart & Buy Now -->
         {% form 'product', product, id: 'LawProductForm', class: 'law-product-form' %}
           <input type="hidden" name="id" id="LawVariantIdInput" value="{{ current_variant.id }}">
 
-          <!-- Variant Selector (if variants exist) -->
           {% unless product.has_only_default_variant %}
             <div class="law-variant-group">
               <div class="law-variant-label">
-                <span>Select Option:</span>
+                <span>Option:</span>
                 <span class="selected-val" id="LawSelectedVariantName">{{ current_variant.title }}</span>
               </div>
               <div class="law-variant-options">
                 {% for variant in product.variants %}
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     class="law-variant-btn {% if variant == current_variant %}active{% endif %} {% unless variant.available %}sold-out{% endunless %}"
                     data-variant-id="{{ variant.id }}"
                     data-variant-title="{{ variant.title | escape }}"
@@ -190,86 +170,59 @@
             </div>
           {% endunless %}
 
-          <!-- Quantity Picker & Add to Cart Action -->
-          <div class="law-action-row" style="margin-top: 14px;">
+          <div class="law-action-row">
             <div class="law-quantity-picker">
-              <button type="button" class="law-qty-btn" id="LawQtyMinus" aria-label="Decrease quantity">−</button>
+              <button type="button" class="law-qty-btn" id="LawQtyMinus" aria-label="Decrease quantity">&minus;</button>
               <input type="number" name="quantity" id="LawQuantityInput" class="law-qty-input" value="1" min="1" aria-label="Product quantity">
               <button type="button" class="law-qty-btn" id="LawQtyPlus" aria-label="Increase quantity">+</button>
             </div>
 
-            <button 
-              type="submit" 
-              name="add" 
-              id="LawAddToCartBtn" 
+            <button
+              type="submit"
+              name="add"
+              id="LawAddToCartBtn"
               class="law-btn-add-to-cart"
               {% unless current_variant.available %}disabled{% endunless %}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
               <span class="law-btn-text">
-                {% if current_variant.available %}ADD TO CART{% else %}SOLD OUT{% endif %}
+                {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
               </span>
             </button>
           </div>
 
-          <!-- Instant Buy Now Action -->
-          <div style="margin-top: 10px;">
-            <button 
-              type="button" 
-              id="LawBuyNowBtn" 
-              class="law-btn-buy-now"
-              {% unless current_variant.available %}disabled{% endunless %}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              BUY NOW WITH 1-CLICK
-            </button>
-          </div>
+          <button
+            type="button"
+            id="LawBuyNowBtn"
+            class="law-btn-buy-now"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            Buy now
+          </button>
         {% endform %}
 
-        <!-- Discreet Packaging & Trust Feature Strip -->
+        <!-- 5. Compact Privacy & Delivery Row -->
         <div class="law-trust-strip">
           <div class="law-trust-item">
-            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
             <div>
-              <div class="law-trust-item-text">100% Plain Box</div>
-              <div class="law-trust-item-sub">Zero product mention</div>
+              <div class="law-trust-item-text">Plain Packaging</div>
+              <div class="law-trust-item-sub">Unmarked parcel</div>
             </div>
           </div>
 
           <div class="law-trust-item">
-            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             <div>
               <div class="law-trust-item-text">Discreet Billing</div>
-              <div class="law-trust-item-sub">Generic name on statement</div>
+              <div class="law-trust-item-sub">Private statement</div>
             </div>
           </div>
 
           <div class="law-trust-item">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             <div>
               <div class="law-trust-item-text">Fast Dispatch</div>
-              <div class="law-trust-item-sub">Dispatched within 24h</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Delivery Timeline Micro-Widget -->
-        <div class="law-timeline-card">
-          <div class="law-timeline-steps">
-            <div class="law-step">
-              <div class="law-step-circle active">✓</div>
-              <div class="law-step-title">Order Placed</div>
-              <div class="law-step-desc">Today</div>
-            </div>
-            <div class="law-step">
-              <div class="law-step-circle active">2</div>
-              <div class="law-step-title">Discreet Dispatch</div>
-              <div class="law-step-desc">Within 24h</div>
-            </div>
-            <div class="law-step">
-              <div class="law-step-circle">3</div>
-              <div class="law-step-title">Doorstep Delivery</div>
-              <div class="law-step-desc">2–4 Days</div>
+              <div class="law-trust-item-sub">Ships in 24h</div>
             </div>
           </div>
         </div>
@@ -282,22 +235,20 @@
 <!-- ==========================================
      STICKY MOBILE BOTTOM PURCHASE BAR
      ========================================== -->
-<div class="law-sticky-mobile-bar" id="LawStickyMobileBar">
+<div class="law-sticky-mobile-bar" id="LawStickyMobileBar" aria-hidden="true">
   <div class="law-sticky-info">
-    <img 
-      class="law-sticky-thumb" 
-      src="{{ featured_img | image_url: width: 90, height: 90, crop: 'center' }}" 
-      alt="{{ product.title | escape }}"
-      width="44"
-      height="44"
-    >
     <div class="law-sticky-text">
       <span class="law-sticky-title">{{ product.title }}</span>
       <span class="law-sticky-price" id="LawStickyPrice">{{ price | money }}</span>
     </div>
   </div>
-  <button type="button" class="law-sticky-btn" id="LawStickyAddToCartBtn">
-    ADD TO CART
+  <button
+    type="button"
+    class="law-sticky-btn"
+    id="LawStickyAddToCartBtn"
+    {% unless current_variant.available %}disabled{% endunless %}
+  >
+    {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
   </button>
 </div>
 
@@ -305,7 +256,7 @@
      FULLSCREEN LIGHTBOX MODAL
      ========================================== -->
 <div class="law-lightbox-modal" id="LawLightboxModal" role="dialog" aria-modal="true" aria-label="Fullscreen image preview">
-  <button type="button" class="law-lightbox-close" id="LawCloseLightbox" aria-label="Close fullscreen view">✕</button>
+  <button type="button" class="law-lightbox-close" id="LawCloseLightbox" aria-label="Close fullscreen view">&times;</button>
   <img id="LawLightboxImg" class="law-lightbox-img" src="" alt="Enlarged product image">
 </div>
 
@@ -320,13 +271,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "Luxury Styling & Theme"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Primary Accent Color",
-      "default": "#FF2D96"
+      "content": "Product Page Settings"
     },
     {
       "type": "checkbox",

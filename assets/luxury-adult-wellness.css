@@ -12,12 +12,12 @@
   --law-bg-secondary: #1A1619;
   --law-bg-card: #241E23;
   --law-bg-card-hover: #2C2429;
-  /* Muted rose accent (replaces neon pink) */
-  --law-accent: #D3A3A7;
-  --law-accent-hover: #E0B8BC;
-  --law-accent-glow: rgba(211, 163, 167, 0.18);
-  --law-accent-subtle: rgba(211, 163, 167, 0.10);
-  --law-accent-text: #21171C;
+  /* Brand accent requested by user (#ED0D82) */
+  --law-accent: #ED0D82;
+  --law-accent-hover: #FF2E99;
+  --law-accent-glow: rgba(237, 13, 130, 0.25);
+  --law-accent-subtle: rgba(237, 13, 130, 0.12);
+  --law-accent-text: #FFFFFF;
   /* Text */
   --law-text-main: #F7EFEB;
   --law-text-secondary: #CEBFC2;
@@ -25,7 +25,7 @@
   /* Borders */
   --law-border: #49383F;
   --law-border-subtle: rgba(247, 239, 235, 0.08);
-  --law-border-focus: #D3A3A7;
+  --law-border-focus: #ED0D82;
   /* Radii */
   --law-radius-sm: 8px;
   --law-radius-md: 12px;
@@ -33,7 +33,7 @@
   --law-radius-pill: 9999px;
   /* Shadows */
   --law-shadow-card: 0 14px 40px rgba(0, 0, 0, 0.55);
-  --law-shadow-accent: 0 6px 24px rgba(211, 163, 167, 0.22);
+  --law-shadow-accent: 0 8px 26px rgba(237, 13, 130, 0.32);
   --law-transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Typography */
   --law-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -71,29 +71,62 @@ body.template-product,
 .law-product-section {
   background-color: var(--law-bg-main);
   color: var(--law-text-main);
-  padding: 30px 0 60px;
+  padding: 24px 0 56px;
   font-family: inherit;
   position: relative;
 }
 
 .law-container {
-  max-width: 1340px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
+@media (max-width: 767px) {
+  .law-product-section {
+    padding: 16px 0 36px;
+  }
+  .law-container {
+    padding: 0 16px;
+  }
+}
+
 .law-product-grid {
   display: grid;
-  grid-template-columns: 54% 46%;
-  gap: 48px;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 40px;
   align-items: start;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
+  .law-product-grid {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 899px) {
   .law-product-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 24px;
   }
+}
+
+@media (max-width: 767px) {
+  .law-product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .law-info-panel {
+    display: contents;
+  }
+  .law-title-rating-group { order: 1; }
+  .law-gallery-wrapper { order: 2; width: 100%; }
+  .law-pricing-stock-group { order: 3; }
+  .law-product-intro { order: 4; }
+  .law-product-form { order: 5; }
+  .law-trust-strip { order: 6; }
 }
 
 /* ==========================================================================
@@ -103,25 +136,26 @@ body.template-product,
   position: sticky;
   top: 90px;
   display: flex;
-  gap: 18px;
+  gap: 14px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .law-gallery-wrapper {
     position: relative;
     top: 0;
     flex-direction: column-reverse;
+    gap: 12px;
   }
 }
 
 /* Vertical Thumbnails */
 .law-thumbnails-col {
-  width: 82px;
+  width: 72px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 600px;
+  gap: 10px;
+  max-height: 560px;
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -129,36 +163,39 @@ body.template-product,
   display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .law-thumbnails-col {
     width: 100%;
     flex-direction: row;
     overflow-x: auto;
     max-height: none;
-    padding-bottom: 4px;
+    padding: 2px 2px 6px;
   }
 }
 
 .law-thumbnail-btn {
-  width: 82px;
-  height: 82px;
-  border-radius: var(--law-radius-md);
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 10px;
   border: 1px solid var(--law-border);
-  background: var(--law-bg-secondary);
+  background: var(--law-bg-card);
   padding: 0;
   cursor: pointer;
   transition: var(--law-transition);
   position: relative;
   overflow: hidden;
-  outline: none;
 }
 .law-thumbnail-btn:hover {
   border-color: var(--law-accent-hover);
-  transform: translateY(-2px);
+}
+.law-thumbnail-btn:focus-visible {
+  outline: 2px solid var(--law-accent);
+  outline-offset: 2px;
 }
 .law-thumbnail-btn.active {
-  border-color: var(--law-accent);
-  box-shadow: 0 0 0 2px var(--law-accent-glow), var(--law-shadow-accent);
+  border: 2px solid var(--law-accent);
+  box-shadow: 0 0 0 2px var(--law-accent-glow);
 }
 .law-thumbnail-btn img {
   width: 100%;
@@ -175,20 +212,34 @@ body.template-product,
   width: 100%;
   aspect-ratio: 1 / 1;
   position: relative;
-  background: radial-gradient(circle at center, #2C2229 0%, var(--law-bg-secondary) 100%);
+  background: var(--law-bg-card);
   border: 1px solid var(--law-border);
-  border-radius: var(--law-radius-lg);
+  border-radius: var(--law-radius-md);
   overflow: hidden;
-  box-shadow: var(--law-shadow-card);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@media (max-width: 768px) {
-  .law-main-viewport {
-    aspect-ratio: 1 / 1;
-    border-radius: var(--law-radius-md);
+.law-gallery-counter {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .law-gallery-counter {
+    display: inline-flex;
+    align-items: center;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 5;
+    background: rgba(21, 19, 23, 0.84);
+    border: 1px solid var(--law-border);
+    color: var(--law-text-main);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--law-radius-pill);
+    pointer-events: none;
   }
 }
 
@@ -201,17 +252,22 @@ body.template-product,
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 12px;
+  touch-action: pan-y;
+}
+.law-main-image-container:focus-visible {
+  outline: 2px solid var(--law-accent);
+  outline-offset: -2px;
 }
 
 .law-main-image-container img {
   width: 100%;
   height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   object-position: center;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+  transition: opacity 0.22s ease;
   display: block;
   user-select: none;
 }
@@ -1778,7 +1834,7 @@ h4.site-footer__section-title,
 
 .mini-cart-header .modal-header .close:hover {
   opacity: 1 !important;
-  color: #FF2D96 !important;
+  color: var(--law-accent) !important;
 }
 
 .js-mini-cart-content {
@@ -1925,3 +1981,468 @@ body {
 
 
 
+
+
+/* ==========================================================================
+   PRODUCT PAGE REDESIGN: HERO, DETAILS SPLIT, REVIEWS SPLIT, REC GRID, CHROME
+   ========================================================================== */
+.law-title-rating-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.law-reviews-strip {
+  text-decoration: none;
+  color: var(--law-text-secondary);
+}
+
+.law-pricing-stock-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.law-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.law-stock-status {
+  color: #8FD1AE;
+}
+.law-stock-status.is-sold-out {
+  color: #F28B82;
+}
+.law-pulse-dot {
+  background: #8FD1AE;
+  box-shadow: 0 0 0 0 rgba(143, 209, 174, 0.6);
+}
+
+.law-btn-add-to-cart,
+.law-btn-buy-now,
+.law-sticky-btn,
+.law-rec-btn {
+  white-space: nowrap;
+  min-height: 46px;
+}
+
+.law-btn-add-to-cart:focus-visible,
+.law-btn-buy-now:focus-visible,
+.law-qty-btn:focus-visible,
+.law-variant-btn:focus-visible,
+.law-accordion-header:focus-visible,
+.law-rec-btn:focus-visible,
+.law-action-circle-btn:focus-visible {
+  outline: 2px solid var(--law-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 479px) {
+  .law-action-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .law-quantity-picker {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .law-btn-add-to-cart,
+  .law-btn-buy-now {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .law-product-intro {
+    font-size: 16px;
+  }
+  .law-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* Section Headers */
+.law-section-header--left {
+  text-align: left;
+  max-width: 100%;
+  margin: 0 0 28px;
+}
+
+/* Details Two-Column Layout (Description Left + Accordions Right) */
+.law-details-section {
+  padding: 56px 0;
+  background: var(--law-bg-main);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.law-description-panel {
+  background: var(--law-bg-card);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  padding: 22px 24px;
+}
+
+.law-description-panel-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--law-accent);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--law-border);
+}
+
+.law-accordion-container {
+  max-width: 100%;
+  margin: 0;
+  gap: 10px;
+}
+.law-accordion-container--full {
+  grid-column: 1 / -1;
+}
+
+.law-accordion-item {
+  background: var(--law-bg-card);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+}
+
+.law-accordion-header {
+  min-height: 50px;
+  padding: 14px 20px;
+}
+
+@media (max-width: 899px) {
+  .law-details-section {
+    padding: 40px 0;
+  }
+  .law-details-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Privacy & Delivery Cards */
+.law-discreet-section {
+  padding: 56px 0;
+  background: var(--law-bg-main);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-discreet-card {
+  background: var(--law-bg-card);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  padding: 22px 16px;
+}
+
+.law-discreet-title {
+  font-family: inherit !important;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Reviews Two-Column Layout (Excerpts Left, Summary Right on Desktop) */
+.law-reviews-section {
+  padding: 56px 0;
+  background: var(--law-bg-main);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-reviews-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.law-reviews-split .law-reviews-cards-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.law-reviews-right .law-reviews-overview {
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 0;
+  background: var(--law-bg-card);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+}
+
+.law-reviews-right .law-rating-big-col {
+  border-right: none;
+  padding-right: 0;
+  border-bottom: 1px solid var(--law-border);
+  padding-bottom: 18px;
+}
+
+@media (max-width: 991px) {
+  .law-reviews-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .law-reviews-right {
+    order: -1;
+  }
+  .law-reviews-split .law-reviews-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Related Products Grid (4 Col Desktop, 2 Col Tablet & Mobile) */
+.law-recommendations-section {
+  padding: 56px 0;
+  background: var(--law-bg-main);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1023px) {
+  .law-rec-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+.law-rec-card {
+  background: var(--law-bg-card);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--law-transition);
+}
+.law-rec-card:hover {
+  border-color: var(--law-accent);
+  transform: translateY(-3px);
+}
+
+.law-rec-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--law-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.law-rec-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.law-rec-details {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 8px;
+}
+
+.law-rec-title {
+  font-family: inherit !important;
+  font-size: 15px;
+  font-weight: 600 !important;
+  line-height: 1.35;
+  margin: 0;
+}
+.law-rec-title a {
+  color: var(--law-text-main);
+  text-decoration: none;
+}
+.law-rec-title a:hover {
+  color: var(--law-accent);
+}
+
+.law-rec-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.law-rec-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--law-text-main);
+}
+.law-rec-compare {
+  font-size: 13px;
+  color: var(--law-text-muted);
+  text-decoration: line-through;
+}
+
+.law-rec-action {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.law-rec-btn {
+  width: 100%;
+  height: 44px;
+  background: var(--law-accent);
+  color: var(--law-accent-text);
+  border: none;
+  border-radius: var(--law-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--law-transition);
+}
+.law-rec-btn:hover {
+  background: var(--law-accent-hover);
+  color: var(--law-accent-text);
+}
+.law-rec-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   SCOPED PRODUCT PAGE HEADER, NEWSLETTER STRIP, FOOTER & CHROME
+   ========================================================================== */
+body.template-product .announcement-bar,
+body.template-product .announcement-wrapper {
+  background-color: #151317 !important;
+  color: #CEBFC2 !important;
+  border-bottom: 1px solid #49383F !important;
+}
+body.template-product .announcement-bar a,
+body.template-product .announcement-bar p,
+body.template-product .announcement-bar span {
+  color: #CEBFC2 !important;
+}
+
+body.template-product .zen-main-header {
+  background-color: #151317 !important;
+  border-bottom: 1px solid #49383F !important;
+}
+body.template-product .zen-search-input {
+  background-color: #241E23 !important;
+  border: 1px solid #49383F !important;
+  color: #F7EFEB !important;
+}
+body.template-product .zen-search-submit-btn {
+  background-color: #ED0D82 !important;
+  color: #FFFFFF !important;
+}
+body.template-product .zen-search-submit-btn svg {
+  stroke: #FFFFFF !important;
+}
+body.template-product .zen-cart-count,
+body.template-product .cart-count,
+body.template-product .header-cart-count {
+  background-color: #ED0D82 !important;
+  color: #FFFFFF !important;
+}
+body.template-product .zen-category-navbar {
+  background-color: #1A1619 !important;
+  border-bottom: 1px solid #49383F !important;
+}
+body.template-product .zen-category-nav-link {
+  color: #CEBFC2 !important;
+}
+body.template-product .zen-category-nav-link:hover,
+body.template-product .zen-category-fresh-picks {
+  color: #ED0D82 !important;
+}
+
+@media (max-width: 767px) {
+  body.template-product .zen-category-navbar {
+    display: none !important;
+  }
+  body.template-product .zen-main-header {
+    padding: 6px 0 !important;
+  }
+  body.template-product .mobile-bottom-dock {
+    display: none !important;
+  }
+  body.template-product {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Brand Pink Newsletter Strip (Product Page) */
+body.template-product .oc-newsletter-strip {
+  background-color: #ED0D82 !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid #49383F !important;
+}
+body.template-product .oc-newsletter-title,
+body.template-product .oc-newsletter-sub {
+  color: #FFFFFF !important;
+}
+body.template-product .oc-newsletter-svg rect,
+body.template-product .oc-newsletter-svg path,
+body.template-product .oc-newsletter-svg line {
+  stroke: #FFFFFF !important;
+}
+body.template-product .oc-newsletter-input {
+  background: #F7EFEB !important;
+  color: #21171C !important;
+  border-radius: 9999px 0 0 9999px !important;
+}
+body.template-product .oc-newsletter-btn {
+  background: #151317 !important;
+  color: #F7EFEB !important;
+  border-radius: 0 9999px 9999px 0 !important;
+}
+
+/* Dark Footer (Product Page) */
+body.template-product .oc-footer-root,
+body.template-product .oc-footer-main,
+body.template-product .oc-footer-apps-payments,
+body.template-product .oc-copyright-bar {
+  background-color: #151317 !important;
+  color: #CEBFC2 !important;
+  border-color: #49383F !important;
+}
+body.template-product .oc-col-title {
+  color: #F7EFEB !important;
+}
+body.template-product .oc-icon-pink svg {
+  stroke: #ED0D82 !important;
+}
+body.template-product .oc-social-btn {
+  background-color: #241E23 !important;
+  border: 1px solid #49383F !important;
+  color: #ED0D82 !important;
+}
+body.template-product .oc-back-to-top {
+  background-color: #ED0D82 !important;
+  border: 1px solid #ED0D82 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(237, 13, 130, 0.35) !important;
+}
+body.template-product .oc-back-to-top svg {
+  stroke: #FFFFFF !important;
+}

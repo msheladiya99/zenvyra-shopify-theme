@@ -1,144 +1,148 @@
 <!-- sections/luxury-adult-details.liquid -->
 <section class="law-details-section" id="LawDetails-{{ section.id }}">
   <div class="law-container">
-    <div class="law-section-header">
-      <span class="law-section-tag">{{ section.settings.tagline | default: 'Comprehensive Guide' }}</span>
+    <div class="law-section-header law-section-header--left">
       <h2 class="law-section-title">{{ section.settings.heading | default: 'Product Specifications & Care' }}</h2>
-      <p class="law-section-sub">{{ section.settings.subheading | default: 'Everything you need to know about material composition, proper hygiene, and usage guidance.' }}</p>
+      {% if section.settings.subheading != blank %}
+        <p class="law-section-sub">{{ section.settings.subheading }}</p>
+      {% endif %}
     </div>
 
-    <div class="law-accordion-container">
-      
-      <!-- 1. Full Product Description -->
-      <div class="law-accordion-item active">
-        <button type="button" class="law-accordion-header" aria-expanded="true">
-          <span>Complete Product Description</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content" style="max-height: 1000px;">
-          <div class="law-accordion-body">
-            {% if product.description != blank %}
-              <div class="law-rte-content">
-                {{ product.description }}
-              </div>
-            {% else %}
-              <p>Experience realistic, skin-like pleasure with the highest grade body-safe silicone. Crafted to deliver authentic sensations with full ergonomic control.</p>
-            {% endif %}
+    <div class="law-details-grid">
+      <!-- LEFT COLUMN: Open Description Panel -->
+      {% if product.description != blank %}
+        <div class="law-description-panel">
+          <div class="law-description-panel-head">Description</div>
+          <div class="law-rte-content">
+            {{ product.description }}
           </div>
         </div>
-      </div>
+      {% endif %}
 
-      <!-- 2. Technical Specifications Table -->
-      <div class="law-accordion-item">
-        <button type="button" class="law-accordion-header" aria-expanded="false">
-          <span>Technical Specifications & Materials</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content">
-          <div class="law-accordion-body">
-            <table class="law-specs-table">
-              <tbody>
-                <tr>
-                  <td>Primary Material</td>
-                  <td>Medical-Grade Ultra-Soft Silicone (Phthalate-Free & Body-Safe)</td>
-                </tr>
-                <tr>
-                  <td>Outer Shell</td>
-                  <td>Ergonomic Reinforced High-Gloss ABS Plastic</td>
-                </tr>
-                <tr>
-                  <td>Waterproof Rating</td>
-                  <td>100% Submersible (IPX7 Rated — Safe for bath & shower)</td>
-                </tr>
-                <tr>
-                  <td>Sound / Discretion</td>
-                  <td>Whisper-Quiet Operation (< 40 dB)</td>
-                </tr>
-                <tr>
-                  <td>Lubricant Compatibility</td>
-                  <td>Water-Based Lubricants Only (Avoid silicone-based lubes)</td>
-                </tr>
-                <tr>
-                  <td>Package Contents</td>
-                  <td>1x Product Unit, 1x Detachable Silicone Sleeve, 1x Instruction Manual, 1x Discreet Storage Pouch</td>
-                </tr>
-                <tr>
-                  <td>Origin & Inspection</td>
-                  <td>100% Factory Sealed & Quality Inspected Before Shipping</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- RIGHT COLUMN: Accordions (Specifications, How to Use, Cleaning, Discreet Shipping, Safety) -->
+      <div class="law-accordion-container {% if product.description == blank %}law-accordion-container--full{% endif %}">
+
+        <!-- 1. Technical Specifications -->
+        <div class="law-accordion-item">
+          <button type="button" class="law-accordion-header" aria-expanded="false" aria-controls="AccSpec-{{ section.id }}">
+            <span>Technical Specifications</span>
+            <span class="law-accordion-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="law-accordion-content" id="AccSpec-{{ section.id }}">
+            <div class="law-accordion-body">
+              <table class="law-specs-table">
+                <tbody>
+                  {% if product.vendor != blank %}
+                    <tr>
+                      <td>Brand</td>
+                      <td>{{ product.vendor }}</td>
+                    </tr>
+                  {% endif %}
+                  {% if product.type != blank %}
+                    <tr>
+                      <td>Category</td>
+                      <td>{{ product.type }}</td>
+                    </tr>
+                  {% endif %}
+                  {% if product.selected_or_first_available_variant.sku != blank %}
+                    <tr>
+                      <td>SKU</td>
+                      <td>{{ product.selected_or_first_available_variant.sku }}</td>
+                    </tr>
+                  {% endif %}
+                  <tr>
+                    <td>Material</td>
+                    <td>Body-safe, phthalate-free medical-grade silicone &amp; ABS</td>
+                  </tr>
+                  <tr>
+                    <td>Waterproof</td>
+                    <td>Splash-proof / easy-rinse detachable design</td>
+                  </tr>
+                  <tr>
+                    <td>Lubricant</td>
+                    <td>Water-based lubricants recommended</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 3. How to Use & Experience -->
-      <div class="law-accordion-item">
-        <button type="button" class="law-accordion-header" aria-expanded="false">
-          <span>How to Use & Best Experience</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content">
-          <div class="law-accordion-body">
-            <ul>
-              <li><strong>Preparation:</strong> Apply a generous amount of high-quality water-based lubricant both inside the sleeve and on your body for the smoothest, most realistic sensation.</li>
-              <li><strong>Insertion & Control:</strong> Gently insert and use the ergonomic outer casing to adjust pressure, stroke depth, and suction intensity to your preference.</li>
-              <li><strong>Exploration:</strong> Vary speed and angle of movement to stimulate different textured internal chambers.</li>
-              <li><strong>Pro Tip:</strong> Warm the detachable sleeve under lukewarm water before use for heightened realism and body-temperature comfort.</li>
-            </ul>
+        <!-- 2. How to Use -->
+        <div class="law-accordion-item">
+          <button type="button" class="law-accordion-header" aria-expanded="false" aria-controls="AccUse-{{ section.id }}">
+            <span>How to Use</span>
+            <span class="law-accordion-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="law-accordion-content" id="AccUse-{{ section.id }}">
+            <div class="law-accordion-body">
+              <ul>
+                <li>Clean thoroughly before first use with warm water and mild toy cleaner.</li>
+                <li>Apply a generous amount of water-based lubricant for comfort and smooth performance.</li>
+                <li>Adjust grip, pressure, or settings gradually to find your preferred rhythm.</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 4. Cleaning, Care & Hygiene -->
-      <div class="law-accordion-item">
-        <button type="button" class="law-accordion-header" aria-expanded="false">
-          <span>Cleaning, Care & Storage</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content">
-          <div class="law-accordion-body">
-            <ul>
-              <li><strong>Post-Use Cleaning:</strong> Detach the inner sleeve and rinse thoroughly with warm running water immediately after each session.</li>
-              <li><strong>Soap & Cleanser:</strong> Wash using a specialized antibacterial sex toy cleaner or mild, fragrance-free antibacterial soap. Never use alcohol, acetone, or harsh petroleum cleansers.</li>
-              <li><strong>Drying:</strong> Pat dry gently with a lint-free towel and allow to air dry completely inside and out before reassembling.</li>
-              <li><strong>Storage:</strong> Store in a cool, dry, dust-free place away from direct sunlight, extreme heat, and out of reach of children or pets.</li>
-            </ul>
+        <!-- 3. Cleaning & Storage -->
+        <div class="law-accordion-item">
+          <button type="button" class="law-accordion-header" aria-expanded="false" aria-controls="AccCare-{{ section.id }}">
+            <span>Cleaning &amp; Storage</span>
+            <span class="law-accordion-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="law-accordion-content" id="AccCare-{{ section.id }}">
+            <div class="law-accordion-body">
+              <ul>
+                <li>Wash immediately after each use with warm water and fragrance-free antibacterial soap or toy cleaner.</li>
+                <li>Pat dry with a lint-free cloth and allow to air dry completely before storing.</li>
+                <li>Keep in a cool, dry, dust-free place away from direct sunlight and extreme heat.</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 5. Discreet Shipping & Packaging Policy -->
-      <div class="law-accordion-item">
-        <button type="button" class="law-accordion-header" aria-expanded="false">
-          <span>100% Discreet Shipping & Privacy Guarantee</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content">
-          <div class="law-accordion-body">
-            <ul>
-              <li><strong>Plain Brown Carton:</strong> Every order is packed in a heavy-duty, tamper-evident plain cardboard box or bubble mailer with zero brand names, zero logos, and no mention of adult toys.</li>
-              <li><strong>Discreet Courier Label:</strong> The shipping label only lists generic sender logistics details. Couriers and delivery agents have no knowledge of the box contents.</li>
-              <li><strong>Bank Statement Privacy:</strong> Charges appear under a neutral corporate entity on your credit card or bank statement.</li>
-              <li><strong>Real-Time Tracking:</strong> Secure tracking link is sent via SMS and email so you know exactly when your discreet parcel arrives.</li>
-            </ul>
+        <!-- 4. Discreet Shipping -->
+        <div class="law-accordion-item">
+          <button type="button" class="law-accordion-header" aria-expanded="false" aria-controls="AccShip-{{ section.id }}">
+            <span>Discreet Shipping &amp; Privacy</span>
+            <span class="law-accordion-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="law-accordion-content" id="AccShip-{{ section.id }}">
+            <div class="law-accordion-body">
+              <ul>
+                <li>Packed in plain, unmarked outer packaging with zero product or store branding.</li>
+                <li>Shipping labels and bank statements use a neutral, inconspicuous descriptor.</li>
+                <li>Tracked delivery updates are sent privately via SMS and email.</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 6. Safety & Novelty Notice -->
-      <div class="law-accordion-item">
-        <button type="button" class="law-accordion-header" aria-expanded="false">
-          <span>Safety & Body-Safe Notice (18+)</span>
-          <span class="law-accordion-icon">▼</span>
-        </button>
-        <div class="law-accordion-content">
-          <div class="law-accordion-body">
-            <p>This product is sold strictly as an 18+ adult wellness novelty. For personal adult use only. Do not use on irritated, swollen, or open skin areas. Discontinue use immediately if irritation or discomfort occurs. Clean thoroughly before first use and after every subsequent use.</p>
+        <!-- 5. Safety Information -->
+        <div class="law-accordion-item">
+          <button type="button" class="law-accordion-header" aria-expanded="false" aria-controls="AccSafety-{{ section.id }}">
+            <span>Safety Information</span>
+            <span class="law-accordion-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="law-accordion-content" id="AccSafety-{{ section.id }}">
+            <div class="law-accordion-body">
+              <p>Intended strictly for adults aged 18+. For personal wellness use only. Do not use on irritated or broken skin, and discontinue use if discomfort occurs.</p>
+            </div>
           </div>
         </div>
-      </div>
 
+      </div>
     </div>
   </div>
 </section>
@@ -163,7 +167,7 @@
       "type": "textarea",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Everything you need to know about material composition, proper hygiene, and usage guidance."
+      "default": "Material composition, hygiene care, and discreet delivery details."
     }
   ],
   "presets": [
