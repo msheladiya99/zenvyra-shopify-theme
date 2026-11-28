@@ -205,16 +205,15 @@ body.template-product,
   display: block;
 }
 
-/* Main Display Viewport (Auto-fits image aspect ratio with zero gaps) */
+/* Main Display Viewport (Square box with full image contained) */
 .law-main-viewport {
   flex: 1 1 0%;
   min-width: 0;
   width: 100%;
-  aspect-ratio: auto;
-  height: auto;
+  aspect-ratio: 1 / 1;
   margin: 0 auto;
   position: relative;
-  background: var(--law-bg-card);
+  background: #FFFFFF;
   border: 1px solid var(--law-border);
   border-radius: var(--law-radius-md);
   overflow: hidden;
@@ -247,14 +246,15 @@ body.template-product,
 
 .law-main-image-container {
   width: 100%;
-  height: auto;
+  height: 100%;
   position: relative;
   cursor: zoom-in;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 16px;
+  box-sizing: border-box;
   touch-action: pan-y;
 }
 .law-main-image-container:focus-visible {
@@ -264,9 +264,9 @@ body.template-product,
 
 .law-main-image-container img {
   width: 100%;
-  height: auto;
+  height: 100%;
   max-width: 100%;
-  max-height: 640px;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
   transition: opacity 0.22s ease;
@@ -2242,18 +2242,19 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: var(--law-bg-secondary);
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 10px;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
 .law-rec-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
 }
