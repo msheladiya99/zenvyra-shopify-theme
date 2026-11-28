@@ -39,7 +39,7 @@
                 <span class="lh-men-badge lh-men-badge--offer">BESTSELLER</span>
               {% endif %}
               {% if prod.featured_image != blank %}
-                <img src="{{ prod.featured_image | image_url: width: 450, height: 450, crop: 'center' }}" alt="{{ prod.title | escape }}" loading="lazy" width="280" height="280">
+                <img src="{{ prod.featured_image | image_url: width: 800 }}" alt="{{ prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}">
               {% else %}
                 <div class="lh-men-placeholder">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
@@ -71,7 +71,7 @@
             <a href="/collections/all" class="lh-men-card-media">
               <span class="lh-men-badge lh-men-badge--offer">ON OFFER</span>
               {% if card_img != blank %}
-                <img src="{{ card_img | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="280" height="280" style="object-fit: cover; width: 100%; height: 100%; display: block;">
+                <img src="{{ card_img | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="280" height="280">
               {% else %}
                 <div class="lh-men-placeholder">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
@@ -145,18 +145,24 @@
   }
   .lh-men-card-media {
     position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     background: #FFFFFF;
-    padding-top: 100%;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
     overflow: hidden;
   }
   .lh-men-card-media img {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    padding: 12px;
+    object-position: center;
+    display: block;
     transition: transform 0.3s ease;
   }
   .lh-men-card:hover .lh-men-card-media img {
@@ -331,9 +337,6 @@
       gap: 10px;
     }
     .lh-men-card-media {
-      padding-top: 100%;
-    }
-    .lh-men-card-media img {
       padding: 8px;
     }
     .lh-men-card-info {
