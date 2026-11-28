@@ -84,14 +84,16 @@
               endif
             -%}
             <a 
-              href="{{ item_url }}" 
-              class="lh-cat-icon-card" 
-              {% if block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
+              href="{% if block.settings.coming_soon %}#coming-soon{% else %}{{ item_url }}{% endif %}" 
+              class="lh-cat-icon-card{% if block.settings.coming_soon %} lh-cat-icon-card--soon{% endif %}" 
+              {% if block.settings.coming_soon %}data-coming-soon="true" data-cat-title="{{ item_title | escape }}"{% elsif block.settings.open_new_tab %}target="_blank" rel="noopener"{% endif %}
               {{ block.shopify_attributes }}
             >
               <div class="lh-cat-icon-badge">
                 {% if block.settings.badge != blank %}
                   <span class="lh-cat-icon-tag">{{ block.settings.badge }}</span>
+                {% elsif block.settings.coming_soon %}
+                  <span class="lh-cat-icon-tag lh-cat-icon-tag--soon">SOON</span>
                 {% endif %}
 
                 {% if block.settings.custom_icon != blank %}
@@ -305,6 +307,21 @@
       </div>
     </div>
   </div>
+
+  <!-- Coming Soon / Out of Stock Modal -->
+  <div class="lh-cat-soon-modal" id="CatSoonModal-{{ section.id }}" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="CatSoonTitle-{{ section.id }}">
+    <div class="lh-cat-soon-backdrop" data-soon-close></div>
+    <div class="lh-cat-soon-dialog">
+      <button type="button" class="lh-cat-soon-close" data-soon-close aria-label="Close">&times;</button>
+      <span class="lh-cat-soon-pill">OUT OF STOCK &bull; COMING SOON</span>
+      <h3 class="lh-cat-soon-title" id="CatSoonTitle-{{ section.id }}">Coming Soon</h3>
+      <p class="lh-cat-soon-desc">This collection is currently out of stock and launching soon. Explore our available bestsellers in the meantime.</p>
+      <div class="lh-cat-soon-actions">
+        <a href="/collections/all" class="lh-cat-soon-btn-primary">Browse Available Products</a>
+        <button type="button" class="lh-cat-soon-btn-secondary" data-soon-close>Close</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -504,6 +521,15 @@
     z-index: 3;
     line-height: 1;
   }
+  .lh-cat-icon-tag--soon {
+    background: #14141D;
+    color: #FF58AD;
+    border: 1px solid rgba(255, 45, 150, 0.65);
+  }
+  .lh-cat-icon-card--soon .lh-cat-icon-badge svg,
+  .lh-cat-icon-card--soon .lh-cat-icon-badge img {
+    opacity: 0.78;
+  }
 
   /* Label */
   .lh-cat-icon-label {
@@ -613,7 +639,144 @@
       margin-top: 6px;
     }
   }
+
+  /* Coming Soon Modal */
+  .lh-cat-soon-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lh-cat-soon-modal.is-open {
+    display: flex;
+  }
+  .lh-cat-soon-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 12, 0.78);
+    backdrop-filter: blur(6px);
+  }
+  .lh-cat-soon-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: #14141D;
+    border: 1px solid rgba(255, 45, 150, 0.35);
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 45, 150, 0.15);
+  }
+  .lh-cat-soon-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lh-cat-soon-close:hover {
+    border-color: #FF2D96;
+    color: #FF58AD;
+  }
+  .lh-cat-soon-pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FF58AD;
+    background: rgba(255, 45, 150, 0.14);
+    border: 1px solid rgba(255, 45, 150, 0.4);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .lh-cat-soon-title {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .lh-cat-soon-desc {
+    margin: 0 0 20px 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #B4B4C4;
+  }
+  .lh-cat-soon-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .lh-cat-soon-btn-primary {
+    background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%);
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 8px;
+    letter-spacing: 0.03em;
+  }
+  .lh-cat-soon-btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
 </style>
+
+<script>
+  (function() {
+    const section = document.getElementById('CategoryIcons-{{ section.id }}');
+    const modal = document.getElementById('CatSoonModal-{{ section.id }}');
+    if (!section || !modal) return;
+    const titleEl = document.getElementById('CatSoonTitle-{{ section.id }}');
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    section.addEventListener('click', function(e) {
+      const card = e.target.closest('[data-coming-soon="true"]');
+      if (!card) return;
+      e.preventDefault();
+      const catTitle = card.getAttribute('data-cat-title') || 'Category';
+      if (titleEl) titleEl.textContent = catTitle + ' — Coming Soon';
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    modal.querySelectorAll('[data-soon-close]').forEach(function(el) {
+      el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -714,6 +877,12 @@
           "id": "badge",
           "label": "Badge Tag (Optional)",
           "info": "e.g. HOT, NEW, SALE"
+        },
+        {
+          "type": "checkbox",
+          "id": "coming_soon",
+          "label": "Mark as Coming Soon / Out of Stock",
+          "default": false
         },
         {
           "type": "checkbox",

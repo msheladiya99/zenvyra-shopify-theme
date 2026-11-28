@@ -54,7 +54,8 @@
           "settings": {
             "title": "Penis Sleeve",
             "icon_type": "penis_sleeve",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "coming_soon": true
           }
         },
         "cat_6": {
@@ -62,7 +63,8 @@
           "settings": {
             "title": "Cock Ring",
             "icon_type": "cock_ring",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "coming_soon": true
           }
         },
         "cat_7": {
@@ -70,7 +72,8 @@
           "settings": {
             "title": "Anal Toy",
             "icon_type": "anal_toy",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "coming_soon": true
           }
         },
         "cat_8": {
@@ -86,7 +89,8 @@
           "settings": {
             "title": "BDSM",
             "icon_type": "bdsm",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "coming_soon": true
           }
         },
         "cat_10": {
@@ -94,7 +98,8 @@
           "settings": {
             "title": "Lubricant",
             "icon_type": "lubricant",
-            "link": "/collections/all"
+            "link": "/collections/all",
+            "coming_soon": true
           }
         }
       },

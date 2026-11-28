@@ -392,13 +392,135 @@
         {%- endif -%}
 
         <!-- Quick Category Filter Pills -->
-        <div class="zen-cat-pills-wrap">
-          <a href="/collections/all" class="zen-cat-pill {% if collection.handle == 'all' %}active{% endif %}">✦ All Devices</a>
-          <a href="/collections/all?filter.p.m.custom.gender=women" class="zen-cat-pill">Luxury for Women</a>
-          <a href="/collections/all?filter.p.m.custom.gender=men" class="zen-cat-pill">Luxury for Men</a>
-          <a href="/collections/all?sort_by=best-selling" class="zen-cat-pill">Bestsellers 🔥</a>
-          <a href="/collections/all?sort_by=price-descending" class="zen-cat-pill">Premium Dual-Action</a>
+        <div class="zen-cat-pills-wrap" id="ZenCatPills-{{ section.id }}">
+          {%- for i in (1..5) -%}
+            {%- liquid
+              assign title_key = 'pill_' | append: i | append: '_title'
+              assign col_key = 'pill_' | append: i | append: '_collection'
+              assign prod_key = 'pill_' | append: i | append: '_product'
+              assign link_key = 'pill_' | append: i | append: '_link'
+
+              assign pill_title = section.settings[title_key]
+              assign pill_col_handle = section.settings[col_key]
+              assign pill_prod_handle = section.settings[prod_key]
+              assign pill_url = section.settings[link_key]
+              assign pill_active = false
+
+              if pill_col_handle != blank
+                assign pill_col = collections[pill_col_handle]
+                if pill_col != empty
+                  if pill_url == blank
+                    assign pill_url = pill_col.url
+                  endif
+                  if pill_title == blank
+                    assign pill_title = pill_col.title
+                  endif
+                  if collection.handle == pill_col.handle
+                    assign pill_active = true
+                  endif
+                endif
+              elsif pill_prod_handle != blank
+                assign pill_prod = all_products[pill_prod_handle]
+                if pill_prod != empty
+                  if pill_url == blank
+                    assign pill_url = pill_prod.url
+                  endif
+                  if pill_title == blank
+                    assign pill_title = pill_prod.title
+                  endif
+                endif
+              endif
+
+              if pill_url == blank
+                if i == 1
+                  assign pill_url = '/collections/all'
+                elsif i == 4
+                  assign pill_url = '/collections/all?sort_by=best-selling'
+                elsif i == 5
+                  assign pill_url = '/collections/all?sort_by=price-descending'
+                else
+                  assign pill_url = '/collections/all'
+                endif
+              endif
+
+              if pill_url == '/collections/all' and collection.handle == 'all'
+                assign pill_active = true
+              endif
+            -%}
+            {%- if pill_title != blank -%}
+              <a href="{{ pill_url }}" class="zen-cat-pill{% if pill_active %} active{% endif %}">{{ pill_title }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign pill_url = block.settings.link
+                assign pill_title = block.settings.title
+                assign pill_active = false
+                if block.settings.collection != blank
+                  assign pill_col = collections[block.settings.collection]
+                  if pill_col != empty
+                    if pill_url == blank
+                      assign pill_url = pill_col.url
+                    endif
+                    if pill_title == blank
+                      assign pill_title = pill_col.title
+                    endif
+                    if collection.handle == pill_col.handle
+                      assign pill_active = true
+                    endif
+                  endif
+                elsif block.settings.product != blank
+                  assign pill_prod = all_products[block.settings.product]
+                  if pill_prod != empty
+                    if pill_url == blank
+                      assign pill_url = pill_prod.url
+                    endif
+                    if pill_title == blank
+                      assign pill_title = pill_prod.title
+                    endif
+                  endif
+                endif
+                if pill_url == blank
+                  assign pill_url = '/collections/all'
+                endif
+                if pill_title == blank
+                  assign pill_title = 'Collection'
+                endif
+                if pill_url == '/collections/all' and collection.handle == 'all'
+                  assign pill_active = true
+                endif
+              -%}
+              <a href="{{ pill_url }}" class="zen-cat-pill{% if pill_active %} active{% endif %}" {{ block.shopify_attributes }}>{{ pill_title }}</a>
+            {%- endfor -%}
+          {%- endif -%}
         </div>
+        <script>
+          (function() {
+            var wrap = document.getElementById('ZenCatPills-{{ section.id }}');
+            if (!wrap) return;
+            var currentFull = window.location.pathname + window.location.search;
+            var pills = wrap.querySelectorAll('.zen-cat-pill');
+            var matched = false;
+            pills.forEach(function(pill) {
+              var href = pill.getAttribute('href');
+              if (href && href !== '/collections/all' && currentFull === href) {
+                matched = true;
+              }
+            });
+            if (matched) {
+              pills.forEach(function(pill) {
+                var href = pill.getAttribute('href');
+                if (currentFull === href) {
+                  pill.classList.add('active');
+                } else {
+                  pill.classList.remove('active');
+                }
+              });
+            }
+          })();
+        </script>
 
         <!-- Trust Badges Strip -->
         <div class="zen-banner-trust-strip">
@@ -521,7 +643,7 @@
 
 {%- endif -%}
 
-{%- if linklists[section.settings.link_list_head].title != blank and section.settings.enable_collection -%}
+{%- if section.settings.style_banner != 'full' and linklists[section.settings.link_list_head].title != blank and section.settings.enable_collection -%}
   <div class="container">
     <ul class="site-head__list list-inline text-center py-4 collection-list border-bottom">
         {%- for link in linklists[section.settings.link_list_head].links -%}
@@ -802,7 +924,146 @@
       "id": "link_list_head",
       "type": "link_list",
       "label": "Menu",
-      "info": "This menu won't show dropdown items"
+      "info": "Used when no Category Pill blocks are added below"
+    },
+    {
+      "type": "header",
+      "content": "Banner Filter Buttons (Pills)"
+    },
+    {
+      "type": "text",
+      "id": "pill_1_title",
+      "label": "Button 1 Name",
+      "default": "✦ All Devices"
+    },
+    {
+      "type": "collection",
+      "id": "pill_1_collection",
+      "label": "Button 1 Collection"
+    },
+    {
+      "type": "product",
+      "id": "pill_1_product",
+      "label": "Button 1 Product"
+    },
+    {
+      "type": "url",
+      "id": "pill_1_link",
+      "label": "Button 1 Custom Link"
+    },
+    {
+      "type": "text",
+      "id": "pill_2_title",
+      "label": "Button 2 Name",
+      "default": "Luxury for Women"
+    },
+    {
+      "type": "collection",
+      "id": "pill_2_collection",
+      "label": "Button 2 Collection"
+    },
+    {
+      "type": "product",
+      "id": "pill_2_product",
+      "label": "Button 2 Product"
+    },
+    {
+      "type": "url",
+      "id": "pill_2_link",
+      "label": "Button 2 Custom Link"
+    },
+    {
+      "type": "text",
+      "id": "pill_3_title",
+      "label": "Button 3 Name",
+      "default": "Luxury for Men"
+    },
+    {
+      "type": "collection",
+      "id": "pill_3_collection",
+      "label": "Button 3 Collection"
+    },
+    {
+      "type": "product",
+      "id": "pill_3_product",
+      "label": "Button 3 Product"
+    },
+    {
+      "type": "url",
+      "id": "pill_3_link",
+      "label": "Button 3 Custom Link"
+    },
+    {
+      "type": "text",
+      "id": "pill_4_title",
+      "label": "Button 4 Name",
+      "default": "Bestsellers 🔥"
+    },
+    {
+      "type": "collection",
+      "id": "pill_4_collection",
+      "label": "Button 4 Collection"
+    },
+    {
+      "type": "product",
+      "id": "pill_4_product",
+      "label": "Button 4 Product"
+    },
+    {
+      "type": "url",
+      "id": "pill_4_link",
+      "label": "Button 4 Custom Link"
+    },
+    {
+      "type": "text",
+      "id": "pill_5_title",
+      "label": "Button 5 Name",
+      "default": "Premium Dual-Action"
+    },
+    {
+      "type": "collection",
+      "id": "pill_5_collection",
+      "label": "Button 5 Collection"
+    },
+    {
+      "type": "product",
+      "id": "pill_5_product",
+      "label": "Button 5 Product"
+    },
+    {
+      "type": "url",
+      "id": "pill_5_link",
+      "label": "Button 5 Custom Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_pill",
+      "name": "Category Pill",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Pill Label",
+          "default": "Category"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection (Optional)"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product (Optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link (Optional)",
+          "info": "Overrides collection/product link if set"
+        }
+      ]
     }
   ]
 }

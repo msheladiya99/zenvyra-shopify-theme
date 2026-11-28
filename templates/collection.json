@@ -3,6 +3,16 @@
     "collection-banner": {
       "type": "main-collection-banner",
       "settings": {
+        "pill_1_title": "✦ All Devices",
+        "pill_1_link": "/collections/all",
+        "pill_2_title": "Luxury for Women",
+        "pill_2_collection": "shop-for-her",
+        "pill_3_title": "Luxury for Men",
+        "pill_3_collection": "shop-for-him",
+        "pill_4_title": "Bestsellers 🔥",
+        "pill_4_link": "/collections/all?sort_by=best-selling",
+        "pill_5_title": "Premium Dual-Action",
+        "pill_5_link": "/collections/all?sort_by=price-descending",
         "show_breadcrumb": true,
         "width_breadcrumb": "container-fluid",
         "show_collection_description": true,
