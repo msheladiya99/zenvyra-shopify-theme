@@ -158,7 +158,8 @@
     }
     .cart-right .cart__note,
     [data-section-type="cart"] textarea.cart__note {
-      min-height: 58px;
+      min-height: 44px;
+      height: 44px;
       margin-bottom: 10px;
     }
     [data-section-type="cart"] .cart__image {
@@ -172,8 +173,25 @@
     width: 38px;
   }
   .qty-mobile{
-    width: 116px;
-    margin: 8px 0;
+    width: 112px;
+    margin: 0;
+  }
+  .zen-cart-mob-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .zen-cart-mob-remove {
+    color: #9E9EB0 !important;
+    text-decoration: underline !important;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .zen-cart-mob-remove:hover {
+    color: #FF58AD !important;
   }
   .qty-mobile .js-qty {
     display: flex !important;
@@ -197,7 +215,13 @@
     justify-content: center !important;
     flex-shrink: 0 !important;
   }
+  .qty-mobile .js-qty__minus {
+    order: 1 !important;
+    background: rgba(255, 45, 150, 0.18) !important;
+    color: #FF58AD !important;
+  }
   .qty-mobile .js-qty__input{
+    order: 2 !important;
     height: 36px !important;
     min-height: 36px !important;
     padding: 0 !important;
@@ -207,6 +231,10 @@
     text-align: center !important;
     flex: 1 !important;
     min-width: 0 !important;
+    font-weight: 700;
+  }
+  .qty-mobile .js-qty__plus {
+    order: 3 !important;
   }
   .block-coupon-cart .card-coupon{
     border-top:none;
@@ -250,12 +278,12 @@
                             width="{{ item.image.width | default: 240 }}"
                             height="{{ item.image.height | default: 240 }}">
                         </a>
-                        <div class="d-flex d-lg-none pl-4 flex-column text-left">
-                          <a href="{{ item.url }}" class="h6 text-body">
+                        <div class="d-flex d-lg-none pl-3 flex-column text-left" style="flex: 1; min-width: 0;">
+                          <a href="{{ item.url }}" class="h6 text-body" style="font-size: 14px; line-height: 1.35; margin-bottom: 6px;">
                             {{ item.product.title }}
                           </a>
                           {% unless item.variant.title contains 'Default' %}
-                            <p>{{ item.variant.title }}</p>
+                            <p style="font-size: 12px; margin-bottom: 4px;">{{ item.variant.title }}</p>
                           {% endunless %}
                           {%- liquid
                             assign property_size = item.properties | size
@@ -278,20 +306,20 @@
                             {% if item.original_line_price != item.line_price %}
                               <small class="cart-item__original-price cart__item-total"><s>{{ item.original_line_price | money }}</s></small><br>
                             {% endif %}
-                            <span class="cart__item-total text-body">
+                            <span class="cart__item-total" style="color: #FF58AD !important; font-weight: 700; font-size: 14px;">
                               {{ item.line_price | money }}
                             </span>
                             {% for discount in item.discounts %}
                               <p class="cart-item__discount cart__item-total">{{ discount.title }}</p>
                             {% endfor %}
                           </div>
-                          <div class="qty-mobile">
-                            <label for="Updates_{{ item.key }}" class="cart__quantity-label hide">{{ 'cart.label.quantity' | t }}</label>
-                            <input type="number" name="updates[]" id="Updates_{{ item.key }}" class="cart__quantity" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" aria-label="{{ 'cart.label.quantity' | t }}">
+                          <div class="zen-cart-mob-actions">
+                            <div class="qty-mobile">
+                              <label for="Updates_{{ item.key }}" class="cart__quantity-label hide">{{ 'cart.label.quantity' | t }}</label>
+                              <input type="number" name="updates[]" id="Updates_{{ item.key }}" class="cart__quantity" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" aria-label="{{ 'cart.label.quantity' | t }}">
+                            </div>
+                            <a class="zen-cart-mob-remove" href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
                           </div>
-                          <p>
-                            <a class="small" href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
-                          </p>
                         </div>
                       </div>
                     </td>
