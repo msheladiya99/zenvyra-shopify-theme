@@ -22,44 +22,7 @@
     <div class="lh-women-grid">
       {% if featured_coll != blank and featured_coll.products.size > 0 %}
         {% for prod in featured_coll.products limit: prod_limit %}
-          {%- liquid
-            assign current_variant = prod.selected_or_first_available_variant
-            assign on_sale = false
-            if current_variant.compare_at_price > current_variant.price
-              assign on_sale = true
-            endif
-          -%}
-          <div class="lh-women-card">
-            <a href="{{ prod.url }}" class="lh-women-card-media">
-              {% if on_sale %}
-                <span class="lh-women-badge lh-women-badge--offer">ON OFFER</span>
-              {% elsif prod.available == false %}
-                <span class="lh-women-badge lh-women-badge--soldout">SOLD OUT</span>
-              {% else %}
-                <span class="lh-women-badge lh-women-badge--offer">BESTSELLER</span>
-              {% endif %}
-              {% if prod.featured_image != blank %}
-                <img src="{{ prod.featured_image | image_url: width: 800 }}" alt="{{ prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}">
-              {% else %}
-                <div class="lh-women-placeholder">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>
-                </div>
-              {% endif %}
-            </a>
-            <div class="lh-women-card-info">
-              <span class="lh-women-brand">{{ prod.vendor | default: 'ZENVYRA WOMEN' }}</span>
-              <h3 class="lh-women-prod-title">
-                <a href="{{ prod.url }}">{{ prod.title }}</a>
-              </h3>
-              <div class="lh-women-stars">★★★★★ <span class="lh-women-reviews">4.9</span></div>
-              <div class="lh-women-pricing">
-                {% if on_sale %}
-                  <span class="lh-women-compare">{{ current_variant.compare_at_price | money }}</span>
-                {% endif %}
-                <span class="lh-women-price">{{ current_variant.price | money }}</span>
-              </div>
-            </div>
-          </div>
+          {% render 'product-card', product: prod %}
         {% endfor %}
       {% else %}
         <!-- Curated Reserve Cards shown ONLY when no Shopify products exist yet in the store -->
@@ -254,12 +217,13 @@
   .lh-women-card--viewall {
     background: linear-gradient(135deg, #7A0A44 0%, #B80F65 50%, #E6007A 100%);
     border-color: #FF2D96;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 24px 16px;
-    min-height: 280px;
+    min-height: 230px;
   }
   .lh-women-viewall-inner {
     display: flex;

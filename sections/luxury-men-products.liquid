@@ -22,44 +22,7 @@
     <div class="lh-men-grid">
       {% if featured_coll != blank and featured_coll.products.size > 0 %}
         {% for prod in featured_coll.products limit: prod_limit %}
-          {%- liquid
-            assign current_variant = prod.selected_or_first_available_variant
-            assign on_sale = false
-            if current_variant.compare_at_price > current_variant.price
-              assign on_sale = true
-            endif
-          -%}
-          <div class="lh-men-card">
-            <a href="{{ prod.url }}" class="lh-men-card-media">
-              {% if on_sale %}
-                <span class="lh-men-badge lh-men-badge--offer">ON OFFER</span>
-              {% elsif prod.available == false %}
-                <span class="lh-men-badge lh-men-badge--soldout">SOLD OUT</span>
-              {% else %}
-                <span class="lh-men-badge lh-men-badge--offer">BESTSELLER</span>
-              {% endif %}
-              {% if prod.featured_image != blank %}
-                <img src="{{ prod.featured_image | image_url: width: 800 }}" alt="{{ prod.title | escape }}" loading="lazy" width="{{ prod.featured_image.width }}" height="{{ prod.featured_image.height }}">
-              {% else %}
-                <div class="lh-men-placeholder">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
-                </div>
-              {% endif %}
-            </a>
-            <div class="lh-men-card-info">
-              <span class="lh-men-brand">{{ prod.vendor | default: 'ZENVYRA MEN' }}</span>
-              <h3 class="lh-men-prod-title">
-                <a href="{{ prod.url }}">{{ prod.title }}</a>
-              </h3>
-              <div class="lh-men-stars">★★★★★ <span class="lh-men-reviews">4.9</span></div>
-              <div class="lh-men-pricing">
-                {% if on_sale %}
-                  <span class="lh-men-compare">{{ current_variant.compare_at_price | money }}</span>
-                {% endif %}
-                <span class="lh-men-price">{{ current_variant.price | money }}</span>
-              </div>
-            </div>
-          </div>
+          {% render 'product-card', product: prod %}
         {% endfor %}
       {% else %}
         <!-- Curated Reserve Cards shown ONLY when no Shopify products exist yet in the store -->
@@ -259,12 +222,13 @@
   .lh-men-card--viewall {
     background: linear-gradient(135deg, #7A0A44 0%, #B80F65 50%, #E6007A 100%);
     border-color: #FF2D96;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 24px 16px;
-    min-height: 280px;
+    min-height: 230px;
   }
   .lh-men-viewall-inner {
     display: flex;
