@@ -4494,11 +4494,11 @@ theme.miniCart = (function () {
           }
 
           var imgHtml = imgSrc 
-            ? `<img src="${imgSrc}" alt="${(product.title || '').replace(/"/g, '&quot;')}" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none';"/>` 
+            ? `<img src="${imgSrc}" alt="${(product.title || '').replace(/"/g, '&quot;')}" width="75" height="75" style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;" onerror="this.style.display='none';"/>` 
             : `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>`;
 
           htmlCart += `<div class="mini-cart-item">`;
-          htmlCart += `	<a class="mini-cart-image" href="${product.url}"> <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">`;
+          htmlCart += `	<a class="mini-cart-image" href="${product.url}"> <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px; background: #FFFFFF; padding: 4px; box-sizing: border-box;">`;
           htmlCart += `		${imgHtml}`;
           htmlCart += `	</span></a>`;
           htmlCart += `	<div class="mini-cart-meta">`;

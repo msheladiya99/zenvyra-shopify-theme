@@ -59,9 +59,9 @@
           {%- for item in cart.items limit: 8 -%}
             <div class="mini-cart-item">
               <a class="mini-cart-image" href="{{ item.url }}">
-                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">
+                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px; background: #FFFFFF; padding: 4px; box-sizing: border-box;">
                   {%- if item.image != blank -%}
-                    <img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
                   {%- else -%}
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
                   {%- endif -%}
@@ -310,9 +310,9 @@
           {%- for item in cart.items limit: 5 -%}
             <div class="mini-cart-item">
               <a class="mini-cart-image" href="{{ item.url }}">
-                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px;">
+                <span class="d-block mini-cart-img auto" style="width: 75px; height: 75px; position: relative; overflow: hidden; border-radius: 8px; background: #FFFFFF; padding: 4px; box-sizing: border-box;">
                   {%- if item.image != blank -%}
-                    <img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" loading="lazy" width="75" height="75" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
                   {%- else -%}
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
                   {%- endif -%}
