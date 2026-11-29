@@ -52,11 +52,21 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
   @media(max-width:991px){
+    [data-section-type="cart"] {
+      padding: 14px 0 96px !important;
+    }
     [data-section-type="cart"] .responsive-table__row {
       border: 1px solid rgba(255, 255, 255, 0.1) !important;
       border-radius: 14px !important;
-      margin-bottom: 14px !important;
+      margin-bottom: 12px !important;
       overflow: hidden;
+    }
+    [data-section-type="cart"] .responsive-table__row td,
+    [data-section-type="cart"] .cart__row td {
+      border: none !important;
+    }
+    [data-section-type="cart"] .cart__cell--image {
+      padding: 14px !important;
     }
   }
   [data-section-type="cart"] .cart__cell--image {
@@ -143,8 +153,13 @@
   }
   @media(max-width:749px){
     .cart-right{
-      padding: 1.5rem 1.25rem;
-      margin-top: 16px;
+      padding: 1.15rem 1rem;
+      margin-top: 8px;
+    }
+    .cart-right .cart__note,
+    [data-section-type="cart"] textarea.cart__note {
+      min-height: 58px;
+      margin-bottom: 10px;
     }
     [data-section-type="cart"] .cart__image {
       width: 76px !important;
@@ -157,11 +172,41 @@
     width: 38px;
   }
   .qty-mobile{
-    width: 120px;
+    width: 116px;
     margin: 8px 0;
   }
+  .qty-mobile .js-qty {
+    display: flex !important;
+    align-items: stretch !important;
+    height: 36px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #181824 !important;
+  }
+  .qty-mobile .js-qty__adjust {
+    position: static !important;
+    width: 34px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
   .qty-mobile .js-qty__input{
-    height: 40px;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    flex: 1 !important;
+    min-width: 0 !important;
   }
   .block-coupon-cart .card-coupon{
     border-top:none;
