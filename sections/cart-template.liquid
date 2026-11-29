@@ -252,11 +252,278 @@
     line-height: var(--g-input-height);
     padding: 0 1rem;
   }
+
+  /* Mobile Cart Layout Matching Cart Drawer 1:1 */
+  .zen-mob-cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 16px;
+  }
+  .zen-mob-cart-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0;
+  }
+  .zen-mob-cart-title span {
+    color: #FF2D96;
+    margin-left: 4px;
+  }
+  .zen-mob-cart-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .zen-mob-cart-img {
+    width: 75px;
+    min-width: 75px;
+    height: 75px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    padding: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .zen-mob-cart-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+  .zen-mob-cart-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .zen-mob-cart-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 5px;
+  }
+  .zen-mob-cart-price {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #FF2D96;
+    margin-bottom: 10px;
+  }
+  .zen-mob-cart-price .zen-mob-x {
+    color: #B4B4C4;
+    font-weight: 500;
+    margin: 0 2px;
+  }
+  .zen-mob-cart-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .zen-mob-qty {
+    display: inline-flex;
+    align-items: stretch;
+    width: 100px;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #14141D;
+  }
+  .zen-mob-qty-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .zen-mob-qty-minus {
+    background: rgba(255, 45, 150, 0.16);
+    color: #FF58AD;
+  }
+  .zen-mob-qty-input {
+    width: 36px;
+    min-width: 0;
+    height: 32px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    -moz-appearance: textfield;
+  }
+  .zen-mob-qty-input::-webkit-inner-spin-button,
+  .zen-mob-qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .zen-mob-remove {
+    color: #9E9EB0 !important;
+    text-decoration: underline !important;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .zen-mob-note-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 13px 0;
+    margin: 14px 0 12px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .zen-mob-note-box {
+    display: none;
+    margin-bottom: 14px;
+  }
+  .zen-mob-note-box.is-open {
+    display: block;
+  }
+  .zen-mob-note-box textarea {
+    width: 100%;
+    min-height: 70px;
+    background: #14141D;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .zen-mob-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .zen-mob-total-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .zen-mob-total-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .zen-mob-taxes {
+    font-size: 12px;
+    color: #9E9EB0;
+    margin: 0 0 16px;
+  }
+  .zen-mob-checkout-btn {
+    width: 100%;
+    height: 48px;
+    background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 22px rgba(255, 45, 150, 0.35);
+    cursor: pointer;
+  }
 </style>
 <div data-section-id="{{ section.id }}" data-section-type="cart">
   <div class="container">
     {% if cart.item_count > 0 %}
 
+      <!-- Mobile Cart View (1:1 Same as Cart Drawer) -->
+      <div class="d-block d-lg-none">
+        <div class="zen-mob-cart-header">
+          <h2 class="zen-mob-cart-title">Cart <span>({{ cart.item_count }})</span></h2>
+        </div>
+
+        <form action="/cart" method="post" novalidate class="zen-mob-cart-form">
+          {% for item in cart.items %}
+            <div class="zen-mob-cart-item" data-line="{{ forloop.index }}">
+              <a href="{{ item.url | within: collections.all }}" class="zen-mob-cart-img">
+                {%- if item.image != blank -%}
+                  <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" loading="lazy" width="{{ item.image.width | default: 240 }}" height="{{ item.image.height | default: 240 }}">
+                {%- else -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                {%- endif -%}
+              </a>
+              <div class="zen-mob-cart-meta">
+                <a href="{{ item.url }}" class="zen-mob-cart-name">{{ item.product.title | default: item.title }}</a>
+                {% unless item.variant.title contains 'Default' %}
+                  <div style="font-size: 11.5px; color: #9E9EB0; margin-bottom: 4px;">{{ item.variant.title }}</div>
+                {% endunless %}
+                <div class="zen-mob-cart-price">
+                  {{ item.final_price | money }} <span class="zen-mob-x">x</span> {{ item.quantity }}
+                </div>
+                <div class="zen-mob-cart-actions">
+                  <div class="zen-mob-qty">
+                    <button type="button" class="zen-mob-qty-btn zen-mob-qty-minus" data-line="{{ forloop.index }}" aria-label="Decrease quantity">&minus;</button>
+                    <input type="number" name="updates[]" class="zen-mob-qty-input" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}" aria-label="Quantity">
+                    <button type="button" class="zen-mob-qty-btn zen-mob-qty-plus" data-line="{{ forloop.index }}" aria-label="Increase quantity">+</button>
+                  </div>
+                  <a class="zen-mob-remove" href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+          {% if section.settings.cart_notes_enable %}
+            <button type="button" class="zen-mob-note-toggle" id="ZenMobNoteToggle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Order Note</span>
+            </button>
+            <div class="zen-mob-note-box" id="ZenMobNoteBox">
+              <textarea name="note" placeholder="{{ 'cart.general.note' | t }}">{{ cart.note }}</textarea>
+            </div>
+          {% endif %}
+
+          <div class="zen-mob-total-row">
+            <span class="zen-mob-total-label">{{ 'cart.general.total' | t }}:</span>
+            <span class="zen-mob-total-val">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="zen-mob-taxes">Taxes And Shipping Calculated At Checkout</p>
+          <div class="shiprocket-headless" data-type="cart"></div>
+          <button type="submit" name="checkout" class="zen-mob-checkout-btn">{{ 'cart.general.checkout' | t }}</button>
+        </form>
+      </div>
+
+      <!-- Desktop Cart View -->
+      <div class="d-none d-lg-block">
       <h2 class="text-left h3 mb-lg-5 mb-3 mt-3">{{ 'cart.general.title' | t }}</h2>
       <form action="/cart" method="post" novalidate class="cart pb-5 mb-4">
         <div class="row">
@@ -503,6 +770,56 @@
         </div>
         
       </form>
+      </div>
+      <script>
+        (function() {
+          var noteBtn = document.getElementById('ZenMobNoteToggle');
+          var noteBox = document.getElementById('ZenMobNoteBox');
+          if (noteBtn && noteBox) {
+            noteBtn.addEventListener('click', function() {
+              noteBox.classList.toggle('is-open');
+            });
+          }
+
+          function updateMobileCartLine(line, qty) {
+            fetch('/cart/change.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ line: parseInt(line, 10), quantity: Math.max(0, parseInt(qty, 10) || 0) })
+            }).then(function() {
+              window.location.reload();
+            });
+          }
+
+          document.querySelectorAll('.zen-mob-qty-minus').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var line = btn.getAttribute('data-line');
+              var input = btn.parentElement.querySelector('.zen-mob-qty-input');
+              var val = parseInt(input.value, 10) || 1;
+              var next = Math.max(0, val - 1);
+              input.value = next;
+              updateMobileCartLine(line, next);
+            });
+          });
+
+          document.querySelectorAll('.zen-mob-qty-plus').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var line = btn.getAttribute('data-line');
+              var input = btn.parentElement.querySelector('.zen-mob-qty-input');
+              var val = parseInt(input.value, 10) || 0;
+              var next = val + 1;
+              input.value = next;
+              updateMobileCartLine(line, next);
+            });
+          });
+
+          document.querySelectorAll('.zen-mob-qty-input').forEach(function(input) {
+            input.addEventListener('change', function() {
+              updateMobileCartLine(input.getAttribute('data-line'), input.value);
+            });
+          });
+        })();
+      </script>
     {% else %}
       <div class="page-empty text-center">
         <h1 class="h3">{{ 'cart.general.title' | t }}</h1>
