@@ -526,4 +526,140 @@
       font-size: 12.5px;
     }
   }
+
+  /* Live Predictive Search Dropdown */
+  .zen-search-form {
+    position: relative;
+  }
+  .zen-live-search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #14141D;
+    border: 1px solid rgba(255, 45, 150, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    max-height: 380px;
+    overflow-y: auto;
+    display: none;
+  }
+  .zen-live-search-results.is-open {
+    display: block;
+  }
+  .zen-live-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.15s ease;
+  }
+  .zen-live-search-item:hover {
+    background: rgba(255, 45, 150, 0.12);
+  }
+  .zen-live-search-thumb {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    object-fit: contain;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .zen-live-search-meta {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .zen-live-search-title {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zen-live-search-price {
+    color: #FF58AD;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .zen-live-search-all {
+    display: block;
+    text-align: center;
+    padding: 11px 14px;
+    color: #FF58AD !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    background: rgba(255, 45, 150, 0.08);
+  }
+  .zen-live-search-empty {
+    padding: 14px;
+    text-align: center;
+    color: #9E9EB0;
+    font-size: 13px;
+  }
 </style>
+
+<script>
+  (function() {
+    var forms = document.querySelectorAll('.zen-search-form');
+    forms.forEach(function(form) {
+      var input = form.querySelector('.zen-search-input');
+      if (!input) return;
+      var box = document.createElement('div');
+      box.className = 'zen-live-search-results';
+      form.appendChild(box);
+      var timer = null;
+
+      function hideBox() {
+        box.classList.remove('is-open');
+      }
+
+      input.addEventListener('input', function() {
+        var q = input.value.trim();
+        clearTimeout(timer);
+        if (q.length < 2) {
+          hideBox();
+          return;
+        }
+        timer = setTimeout(function() {
+          fetch('/search/suggest.json?q=' + encodeURIComponent(q) + '&resources[type]=product&resources[limit]=6')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              var products = (data && data.resources && data.resources.results && data.resources.results.products) || [];
+              if (!products.length) {
+                box.innerHTML = '<div class="zen-live-search-empty">No products found for "' + q.replace(/</g, '&lt;') + '"</div>';
+                box.classList.add('is-open');
+                return;
+              }
+              var html = products.map(function(p) {
+                var img = p.featured_image && p.featured_image.url ? p.featured_image.url : (p.image || '');
+                return '<a href="' + p.url + '" class="zen-live-search-item">' +
+                  (img ? '<img src="' + img + '" alt="" class="zen-live-search-thumb">' : '') +
+                  '<div class="zen-live-search-meta">' +
+                    '<span class="zen-live-search-title">' + p.title + '</span>' +
+                    '<span class="zen-live-search-price">' + (p.price ? 'Rs. ' + p.price : '') + '</span>' +
+                  '</div>' +
+                '</a>';
+              }).join('');
+              html += '<a href="/search?type=product&q=' + encodeURIComponent(q) + '" class="zen-live-search-all">View all results for "' + q.replace(/</g, '&lt;') + '" &rarr;</a>';
+              box.innerHTML = html;
+              box.classList.add('is-open');
+            })
+            .catch(function() { hideBox(); });
+        }, 220);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!form.contains(e.target)) hideBox();
+      });
+    });
+  })();
+</script>

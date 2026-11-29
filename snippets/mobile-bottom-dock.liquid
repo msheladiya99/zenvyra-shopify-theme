@@ -202,12 +202,14 @@
     if (dockSearch) {
       dockSearch.addEventListener('click', function (e) {
         e.preventDefault();
-        const headerSearchBtn = document.querySelector('.site-header .modal__toggle-search-mobile');
-        if (headerSearchBtn) {
-          headerSearchBtn.click();
+        const mobileSearchInput = document.querySelector('.zen-header-mobile-search .zen-search-input');
+        if (mobileSearchInput) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(function () {
+            mobileSearchInput.focus();
+          }, 220);
         } else {
-          document.querySelector('.detail-modal')?.classList.toggle('active');
-          document.querySelector('.modal-overlay')?.classList.toggle('active');
+          window.location.href = '/search';
         }
       });
     }

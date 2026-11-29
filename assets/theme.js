@@ -1518,29 +1518,34 @@ theme.HeaderSection = (function () {
     headerSearch: function () {
       let modalOpen = document.querySelector(".modal__toggle-open"),
         close = document.querySelector(".search-modal__close-button"),
-        searchMobile = document.querySelector(".modal__toggle-search-mobile");
-      input = document.getElementById("Search-In-Modal"),
-        overlayOpen = document.querySelector(".modal-overlay");
+        searchMobile = document.querySelector(".modal__toggle-search-mobile"),
+        input = document.getElementById("Search-In-Modal"),
+        overlayOpen = document.querySelector(".modal-overlay"),
+        detailModal = document.querySelector(".detail-modal");
+
+      if (!modalOpen || !overlayOpen || !close || !detailModal) return;
 
       modalOpen.addEventListener("click", toggleClassSearch);
       overlayOpen.addEventListener("click", toggleClassSearch);
       close.addEventListener("click", toggleClassSearch);
-      searchMobile.addEventListener("click", toggleClassSearch);
+      if (searchMobile) searchMobile.addEventListener("click", toggleClassSearch);
 
       function toggleClassSearch() {
-        document.querySelector(".detail-modal").classList.toggle("active");
+        detailModal.classList.toggle("active");
         overlayOpen.classList.toggle("active");
-        if (window.matchMedia('(min-width: 992px)').matches) {
+        if (input && window.matchMedia('(min-width: 992px)').matches) {
           input.focus();
         }
       }
       overlayOpen.addEventListener('click', function () {
-        input.value = '';
-        document.querySelector('.predictive-search').style.display = 'none';
+        if (input) input.value = '';
+        var pred = document.querySelector('.predictive-search');
+        if (pred) pred.style.display = 'none';
       });
       close.addEventListener('click', function () {
-        input.value = '';
-        document.querySelector('.predictive-search').style.display = 'none';
+        if (input) input.value = '';
+        var pred = document.querySelector('.predictive-search');
+        if (pred) pred.style.display = 'none';
       });
     },
     // Stickyheader
