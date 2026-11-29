@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header Group",
@@ -11,7 +20,7 @@
         "setwidth": "container-fluid",
         "background": "#101014",
         "gradient_bg": "",
-        "text_color": "#FF2D96",
+        "text_color": "#ff2d96",
         "font_size_topbar": 13,
         "enable_image": true,
         "enable_name": false,
@@ -57,7 +66,6 @@
         "item_safety",
         "item_shipping"
       ],
-      "disabled": false,
       "settings": {
         "enable": true,
         "animation": "fade",
@@ -69,13 +77,11 @@
         "scroll_type": "from-right",
         "background": "#101014",
         "gradient_bg": "",
-        "text": "#FFB6D9"
+        "text": "#ffb6d9"
       }
     },
     "header": {
       "type": "header",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "logo_max_width": 120,
         "enable_transparent": false,
@@ -85,18 +91,19 @@
         "layout_header": "logo-center-navigation-left",
         "type_sticky": "sticky",
         "height_header": "small",
-        "background": "#0D0D12",
-        "textcolor": "#FFFFFF",
-        "linkcolor": "#FFFFFF",
-        "linkhover": "#FF2D96",
-        "color_indicator": "#FF2D96",
-        "menutext": "#FFFFFF",
-        "menutexthover": "#FF2D96",
-        "menudroptexttitle": "#FFFFFF",
-        "menudroptext": "#B8B8C2",
-        "menudropbg": "#17171E",
-        "menudropborder": "#34343D",
-        "main_linklist": "main-menu",
+        "background": "#0d0d12",
+        "textcolor": "#ffffff",
+        "linkcolor": "#ffffff",
+        "linkhover": "#ff2d96",
+        "color_indicator": "#ff2d96",
+        "menutext": "#ffffff",
+        "menutexthover": "#ff2d96",
+        "menudroptexttitle": "#ffffff",
+        "menudroptext": "#b8b8c2",
+        "menudropbg": "#17171e",
+        "menudropborder": "#34343d",
+        "main_linklist": "the-zenvyra-collection",
+        "use_navigation_for_navbar": false,
         "font_family_menu": "--g-font-2",
         "font_sizemenu": "14px",
         "font_weight": "600",
@@ -104,13 +111,17 @@
         "menu_space": 1,
         "type_menu": "capitalize",
         "menu_active": "thick-line",
-        "menu_label_text": "#FFFFFF",
-        "menu_label_new": "#FF2D96",
-        "menu_label_hot": "#FF58AD",
-        "menu_label_sale": "#FF2D96",
+        "menu_label_text": "#ffffff",
+        "menu_label_new": "#ff2d96",
+        "menu_label_hot": "#ff58ad",
+        "menu_label_sale": "#ff2d96",
         "menu_label_other": "#848484",
         "enable_menu_vertical": false,
         "sl_menu_vertical": "click-menu",
+        "mobile_phone": "+91 98765 43210",
+        "mobile_phone_subtext": "Confidential Support • 10 AM - 8 PM",
+        "mobile_email": "support@zenvyra.com",
+        "mobile_email_subtext": "Response within 24 hours",
         "main_linklist_vertical": "",
         "link_list_search": "",
         "sidebar_search": true,
@@ -131,7 +142,7 @@
       "settings": {
         "enable": false,
         "enable_homepage": false,
-        "background": "#0D0D12",
+        "background": "#0d0d12",
         "gradient_bg": "",
         "text": "#ffffff",
         "paddingsection": "8px 0px 8px 0px",
