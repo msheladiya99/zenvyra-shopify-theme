@@ -39,7 +39,7 @@
         "collection_width": "container-fluid",
         "products_per_page": 16,
         "collection_perrow": "4",
-        "type_pagination": "pagi",
+        "type_pagination": "scroll",
         "enable_viewcolumn": true,
         "enable_filtering": true,
         "enable_sorting": true,

@@ -6084,23 +6084,23 @@ p a:not(.button):focus,
     height: 100%;
   }
   
-  /* Keep announcement bar visible and fixed */
+  /* Keep announcement bar below mobile drawer */
   .js-drawer-open-left .header-announcement {
     position: fixed !important;
     top: 0;
     left: 0;
     right: 0;
-    z-index: 10002 !important;
+    z-index: 10000 !important;
     width: 100%;
   }
   
-  /* Keep header visible and fixed below announcement bar */
+  /* Keep header stacking context above announcement bar when drawer is open */
   .js-drawer-open-left .section-header {
     position: fixed !important;
     top: var(--height-announcementbar, 0px);
     left: 0;
     right: 0;
-    z-index: 10001 !important;
+    z-index: 10000005 !important;
     width: 100%;
   }
   
