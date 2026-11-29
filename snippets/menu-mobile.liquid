@@ -391,8 +391,8 @@
             ZEN<span style="color: #FF2D96;">VYRA</span>
           </span>
         </a>
-        <button type="button" class="drawer__close-btn js-drawer-close" aria-label="Close menu" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, color 0.2s ease;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button type="button" class="drawer__close-btn js-drawer-close" aria-label="Close menu" style="background: rgba(255, 45, 150, 0.16); border: 1px solid rgba(255, 45, 150, 0.45); color: #FFFFFF; cursor: pointer; width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; max-width: 36px !important; max-height: 36px !important; aspect-ratio: 1 / 1 !important; box-sizing: border-box !important; padding: 0 !important; margin: 0 !important; flex-shrink: 0; border-radius: 50% !important; display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, border-color 0.2s ease;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
 
@@ -496,14 +496,18 @@
       document.documentElement.classList.remove('js-drawer-open', 'js-drawer-open-left');
       var drawer = document.getElementById('NavDrawer');
       if (drawer) drawer.classList.remove('active');
-      if (window.theme && theme.NavDrawer && typeof theme.NavDrawer.close === 'function') {
-        theme.NavDrawer.close();
-      }
+      try {
+        if (window.theme && theme.NavDrawer && typeof theme.NavDrawer.close === 'function') {
+          theme.NavDrawer.close();
+        }
+      } catch (err) {}
     }
     document.addEventListener('click', function(e) {
-      if (e.target.closest('.zen-mobile-overlay') || e.target.closest('.drawer__close-btn')) {
+      if (e.target.closest('.zen-mobile-overlay') || e.target.closest('.drawer__close-btn') || e.target.closest('.js-drawer-close')) {
+        e.preventDefault();
+        e.stopPropagation();
         closeNavDrawer();
       }
-    });
+    }, true);
   })();
 </script>
