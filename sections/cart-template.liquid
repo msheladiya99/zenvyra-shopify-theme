@@ -27,12 +27,21 @@
   [data-section-type="cart"] p {
     color: #B4B4C4 !important;
   }
+  [data-section-type="cart"] .cart-table,
+  [data-section-type="cart"] .cart-table tbody,
+  [data-section-type="cart"] .cart-table tr,
+  [data-section-type="cart"] .cart-table td,
+  [data-section-type="cart"] .responsive-table__row {
+    background-color: #14141D !important;
+    color: #FFFFFF !important;
+  }
   [data-section-type="cart"] .cart-table {
     width: 100%;
     border-collapse: collapse;
   }
   [data-section-type="cart"] .cart-table thead th {
     color: #9E9EB0 !important;
+    background-color: transparent !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     padding: 12px 8px;
     font-size: 12px;
@@ -41,6 +50,14 @@
   }
   [data-section-type="cart"] .cart__row {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  @media(max-width:991px){
+    [data-section-type="cart"] .responsive-table__row {
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 14px !important;
+      margin-bottom: 14px !important;
+      overflow: hidden;
+    }
   }
   [data-section-type="cart"] .cart__cell--image {
     padding: 16px 8px !important;
