@@ -344,7 +344,7 @@
       {%- liquid
         assign sizes = '100vw'
         assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-        assign fetch_priority = 'hight'
+        assign fetch_priority = 'high'
         assign height = collectionImage.width | divided_by: collectionImage.aspect_ratio | round
       -%}
       {%- if section.settings.img_bannercollection_mobile != blank -%}
@@ -372,7 +372,6 @@
       <div class="container text-center">
         <div class="zen-coll-badge">✦ THE ZENVYRA COLLECTION ✦</div>
         <h1 class="collection-hero__title {{ section.settings.heading_size }}">
-          <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
           {% if collection.handle == 'all' and save_allproducts and title_all != blank %}
             {{- title_all -}}
           {% elsif collection.handle == 'all' %}
@@ -386,8 +385,9 @@
             <div class="collection-hero__description rte">{{ des_all }}</div>
           {% elsif collection.handle == 'all' %}
             <div class="collection-hero__description rte">Explore India's premier collection of body-safe adult wellness devices, whisper-quiet vibrators, and sensual essentials. 100% confidential and discreetly delivered to your doorstep.</div>
-          {% else %}
-            <div class="collection-hero__description rte">{{ collection.description }}</div>
+          {% elsif collection.description != blank %}
+            {%- assign coll_desc_intro = collection.description | split: '<!-- split -->' | first -%}
+            <div class="collection-hero__description rte">{{ coll_desc_intro }}</div>
           {% endif %}
         {%- endif -%}
 
@@ -541,7 +541,6 @@
     <div class="py-5 collection-hero-container d-flex align-items-center">
       <div class="text-left mbanner-left--content">
         <h1 class="collection-hero__title {{ section.settings.heading_size }}">
-          <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
           {% if collection.handle == 'all' and save_allproducts %}
             {{- title_all -}}
           {% else %}
@@ -551,8 +550,9 @@
         {%- if section.settings.show_collection_description -%}
           {% if collection.handle == 'all' and save_allproducts %}
             <div class="collection-hero__description rte">{{ des_all }}</div>
-            {% else  %}
-            <div class="collection-hero__description rte">{{ collection.description }}</div>
+          {% elsif collection.description != blank %}
+            {%- assign coll_desc_intro = collection.description | split: '<!-- split -->' | first -%}
+            <div class="collection-hero__description rte">{{ coll_desc_intro }}</div>
           {% endif %}
         {%- endif -%}
       </div>
@@ -564,7 +564,7 @@
         {%- liquid
           assign sizes = '100vw'
           assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-          assign fetch_priority = 'hight'
+          assign fetch_priority = 'high'
           assign height = collectionImage.width | divided_by: collectionImage.aspect_ratio | round
         -%}
         {%- if section.settings.img_bannercollection_mobile != blank -%}

@@ -19,6 +19,52 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .zen-collection-seo-guide {
+    max-width: 980px;
+    margin: 40px auto 0;
+    padding: 28px 24px;
+    background: #14141d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    color: #d4d4e0;
+    line-height: 1.7;
+  }
+  .zen-collection-seo-guide h2,
+  .zen-collection-seo-guide h3 {
+    color: #ffffff;
+    margin-top: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .zen-collection-seo-guide h2:first-child {
+    margin-top: 0;
+  }
+  .zen-collection-seo-guide a {
+    color: #ff58ad;
+    text-decoration: underline;
+  }
+  .zen-collection-seo-guide table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .zen-collection-seo-guide th,
+  .zen-collection-seo-guide td {
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: left;
+  }
+  .zen-collection-seo-guide th {
+    background: #1d1d2a;
+    color: #ffffff;
+  }
+  @media (max-width: 749px) {
+    .zen-collection-seo-guide {
+      margin-top: 28px;
+      padding: 20px 16px;
+    }
+  }
 {%- endstyle -%}
 
 
@@ -227,6 +273,14 @@
     {%- endpaginate -%}
   </div>
   </div>
+  {%- if collection.description contains '<!-- split -->' -%}
+    {%- assign coll_desc_extended = collection.description | split: '<!-- split -->' | last -%}
+    {%- if coll_desc_extended != blank -%}
+      <section class="zen-collection-seo-guide rte" aria-label="{{ collection.title | escape }} Guide">
+        {{ coll_desc_extended }}
+      </section>
+    {%- endif -%}
+  {%- endif -%}
 </div>
 
 {% javascript %}

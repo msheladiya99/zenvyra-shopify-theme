@@ -1,27 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "product-overview": {
       "type": "luxury-adult-product",
       "settings": {
-        "accent_color": "#FF2D96",
         "enable_zoom": true,
         "enable_sticky_bar": true
-      }
-    },
-    "product-details": {
-      "type": "luxury-adult-details",
-      "settings": {
-        "tagline": "Comprehensive Guide",
-        "heading": "Product Specifications & Care",
-        "subheading": "Everything you need to know about material composition, proper hygiene, and usage guidance."
-      }
-    },
-    "discreet-trust": {
-      "type": "luxury-adult-discreet-trust",
-      "settings": {
-        "tagline": "Privacy & Discretion Assured",
-        "heading": "Shop With 100% Peace of Mind",
-        "subheading": "Your privacy is our highest priority from browsing to final doorstep delivery."
       }
     },
     "product-reviews": {
@@ -68,8 +60,8 @@
       ],
       "settings": {
         "tagline": "Real Experiences",
-        "heading": "Verified Customer Reviews",
-        "subheading": "Read feedback from verified purchasers who value discretion, quality, and realistic sensation."
+        "heading": "Rating & Reviews",
+        "subheading": ""
       }
     },
     "product-recommendations": {
@@ -92,8 +84,6 @@
   },
   "order": [
     "product-overview",
-    "product-details",
-    "discreet-trust",
     "product-reviews",
     "product-recommendations",
     "apps"

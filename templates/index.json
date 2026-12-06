@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "luxury_hero": {
@@ -9,9 +18,9 @@
         "image_desktop": "",
         "image_mobile": "",
         "btn_1_text": "SHOP FOR HER",
-        "btn_1_link": "shopify://collections/all",
+        "btn_1_link": "shopify://collections/shop-for-her",
         "btn_2_text": "SHOP FOR HIM",
-        "btn_2_link": "shopify://collections/all"
+        "btn_2_link": "shopify://collections/shop-for-him"
       }
     },
     "luxury_category_icons": {
@@ -22,7 +31,7 @@
           "settings": {
             "title": "Masturbator",
             "icon_type": "masturbator",
-            "link": "/collections/all"
+            "link": "/collections/masturbator"
           }
         },
         "cat_2": {
@@ -38,7 +47,7 @@
           "settings": {
             "title": "Vibrator",
             "icon_type": "vibrator",
-            "link": "/collections/all"
+            "link": "/collections/vibrator"
           }
         },
         "cat_4": {
@@ -46,7 +55,7 @@
           "settings": {
             "title": "Dildo",
             "icon_type": "dildo",
-            "link": "/collections/all"
+            "link": "/collections/dildo"
           }
         },
         "cat_5": {
@@ -123,7 +132,9 @@
     "luxury_men_products": {
       "type": "luxury-men-products",
       "settings": {
-        "heading": "TOP MEN PRODUCTS"
+        "heading": "TOP MEN PRODUCTS",
+        "collection": "shop-for-him",
+        "link": "/collections/shop-for-him"
       }
     },
     "luxury_promo_banner": {
@@ -212,7 +223,9 @@
     "luxury_women_products": {
       "type": "luxury-women-products",
       "settings": {
-        "heading": "TOP WOMEN PRODUCTS"
+        "heading": "TOP WOMEN PRODUCTS",
+        "collection": "shop-for-her",
+        "link": "/collections/shop-for-her"
       }
     },
     "luxury_promo_duo_trust": {

@@ -97,20 +97,30 @@
     color: #FFFFFF !important;
     border-color: rgba(255, 255, 255, 0.14) !important;
   }
-  .template-search .template-search__results .grid {
-    row-gap: 14px;
+  .template-search .template-search__results .grid.row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    row-gap: 0 !important;
   }
   .template-search .template-search__results .grid__item {
-    margin-bottom: 12px;
+    float: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 20px;
   }
   @media (max-width: 767px) {
+    .template-search .container {
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
     .template-search .template-search__results .row {
-      margin-left: -6px !important;
-      margin-right: -6px !important;
+      margin-left: -5px !important;
+      margin-right: -5px !important;
     }
     .template-search .template-search__results .grid__item {
-      padding-left: 6px !important;
-      padding-right: 6px !important;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      margin-bottom: 10px !important;
     }
   }
 

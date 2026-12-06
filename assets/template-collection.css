@@ -371,3 +371,31 @@ body.template-collection,
   opacity: 0.3 !important;
   pointer-events: none !important;
 }
+
+/* Uniform Equal-Height Product Grid (Collection & Search) */
+.main-collection #product-grid.row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+.main-collection #product-grid > .grid__item {
+  float: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+  .main-collection.container-fluid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .main-collection #product-grid.row {
+    margin-left: -5px !important;
+    margin-right: -5px !important;
+  }
+  .main-collection #product-grid > .grid__item {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    margin-bottom: 10px !important;
+  }
+}

@@ -1,0 +1,360 @@
+<!-- snippets/order-tracking-content.liquid -->
+<style>
+  body.template-page.suffix-order-tracking,
+  .zenvyra-track-page {
+    background-color: var(--color-body, #0D0D12);
+    color: var(--color-body-text, #B9B9C4);
+  }
+  .zenvyra-track-section {
+    background-color: var(--color-body, #0D0D12);
+    color: var(--color-body-text, #B9B9C4);
+    padding: 48px 0 72px;
+  }
+  .zenvyra-track-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+  .zenvyra-track-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFB6D9;
+    background: rgba(255, 45, 150, 0.14);
+    border: 1px solid rgba(255, 45, 150, 0.28);
+    padding: 5px 14px;
+    border-radius: 9999px;
+    margin-bottom: 14px;
+  }
+  .zenvyra-track-header h1 {
+    color: #FFFFFF;
+    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .zenvyra-track-header p {
+    color: #B9B9C4;
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .zenvyra-track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  .zenvyra-track-card {
+    background-color: #17171E;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .zenvyra-track-card h2 {
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .zenvyra-track-card .track-sub {
+    color: #B9B9C4;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .zenvyra-track-label {
+    display: block;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .zenvyra-track-input,
+  .zenvyra-track-select {
+    width: 100%;
+    background-color: #202029;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .zenvyra-track-input:focus,
+  .zenvyra-track-select:focus {
+    border-color: #FF2D96;
+  }
+  .zenvyra-track-input::placeholder {
+    color: #7E7E8E;
+  }
+  .zenvyra-track-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 9999px;
+    border: none;
+    background: linear-gradient(135deg, #FF2D96 0%, #C41267 100%);
+    color: #FFFFFF !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .zenvyra-track-btn:hover {
+    background: linear-gradient(135deg, #FF5BAD 0%, #D81475 100%);
+    box-shadow: 0 8px 24px rgba(255, 45, 150, 0.35);
+    transform: translateY(-1px);
+  }
+  .zenvyra-track-btn--outline {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .zenvyra-track-btn--outline:hover {
+    background: rgba(255, 45, 150, 0.12);
+    border-color: #FF2D96;
+  }
+  .zenvyra-track-error {
+    display: none;
+    color: #FFB6D9;
+    background: rgba(255, 45, 150, 0.12);
+    border: 1px solid rgba(255, 45, 150, 0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+  .zenvyra-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .zenvyra-order-row {
+    background-color: #202029;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .zenvyra-order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .zenvyra-order-id {
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .zenvyra-order-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(255, 45, 150, 0.16);
+    color: #FFB6D9;
+    border: 1px solid rgba(255, 45, 150, 0.3);
+  }
+  .zenvyra-order-meta {
+    font-size: 13.5px;
+    color: #B9B9C4;
+    margin-bottom: 8px;
+  }
+  .zenvyra-order-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .zenvyra-order-links a {
+    color: #FF2D96;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .zenvyra-track-help {
+    max-width: 1020px;
+    margin: 28px auto 0;
+    background-color: #17171E;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .zenvyra-track-help strong {
+    color: #FFFFFF;
+  }
+  .zenvyra-track-help a {
+    color: #FF2D96;
+    font-weight: 600;
+  }
+</style>
+
+<section class="zenvyra-track-section">
+  <div class="container">
+    <div class="zenvyra-track-header">
+      <span class="zenvyra-track-eyebrow">{{ eyebrow | default: 'ORDER STATUS & SHIPMENT TRACKING' }}</span>
+      <h1>{{ heading | default: page.title | default: 'Track Your Order' }}</h1>
+      <p>{{ subheading | default: 'Enter your tracking / AWB number from your shipping confirmation email or SMS, or sign in to view your live Shopify order status.' }}</p>
+    </div>
+
+    <div class="zenvyra-track-grid">
+      <div class="zenvyra-track-card">
+        <h2>Track by AWB / Tracking Number</h2>
+        <p class="track-sub">Paste the tracking number sent to your email or SMS once your order ships.</p>
+
+        <form id="zenvyra-awb-form" onsubmit="return zenvyraTrackAwb(event);">
+          <label class="zenvyra-track-label" for="zenvyra-awb-input">Tracking / AWB Number</label>
+          <input
+            type="text"
+            id="zenvyra-awb-input"
+            class="zenvyra-track-input"
+            placeholder="e.g. 19041234567890"
+            autocomplete="off"
+            required
+          >
+
+          <label class="zenvyra-track-label" for="zenvyra-courier-select">Courier Partner</label>
+          <select id="zenvyra-courier-select" class="zenvyra-track-select">
+            <option value="shiprocket">Shiprocket (Auto-detect)</option>
+            <option value="delhivery">Delhivery</option>
+            <option value="bluedart">Blue Dart</option>
+            <option value="dtdc">DTDC</option>
+            <option value="indiapost">India Post</option>
+            <option value="17track">Universal Tracker (17TRACK)</option>
+          </select>
+
+          <div id="zenvyra-awb-error" class="zenvyra-track-error">Please enter a valid tracking / AWB number.</div>
+
+          <button type="submit" class="zenvyra-track-btn">Track Shipment</button>
+        </form>
+      </div>
+
+      <div class="zenvyra-track-card">
+        <h2>Track Your Shopify Order</h2>
+        {%- if customer -%}
+          <p class="track-sub">Signed in as <strong style="color:#FFFFFF;">{{ customer.email }}</strong>. Your recent orders:</p>
+          {%- if customer.orders.size > 0 -%}
+            <div class="zenvyra-orders-list">
+              {%- for order in customer.orders limit: 5 -%}
+                <div class="zenvyra-order-row">
+                  <div class="zenvyra-order-top">
+                    <span class="zenvyra-order-id">Order {{ order.name }}</span>
+                    <span class="zenvyra-order-badge">{{ order.fulfillment_status_label }}</span>
+                  </div>
+                  <div class="zenvyra-order-meta">
+                    Placed {{ order.created_at | date: '%d %b %Y' }} &middot; {{ order.financial_status_label }} &middot; {{ order.total_price | money }}
+                  </div>
+                  <div class="zenvyra-order-links">
+                    <a href="{{ order.customer_url }}">View Order Status</a>
+                    {%- assign shown_tracking = '' -%}
+                    {%- for line_item in order.line_items -%}
+                      {%- if line_item.fulfillment and line_item.fulfillment.tracking_number != blank -%}
+                        {%- unless shown_tracking contains line_item.fulfillment.tracking_number -%}
+                          {%- assign shown_tracking = shown_tracking | append: line_item.fulfillment.tracking_number | append: ',' -%}
+                          {%- if line_item.fulfillment.tracking_url != blank -%}
+                            <a href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener">
+                              Track {{ line_item.fulfillment.tracking_company | default: 'Package' }} ({{ line_item.fulfillment.tracking_number }})
+                            </a>
+                          {%- else -%}
+                            <span style="color:#FFB6D9;">AWB: {{ line_item.fulfillment.tracking_number }}</span>
+                          {%- endif -%}
+                        {%- endunless -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+            <a href="{{ routes.account_url }}" class="zenvyra-track-btn zenvyra-track-btn--outline">View All Orders in Account</a>
+          {%- else -%}
+            <p class="track-sub">You haven't placed any orders under this account yet.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="zenvyra-track-btn">Browse Products</a>
+          {%- endif -%}
+        {%- else -%}
+          <p class="track-sub">
+            Sign in with the email used at checkout to view live fulfillment status, order history, and courier tracking links directly from Shopify.
+          </p>
+          <p class="track-sub" style="margin-bottom: 24px;">
+            You can also click <strong style="color:#FFFFFF;">"View your order"</strong> inside your Shopify order confirmation email at any time without logging in.
+          </p>
+          <a href="{{ routes.account_login_url }}" class="zenvyra-track-btn" style="margin-top: auto;">Sign In to Track Order</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if page.content != blank -%}
+      <div class="rte mt-5" style="max-width: 1020px; margin: 32px auto 0; color: #B9B9C4;">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+
+    <div class="zenvyra-track-help">
+      <div>
+        <strong>Need help with an order?</strong>
+        <span style="display:block; font-size: 14px; color: #B9B9C4;">Share your order number (e.g. #1001) with our support team for quick assistance.</span>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:14.5px;">
+        <a href="https://wa.me/917600610600" target="_blank" rel="noopener">WhatsApp Support</a>
+        <a href="mailto:zenvyra06@gmail.com">zenvyra06@gmail.com</a>
+        <a href="/pages/contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function zenvyraTrackAwb(e) {
+    e.preventDefault();
+    var input = document.getElementById('zenvyra-awb-input');
+    var courier = document.getElementById('zenvyra-courier-select').value;
+    var err = document.getElementById('zenvyra-awb-error');
+    var awb = (input.value || '').trim().replace(/\s+/g, '');
+
+    if (!awb || awb.length < 5) {
+      err.style.display = 'block';
+      return false;
+    }
+    err.style.display = 'none';
+
+    var encoded = encodeURIComponent(awb);
+    var url = '';
+    switch (courier) {
+      case 'shiprocket':
+        url = 'https://zenvyra.shiprocket.co/';
+        break;
+      case 'delhivery':
+        url = 'https://www.delhivery.com/track/package/' + encoded;
+        break;
+      case 'bluedart':
+        url = 'https://www.bluedart.com/tracking?trackFor=0&trackNo=' + encoded;
+        break;
+      case 'dtdc':
+        url = 'https://www.dtdc.in/tracking/shipment-tracking.asp?strCnno=' + encoded;
+        break;
+      case 'indiapost':
+        url = 'https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx';
+        break;
+      default:
+        url = 'https://t.17track.net/en#nums=' + encoded;
+    }
+    window.open(url, '_blank', 'noopener');
+    return false;
+  }
+</script>

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "meet-sheladiya",
+      "settings": {
+        "heading": "Meet Sheladiya — Developer of Zenvyra",
+        "portfolio_url": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

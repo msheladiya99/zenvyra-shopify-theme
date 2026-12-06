@@ -726,6 +726,7 @@
       "empty_button": "Shop our products",
       "cookies_required": "Enable cookies to use the shopping cart",
       "continue_browsing": "Continue shopping",
+      "continue_browsing_html": "Continue shopping",
       "close_notification": "Close",
       "savings_html": "You're saving {{ price }}",
       "accept": "We accept",

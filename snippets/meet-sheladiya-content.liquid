@@ -1,0 +1,124 @@
+<!-- snippets/meet-sheladiya-content.liquid -->
+<style>
+  .zen-dev-section {
+    background-color: var(--color-body, #0D0D12);
+    color: var(--color-body-text, #B9B9C4);
+    padding: 52px 0 72px;
+  }
+  .zen-dev-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .zen-dev-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFB6D9;
+    background: rgba(255, 45, 150, 0.14);
+    border: 1px solid rgba(255, 45, 150, 0.28);
+    padding: 5px 14px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+  }
+  .zen-dev-wrap h1 {
+    color: #FFFFFF;
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.28;
+    margin-bottom: 18px;
+  }
+  .zen-dev-intro {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #E2E2EA;
+    margin-bottom: 32px;
+  }
+  .zen-dev-card {
+    background-color: #17171E;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .zen-dev-card h2 {
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .zen-dev-card p {
+    color: #B9B9C4;
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .zen-dev-list {
+    margin: 0 0 22px;
+    padding-left: 20px;
+    color: #B9B9C4;
+    font-size: 15.5px;
+    line-height: 1.75;
+  }
+  .zen-dev-list li {
+    margin-bottom: 8px;
+  }
+  .zen-dev-portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #FF2D96 0%, #C41267 100%);
+    color: #FFFFFF !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .zen-dev-portfolio-link:hover {
+    background: linear-gradient(135deg, #FF5BAD 0%, #D81475 100%);
+    box-shadow: 0 8px 24px rgba(255, 45, 150, 0.35);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 767px) {
+    .zen-dev-section {
+      padding: 36px 0 56px;
+    }
+    .zen-dev-card {
+      padding: 22px 20px;
+    }
+  }
+</style>
+
+<section class="zen-dev-section">
+  <div class="container">
+    <div class="zen-dev-wrap">
+      <span class="zen-dev-eyebrow">Shopify Storefront Developer</span>
+      <h1>{{ heading | default: 'Meet Sheladiya — Developer of Zenvyra' }}</h1>
+
+      <p class="zen-dev-intro">
+        I’m Meet Sheladiya, the developer behind Zenvyra. I built this Shopify storefront for adults shopping for intimate wellness products in India.
+      </p>
+
+      <div class="zen-dev-card">
+        <h2>About the project</h2>
+        <p>
+          Zenvyra (<a href="https://zenvyrafun.com/" style="color:#FF2D96;">zenvyrafun.com</a>) is an Indian adult wellness e-commerce storefront built on Shopify Liquid with a focus on clear navigation, mobile usability, and fast product discovery.
+        </p>
+        <ul class="zen-dev-list">
+          <li>Custom dark luxury Shopify Liquid theme designed for mobile and desktop browsing.</li>
+          <li>Category strip, collection filtering, and dedicated Women’s and Men’s merchandising sections.</li>
+          <li>18+ age verification modal and adult-content compliance metadata.</li>
+          <li>Custom product page layout with variant selection, structured JSON-LD schema, and breadcrumb navigation.</li>
+          <li>Storefront blog &amp; article templates, Shiprocket order-tracking integration, and SEO-ready page architecture.</li>
+        </ul>
+
+        {%- if portfolio_url != blank -%}
+          <a href="{{ portfolio_url }}" target="_blank" rel="noopener" class="zen-dev-portfolio-link">
+            View Meet Sheladiya’s portfolio
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

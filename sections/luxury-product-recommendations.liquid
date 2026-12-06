@@ -27,7 +27,53 @@
             {% break %}
           {% endif %}
           {% assign rendered_count = rendered_count | plus: 1 %}
-          {% render 'product-card', product: rec_product %}
+          {% assign rec_variant = rec_product.selected_or_first_available_variant %}
+
+          <article class="law-rec-card">
+            <a href="{{ rec_product.url }}" class="law-rec-img-wrap" aria-label="{{ rec_product.title | escape }}">
+              {% if rec_product.featured_image %}
+                <img
+                  src="{{ rec_product.featured_image | image_url: width: 800 }}"
+                  alt="{{ rec_product.featured_image.alt | default: rec_product.title | escape }}"
+                  loading="lazy"
+                  width="{{ rec_product.featured_image.width }}"
+                  height="{{ rec_product.featured_image.height }}"
+                >
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'law-placeholder-svg' }}
+              {% endif %}
+            </a>
+
+            <div class="law-rec-details">
+              <h3 class="law-rec-title">
+                <a href="{{ rec_product.url }}">{{ rec_product.title }}</a>
+              </h3>
+
+              <div class="law-rec-price-row">
+                <span class="law-rec-price">{{ rec_product.price | money }}</span>
+                {% if rec_product.compare_at_price > rec_product.price %}
+                  <span class="law-rec-compare">{{ rec_product.compare_at_price | money }}</span>
+                {% endif %}
+              </div>
+
+              <div class="law-rec-action">
+                {% if rec_product.available == false %}
+                  <button type="button" class="law-rec-btn" disabled>Sold out</button>
+                {% elsif rec_product.has_only_default_variant %}
+                  <button
+                    type="button"
+                    class="law-rec-btn js-law-rec-add"
+                    data-variant-id="{{ rec_variant.id }}"
+                    data-product-title="{{ rec_product.title | escape }}"
+                  >
+                    Add to cart
+                  </button>
+                {% else %}
+                  <a href="{{ rec_product.url }}" class="law-rec-btn">Choose options</a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
         {% endfor %}
       </div>
     </div>

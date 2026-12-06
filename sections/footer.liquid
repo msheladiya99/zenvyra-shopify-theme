@@ -104,8 +104,8 @@
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
               </span>
-              <a href="tel:{{ section.settings.contact_phone | default: '+91 76006-10600' }}" class="oc-contact-text oc-contact-link">
-                {{ section.settings.contact_phone | default: '+91 76006-10600' }}
+              <a href="tel:{{ section.settings.contact_phone | default: '+91 76006 10600' | remove: ' ' }}" class="oc-contact-text oc-contact-link">
+                {{ section.settings.contact_phone | default: '+91 76006 10600' }}
               </a>
             </li>
 
@@ -180,6 +180,7 @@
           <ul class="oc-link-list">
             <li><a href="{{ routes.account_url | default: '/account' }}">My Account</a></li>
             <li><a href="{{ routes.account_url | default: '/account' }}">Order History</a></li>
+            <li><a href="{{ section.settings.link_track_order | default: 'https://zenvyra.shiprocket.co/' }}" target="_blank" rel="noopener">Track Order</a></li>
             <li><a href="/pages/wishlist">Wish List</a></li>
             <li><a href="#NewsletterForm--{{ section.id }}">Newsletter</a></li>
             <li><a href="{{ section.settings.link_returns | default: '/pages/refund-policy' }}">Returns</a></li>
@@ -306,6 +307,9 @@
     <div class="oc-container oc-copyright-inner">
       <p class="oc-copyright-text">
         {{ section.settings.copyright_text | default: 'Powered By OpenCart Your Store © 2026' }}
+      </p>
+      <p class="oc-developer-credit">
+        Developed by <a href="/pages/meet-sheladiya" class="oc-developer-link">Meet Sheladiya</a>
       </p>
     </div>
   </div>
@@ -867,14 +871,43 @@
   }
 
   .oc-copyright-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 18px;
     text-align: center;
+    padding-right: 44px;
+    padding-left: 44px;
   }
 
-  .oc-copyright-text {
+  .oc-copyright-text,
+  .oc-developer-credit {
     margin: 0;
     font-size: 13px;
     color: #7D7D8D;
     letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .oc-developer-link {
+    color: #B9B9C4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+
+  .oc-developer-link:hover {
+    color: #FF2D96;
+  }
+
+  @media (max-width: 767px) {
+    .oc-copyright-inner {
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 16px;
+      padding-right: 52px;
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -1053,7 +1086,7 @@
       "type": "text",
       "id": "contact_phone",
       "label": "Contact Phone",
-      "default": "+91 76006-10600"
+      "default": "+91 76006 10600"
     },
     {
       "type": "text",
@@ -1173,6 +1206,11 @@
       "type": "url",
       "id": "link_returns",
       "label": "Returns Link"
+    },
+    {
+      "type": "url",
+      "id": "link_track_order",
+      "label": "Track Order Link"
     },
     {
       "type": "header",

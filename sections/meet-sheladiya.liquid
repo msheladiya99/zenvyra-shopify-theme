@@ -1,0 +1,29 @@
+<!-- sections/meet-sheladiya.liquid -->
+{%- render 'meet-sheladiya-content',
+  heading: section.settings.heading,
+  portfolio_url: section.settings.portfolio_url
+-%}
+
+{% schema %}
+{
+  "name": "Developer Credit Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "default": "Meet Sheladiya — Developer of Zenvyra"
+    },
+    {
+      "type": "url",
+      "id": "portfolio_url",
+      "label": "Meet Sheladiya Portfolio URL (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Developer Credit Page"
+    }
+  ]
+}
+{% endschema %}

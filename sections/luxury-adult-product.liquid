@@ -1,5 +1,4 @@
 <!-- sections/luxury-adult-product.liquid -->
-{{ 'luxury-adult-wellness.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'luxury-adult-wellness.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
@@ -14,43 +13,41 @@
     assign discount_pct = savings | times: 100 | divided_by: compare_price
   endif
   assign media_count = product.media.size
+
+  assign primary_option_name = product.options.first | default: 'Option'
+  assign primary_option_down = primary_option_name | downcase
+  assign is_color_option = false
+  if product.options.size == 1
+    if primary_option_down contains 'color' or primary_option_down contains 'colour' or primary_option_down contains 'shade'
+      assign is_color_option = true
+    endif
+  endif
 -%}
 
 <section class="law-product-section" id="ProductSection-{{ section.id }}" data-section-id="{{ section.id }}">
   <div class="law-container">
+    <!-- Minimal Back / Breadcrumb Link -->
+    <nav class="law-top-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}" class="law-breadcrumb-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <span>Home</span>
+      </a>
+      <span class="law-breadcrumb-sep" aria-hidden="true">/</span>
+      {% if collection.url %}
+        <a href="{{ collection.url }}" class="law-breadcrumb-link">{{ collection.title }}</a>
+      {% else %}
+        <a href="{{ routes.all_products_collection_url }}" class="law-breadcrumb-link">Products</a>
+      {% endif %}
+      <span class="law-breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="law-breadcrumb-current" aria-current="page">{{ product.title }}</span>
+    </nav>
+
     <div class="law-product-grid">
 
       <!-- ==========================================
-           GALLERY (58% Desktop / Ordered on Mobile)
+           LEFT COLUMN: MAIN IMAGE + BOTTOM THUMBNAILS
            ========================================== -->
       <div class="law-gallery-wrapper">
-
-        <!-- Vertical Thumbnail Rail (Desktop) / Horizontal Strip (Tablet & Mobile) -->
-        {% if media_count > 1 %}
-          <div class="law-thumbnails-col" role="tablist" aria-label="Product thumbnails">
-            {% for media in product.media %}
-              <button
-                type="button"
-                class="law-thumbnail-btn {% if forloop.first %}active{% endif %}"
-                data-index="{{ forloop.index0 }}"
-                data-image-src="{{ media | image_url: width: 1000 }}"
-                data-full-src="{{ media | image_url: width: 1800 }}"
-                aria-label="View product image {{ forloop.index }} of {{ media_count }}"
-                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              >
-                <img
-                  src="{{ media | image_url: width: 160, height: 160, crop: 'center' }}"
-                  alt="{{ media.alt | default: product.title | escape }}"
-                  loading="lazy"
-                  width="80"
-                  height="80"
-                >
-              </button>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        <!-- Main Display Viewport -->
         <div class="law-main-viewport">
           <div class="law-gallery-actions">
             <button type="button" class="law-action-circle-btn" id="LawOpenLightbox" aria-label="Enlarge product image">
@@ -74,7 +71,9 @@
             {% if featured_img %}
               <img
                 id="LawMainImage"
-                src="{{ featured_img | image_url: width: 1000 }}"
+                src="{{ featured_img | image_url: width: 720 }}"
+                srcset="{{ featured_img | image_url: width: 480 }} 480w, {{ featured_img | image_url: width: 720 }} 720w, {{ featured_img | image_url: width: 1000 }} 1000w"
+                sizes="(max-width: 767px) 92vw, 50vw"
                 data-full-src="{{ featured_img | image_url: width: 1800 }}"
                 alt="{{ featured_img.alt | default: product.title | escape }}"
                 width="800"
@@ -85,98 +84,163 @@
             {% endif %}
           </div>
         </div>
+
+        {% if media_count > 1 %}
+          <div class="law-thumbnails-row" role="tablist" aria-label="Product thumbnails">
+            {% for media in product.media %}
+              <button
+                type="button"
+                class="law-thumbnail-btn {% if forloop.first %}active{% endif %}"
+                data-index="{{ forloop.index0 }}"
+                data-image-src="{{ media | image_url: width: 1000 }}"
+                data-full-src="{{ media | image_url: width: 1800 }}"
+                aria-label="View product image {{ forloop.index }} of {{ media_count }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <img
+                  src="{{ media | image_url: width: 360, height: 360, crop: 'center' }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  loading="lazy"
+                  width="180"
+                  height="180"
+                >
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
 
       <!-- ==========================================
-           PURCHASE PANEL (42% Desktop)
+           RIGHT COLUMN: TITLE, PRICE, DESCRIPTION CARD, VARIANTS, QTY, CTAS, SHIPPING CARD
            ========================================== -->
       <div class="law-info-panel">
 
-        <!-- 1. Title & Rating -->
-        <div class="law-title-rating-group">
+        <!-- 1. Title & Price -->
+        <div class="law-title-price-group">
           <h1 class="law-product-title">{{ product.title }}</h1>
 
-          {%- liquid
-            assign rating_val = product.metafields.reviews.rating.value.rating | default: '4.9'
-            assign rating_count = product.metafields.reviews.rating_count.value | default: 128
-          -%}
-          <a href="#LawReviewsAnchor" class="law-reviews-strip" aria-label="Read customer reviews">
-            <div class="law-stars-row" aria-hidden="true">
-              {% for i in (1..5) %}
-                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              {% endfor %}
-            </div>
-            <span class="law-rating-score">{{ rating_val }}</span>
-            <span class="law-review-count">({{ rating_count }} Verified Reviews)</span>
-          </a>
-        </div>
-
-        <!-- 2. Short Product Description -->
-        {% if product.description != blank %}
-          <div class="law-product-intro">
-            {{ product.description | strip_html | truncatewords: 28 }}
-          </div>
-        {% endif %}
-
-        <!-- 3. Price & Availability -->
-        <div class="law-pricing-stock-group">
-          <div class="law-pricing-box">
-            <div class="law-price-row">
-              <span class="law-current-price" id="LawCurrentPrice">{{ price | money }}</span>
-              <span class="law-compare-price" id="LawComparePrice" {% unless on_sale %}style="display:none;"{% endunless %}>
-                {{ compare_price | money }}
-              </span>
-              <span class="law-discount-badge" id="LawDiscountBadge" {% unless on_sale %}style="display:none;"{% endunless %}>
-                Save {{ discount_pct }}%
-              </span>
-            </div>
-            <div class="law-tax-note">
-              Inclusive of all taxes &bull; Free discreet shipping
-            </div>
-          </div>
-
-          <div class="law-stock-status {% unless current_variant.available %}is-sold-out{% endunless %}" id="LawStockStatus">
-            {% if current_variant.available %}
-              <span class="law-pulse-dot" aria-hidden="true"></span>
-              <span>In stock &mdash; Discreet dispatch within 24 hours</span>
-            {% else %}
-              <span>Out of stock</span>
-            {% endif %}
+          <div class="law-price-row">
+            <span class="law-current-price" id="LawCurrentPrice">{{ price | money }}</span>
+            <span class="law-compare-price" id="LawComparePrice" {% unless on_sale %}style="display:none;"{% endunless %}>
+              {{ compare_price | money }}
+            </span>
+            <span class="law-discount-badge" id="LawDiscountBadge" {% unless on_sale %}style="display:none;"{% endunless %}>
+              Save {{ discount_pct }}%
+            </span>
           </div>
         </div>
 
-        <!-- 4. Variant Selection, Quantity, Add to Cart & Buy Now -->
+        <!-- 2. Collapsible Description Box -->
+        <div class="law-info-card is-open" data-law-card>
+          <button
+            type="button"
+            class="law-info-card-toggle"
+            aria-expanded="true"
+            aria-controls="LawDescPanel-{{ section.id }}"
+          >
+            <span>Description</span>
+            <svg class="law-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+          <div class="law-info-card-body" id="LawDescPanel-{{ section.id }}">
+            <div class="law-description-text">
+              {% if product.description != blank %}
+                {{ product.description }}
+              {% else %}
+                <p>Crafted with body-safe medical-grade materials for discreet luxury, comfort, and dependable performance.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Variant Selection, Quantity & Dual Pill CTAs -->
         {% form 'product', product, id: 'LawProductForm', class: 'law-product-form' %}
           <input type="hidden" name="id" id="LawVariantIdInput" value="{{ current_variant.id }}">
 
           {% unless product.has_only_default_variant %}
             <div class="law-variant-group">
               <div class="law-variant-label">
-                <span>Option:</span>
+                <span>{{ primary_option_name }}</span>
                 <span class="selected-val" id="LawSelectedVariantName">{{ current_variant.title }}</span>
               </div>
               <div class="law-variant-options">
                 {% for variant in product.variants %}
-                  <button
-                    type="button"
-                    class="law-variant-btn {% if variant == current_variant %}active{% endif %} {% unless variant.available %}sold-out{% endunless %}"
-                    data-variant-id="{{ variant.id }}"
-                    data-variant-title="{{ variant.title | escape }}"
-                  >
-                    {{ variant.title }}
-                  </button>
+                  {%- liquid
+                    assign v_down = variant.title | downcase
+                    assign swatch_hex = ''
+                    if is_color_option
+                      if v_down contains 'black' or v_down contains 'obsidian'
+                        assign swatch_hex = '#18181B'
+                      elsif v_down contains 'white' or v_down contains 'ivory' or v_down contains 'cream'
+                        assign swatch_hex = '#F4F4F5'
+                      elsif v_down contains 'chocolate' or v_down contains 'brown' or v_down contains 'mocha'
+                        assign swatch_hex = '#7B4B2A'
+                      elsif v_down contains 'pink' or v_down contains 'rose' or v_down contains 'blush'
+                        assign swatch_hex = '#ED0D82'
+                      elsif v_down contains 'purple' or v_down contains 'violet' or v_down contains 'plum'
+                        assign swatch_hex = '#7E22CE'
+                      elsif v_down contains 'red' or v_down contains 'crimson' or v_down contains 'maroon'
+                        assign swatch_hex = '#DC2626'
+                      elsif v_down contains 'blue' or v_down contains 'navy' or v_down contains 'teal'
+                        assign swatch_hex = '#2563EB'
+                      elsif v_down contains 'green' or v_down contains 'olive'
+                        assign swatch_hex = '#16A34A'
+                      elsif v_down contains 'gold' or v_down contains 'yellow'
+                        assign swatch_hex = '#D97706'
+                      elsif v_down contains 'silver' or v_down contains 'grey' or v_down contains 'gray'
+                        assign swatch_hex = '#9CA3AF'
+                      elsif v_down contains 'nude' or v_down contains 'skin' or v_down contains 'peach' or v_down contains 'beige'
+                        assign swatch_hex = '#E5B299'
+                      elsif v_down contains 'clear' or v_down contains 'transparent'
+                        assign swatch_hex = 'rgba(255,255,255,0.28)'
+                      endif
+                    endif
+                  -%}
+                  {% if is_color_option and swatch_hex != blank %}
+                    <button
+                      type="button"
+                      class="law-variant-btn law-variant-swatch {% if variant == current_variant %}active{% endif %} {% unless variant.available %}sold-out{% endunless %}"
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-title="{{ variant.title | escape }}"
+                      aria-label="{{ variant.title | escape }}"
+                      title="{{ variant.title | escape }}"
+                      style="background-color: {{ swatch_hex }};"
+                    ></button>
+                  {% else %}
+                    <button
+                      type="button"
+                      class="law-variant-btn {% if variant == current_variant %}active{% endif %} {% unless variant.available %}sold-out{% endunless %}"
+                      data-variant-id="{{ variant.id }}"
+                      data-variant-title="{{ variant.title | escape }}"
+                    >
+                      {{ variant.title }}
+                    </button>
+                  {% endif %}
                 {% endfor %}
               </div>
             </div>
           {% endunless %}
 
-          <div class="law-action-row">
+          <!-- Compact Inline Quantity Stepper -->
+          <div class="law-qty-row">
             <div class="law-quantity-picker">
-              <button type="button" class="law-qty-btn" id="LawQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <button type="button" class="law-qty-btn law-qty-minus" id="LawQtyMinus" aria-label="Decrease quantity">&minus;</button>
               <input type="number" name="quantity" id="LawQuantityInput" class="law-qty-input" value="1" min="1" aria-label="Product quantity">
-              <button type="button" class="law-qty-btn" id="LawQtyPlus" aria-label="Increase quantity">+</button>
+              <button type="button" class="law-qty-btn law-qty-plus" id="LawQtyPlus" aria-label="Increase quantity">+</button>
             </div>
+            <div class="law-stock-inline {% unless current_variant.available %}is-sold-out{% endunless %}" id="LawStockStatus">
+              {% if current_variant.available %}
+                <span class="law-pulse-dot" aria-hidden="true"></span>
+                <span>In Stock</span>
+              {% else %}
+                <span>Out of stock</span>
+              {% endif %}
+            </div>
+          </div>
 
+          <!-- Dual Side-by-Side Pill Buttons: Add to Cart (Outlined) + Buy Now (Primary Theme CTA) -->
+          <div class="law-dual-cta-row">
             <button
               type="submit"
               name="add"
@@ -185,44 +249,77 @@
               {% unless current_variant.available %}disabled{% endunless %}
             >
               <span class="law-btn-text">
-                {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+                {% if current_variant.available %}Add to Cart{% else %}Sold Out{% endif %}
               </span>
             </button>
-          </div>
 
-          <button
-            type="button"
-            id="LawBuyNowBtn"
-            class="law-btn-buy-now"
-            {% unless current_variant.available %}disabled{% endunless %}
-          >
-            Buy now
-          </button>
+            <button
+              type="button"
+              id="LawBuyNowBtn"
+              class="law-btn-buy-now"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span class="law-btn-text">{% if current_variant.available %}Buy Now{% else %}Unavailable{% endif %}</span>
+            </button>
+          </div>
         {% endform %}
 
-        <!-- 5. Compact Privacy & Delivery Row -->
-        <div class="law-trust-strip">
-          <div class="law-trust-item">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-            <div>
-              <div class="law-trust-item-text">Plain Packaging</div>
-              <div class="law-trust-item-sub">Unmarked parcel</div>
-            </div>
-          </div>
+        <!-- 4. Collapsible Shipping Box (2x2 Grid matching Reference) -->
+        <div class="law-info-card is-open" data-law-card>
+          <button
+            type="button"
+            class="law-info-card-toggle"
+            aria-expanded="true"
+            aria-controls="LawShipPanel-{{ section.id }}"
+          >
+            <span>Shipping</span>
+            <svg class="law-card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+          <div class="law-info-card-body" id="LawShipPanel-{{ section.id }}">
+            <div class="law-shipping-grid">
+              <div class="law-ship-item">
+                <span class="law-ship-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="9" y1="15" x2="15" y2="9"></line><circle cx="9.5" cy="9.5" r="0.8" fill="currentColor"></circle><circle cx="14.5" cy="14.5" r="0.8" fill="currentColor"></circle></svg>
+                </span>
+                <div class="law-ship-meta">
+                  <span class="law-ship-label">Discount</span>
+                  <strong class="law-ship-value" id="LawShippingDiscount">
+                    {% if on_sale %}Save {{ discount_pct }}%{% else %}Free Shipping{% endif %}
+                  </strong>
+                </div>
+              </div>
 
-          <div class="law-trust-item">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <div>
-              <div class="law-trust-item-text">Discreet Billing</div>
-              <div class="law-trust-item-sub">Private statement</div>
-            </div>
-          </div>
+              <div class="law-ship-item">
+                <span class="law-ship-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </span>
+                <div class="law-ship-meta">
+                  <span class="law-ship-label">Package</span>
+                  <strong class="law-ship-value">100% Discreet Box</strong>
+                </div>
+              </div>
 
-          <div class="law-trust-item">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <div>
-              <div class="law-trust-item-text">Fast Dispatch</div>
-              <div class="law-trust-item-sub">Ships in 24h</div>
+              <div class="law-ship-item">
+                <span class="law-ship-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                </span>
+                <div class="law-ship-meta">
+                  <span class="law-ship-label">Delivery Time</span>
+                  <strong class="law-ship-value">2-4 Working Days</strong>
+                </div>
+              </div>
+
+              <div class="law-ship-item">
+                <span class="law-ship-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <div class="law-ship-meta">
+                  <span class="law-ship-label">Billing</span>
+                  <strong class="law-ship-value">Private Statement</strong>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -248,7 +345,7 @@
     id="LawStickyAddToCartBtn"
     {% unless current_variant.available %}disabled{% endunless %}
   >
-    {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+    {% if current_variant.available %}Add to Cart{% else %}Sold Out{% endif %}
   </button>
 </div>
 
@@ -257,7 +354,11 @@
      ========================================== -->
 <div class="law-lightbox-modal" id="LawLightboxModal" role="dialog" aria-modal="true" aria-label="Fullscreen image preview">
   <button type="button" class="law-lightbox-close" id="LawCloseLightbox" aria-label="Close fullscreen view">&times;</button>
-  <img id="LawLightboxImg" class="law-lightbox-img" src="" alt="Enlarged product image">
+  {% if featured_img %}
+    <img id="LawLightboxImg" class="law-lightbox-img" src="{{ featured_img | image_url: width: 1800 }}" width="1200" height="1200" loading="lazy" alt="Enlarged product image">
+  {% else %}
+    <img id="LawLightboxImg" class="law-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1200" height="1200" alt="Enlarged product image">
+  {% endif %}
 </div>
 
 <!-- Raw Variants Data for Instant JavaScript Updates -->

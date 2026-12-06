@@ -22,12 +22,18 @@
 
     // In Shopify Theme Editor: allow preview only if merchant opted in
     if (isThemeEditor && !isEditorPreview) {
+      document.documentElement.classList.add('age-gate-dismissed');
+      document.documentElement.classList.remove('age-gate-locked');
+      document.body.classList.remove('age-gate-locked');
       modal.style.display = 'none';
       return;
     }
 
     // Check existing verification status
     if (isVerified(expireDays) && !isThemeEditor) {
+      document.documentElement.classList.add('age-gate-dismissed');
+      document.documentElement.classList.remove('age-gate-locked');
+      document.body.classList.remove('age-gate-locked');
       modal.style.display = 'none';
       return;
     }
@@ -98,14 +104,15 @@
 
   function showModal(modal, focusTarget) {
     modal.style.display = 'flex';
+    modal.classList.add('is-visible');
     document.documentElement.classList.add('age-gate-locked');
     document.body.classList.add('age-gate-locked');
 
-    // Trigger smooth transition
-    requestAnimationFrame(function () {
-      modal.classList.add('is-visible');
-      if (focusTarget) focusTarget.focus();
-    });
+    if (focusTarget) {
+      requestAnimationFrame(function () {
+        focusTarget.focus();
+      });
+    }
   }
 
   function grantAccess(modal, expireDays) {
@@ -129,9 +136,10 @@
 
     setTimeout(function () {
       modal.style.display = 'none';
+      document.documentElement.classList.add('age-gate-dismissed');
       document.documentElement.classList.remove('age-gate-locked');
       document.body.classList.remove('age-gate-locked');
-    }, 320);
+    }, 260);
   }
 
   function denyAccess(redirectUrl) {

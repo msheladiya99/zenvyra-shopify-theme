@@ -27,7 +27,7 @@
 
 -%}
 {%- if settings.enable_breadcrumb and showBreadcrumb -%}
-{% unless template == 'index' or template == 'cart' or template contains 'collection' or template contains blog_page or template contains article_page or template contains product_page or template contains customer_page %}
+{% unless template == 'index' or template == 'cart' or template == 'product' or template contains 'collection' or template contains blog_page or template contains article_page or template contains product_page or template contains customer_page %}
 <style>
   .g-breadcrumb{
     border-radius: 0;

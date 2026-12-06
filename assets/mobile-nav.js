@@ -4,33 +4,52 @@
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Antigravity: Dynamic Header Height Calculation
+  // Dynamic Header Height Calculation (rAF-scheduled to avoid forced synchronous layout)
+  let lastHeaderHeight = -1;
+  let headerRaf = 0;
   function updateHeaderHeight() {
-    const header = document.querySelector('.site-header');
-    if (header) {
-      // Use getBoundingClientRect().bottom to include any elements above the header (like announcement bar)
-      // and current sticky position relative to the viewport.
-      const rect = header.getBoundingClientRect();
-      const bottom = Math.max(0, rect.bottom); 
-      document.documentElement.style.setProperty('--header-height', bottom + 'px');
-    }
+    if (headerRaf) return;
+    headerRaf = requestAnimationFrame(function() {
+      headerRaf = 0;
+      const header = document.querySelector('.site-header');
+      if (header) {
+        const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+        if (bottom !== lastHeaderHeight) {
+          lastHeaderHeight = bottom;
+          document.documentElement.style.setProperty('--header-height', bottom + 'px');
+        }
+      }
+    });
   }
   updateHeaderHeight();
-  window.addEventListener('resize', updateHeaderHeight);
-  window.addEventListener('scroll', updateHeaderHeight);
+  window.addEventListener('resize', updateHeaderHeight, { passive: true });
+  window.addEventListener('scroll', updateHeaderHeight, { passive: true });
 
   const navContainer = document.querySelector('#NavDrawer');
   if (!navContainer) return;
 
-  // 0. Flatten DOM (Move all panels to root to avoid nested transform issues)
-  const drawerInner = navContainer.querySelector('.drawer__inner');
-  if (drawerInner) {
+  // Defer DOM flattening of nested panels until drawer opens or idle
+  let panelsFlattened = false;
+  function flattenPanels() {
+    if (panelsFlattened) return;
+    panelsFlattened = true;
+    const drawerInner = navContainer.querySelector('.drawer__inner');
+    if (drawerInner) {
       const nestedPanels = navContainer.querySelectorAll('.mobile-nav-panel');
       nestedPanels.forEach(panel => {
-          if (panel.getAttribute('data-depth') !== '0') {
-               drawerInner.appendChild(panel);
-          }
+        if (panel.getAttribute('data-depth') !== '0') {
+          drawerInner.appendChild(panel);
+        }
       });
+    }
+  }
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.js-drawer-open-left')) {
+      flattenPanels();
+    }
+  }, true);
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(flattenPanels, { timeout: 3500 });
   }
 
   // Initialize: Show root panel

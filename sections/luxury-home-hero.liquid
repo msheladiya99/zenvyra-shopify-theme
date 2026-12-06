@@ -1,5 +1,4 @@
 <!-- sections/luxury-home-hero.liquid -->
-{{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
 <section class="lh-hero-section" id="HeroSection-{{ section.id }}" {{ section.shopify_attributes }}>
   <div class="lh-hero-bg">
@@ -10,7 +9,7 @@
         {% endif %}
         <img 
           src="{{ section.settings.image_desktop | image_url: width: 2000 }}" 
-          alt="{{ section.settings.heading | default: section.settings.title | default: 'Zenvyra Intimate Wellness' | escape }}"
+          alt="{{ section.settings.heading | default: section.settings.title | default: 'Zenvyra Intimate Wellness' | strip_html | escape }}"
           width="2000"
           height="1100"
           loading="eager"
@@ -19,9 +18,10 @@
       </picture>
     {% else %}
       <picture>
+        <source media="(max-width: 768px)" srcset="{{ 'zenvyra-luxury-hero-banner-mobile.jpg' | asset_url }}">
         <img 
           src="{{ 'zenvyra-luxury-hero-banner.jpg' | asset_url }}" 
-          alt="{{ section.settings.heading | default: section.settings.title | default: 'Zenvyra Intimate Wellness' | escape }}"
+          alt="{{ section.settings.heading | default: section.settings.title | default: 'Zenvyra Intimate Wellness' | strip_html | escape }}"
           width="1920"
           height="800"
           loading="eager"

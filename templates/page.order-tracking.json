@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "order-tracking",
+      "settings": {
+        "eyebrow": "ORDER STATUS & SHIPMENT TRACKING",
+        "heading": "Track Your Order",
+        "subheading": "Enter your tracking / AWB number from your shipping confirmation email or SMS, or sign in to view your live Shopify order status."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

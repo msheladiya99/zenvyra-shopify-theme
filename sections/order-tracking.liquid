@@ -1,0 +1,37 @@
+<!-- sections/order-tracking.liquid -->
+{%- render 'order-tracking-content',
+  eyebrow: section.settings.eyebrow,
+  heading: section.settings.heading,
+  subheading: section.settings.subheading
+-%}
+
+{% schema %}
+{
+  "name": "Order Tracking",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Label",
+      "default": "ORDER STATUS & SHIPMENT TRACKING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Track Your Order"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Enter your tracking / AWB number from your shipping confirmation email or SMS, or sign in to view your live Shopify order status."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Order Tracking"
+    }
+  ]
+}
+{% endschema %}

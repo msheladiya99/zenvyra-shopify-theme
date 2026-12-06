@@ -29,6 +29,7 @@
     const currentPriceEl = section.querySelector('#LawCurrentPrice');
     const comparePriceEl = section.querySelector('#LawComparePrice');
     const discountBadgeEl = section.querySelector('#LawDiscountBadge');
+    const shippingDiscountEl = section.querySelector('#LawShippingDiscount');
     const stockStatusEl = section.querySelector('#LawStockStatus');
     const addToCartBtn = section.querySelector('#LawAddToCartBtn');
     const buyNowBtn = section.querySelector('#LawBuyNowBtn');
@@ -54,27 +55,10 @@
       }
     }
 
-    // --- 1. GALLERY: SWITCH IMAGES & AUTO-FIT VIEWPORT ---
+    // --- 1. GALLERY: SWITCH IMAGES ---
     const mainViewport = section.querySelector('.law-main-viewport');
-
-    function fitViewportToImage() {
-      if (!mainViewport || !mainImg || !mainImg.naturalWidth || !mainImg.naturalHeight) return;
-      const ratio = mainImg.naturalWidth / mainImg.naturalHeight;
-      const maxH = 640;
-      if (ratio < 1 && mainViewport.parentElement) {
-        const parentW = mainViewport.parentElement.clientWidth || 640;
-        if (parentW / ratio > maxH) {
-          mainViewport.style.maxWidth = Math.round(maxH * ratio) + 'px';
-          return;
-        }
-      }
+    if (mainViewport) {
       mainViewport.style.maxWidth = '';
-    }
-
-    if (mainImg) {
-      mainImg.addEventListener('load', fitViewportToImage);
-      if (mainImg.complete) fitViewportToImage();
-      window.addEventListener('resize', fitViewportToImage);
     }
 
     function setActiveImage(index, src, fullSrc) {
@@ -90,8 +74,8 @@
         const isActive = i === index;
         t.classList.toggle('active', isActive);
         t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive && window.innerWidth < 1024) {
-          t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (isActive) {
+          t.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         }
       });
 
@@ -247,36 +231,50 @@
           discountBadgeEl.textContent = `Save ${discountPct}%`;
           discountBadgeEl.style.display = 'inline-block';
         }
+        if (shippingDiscountEl) {
+          shippingDiscountEl.textContent = `Save ${discountPct}%`;
+        }
       } else {
         if (comparePriceEl) comparePriceEl.style.display = 'none';
         if (discountBadgeEl) discountBadgeEl.style.display = 'none';
+        if (shippingDiscountEl) shippingDiscountEl.textContent = 'Free Shipping';
       }
 
       if (variant.available) {
         if (addToCartBtn) {
           addToCartBtn.disabled = false;
           const txt = addToCartBtn.querySelector('.law-btn-text');
-          if (txt) txt.textContent = 'Add to cart';
+          if (txt) txt.textContent = 'Add to Cart';
         }
-        if (buyNowBtn) buyNowBtn.disabled = false;
+        if (buyNowBtn) {
+          buyNowBtn.disabled = false;
+          const bTxt = buyNowBtn.querySelector('.law-btn-text');
+          if (bTxt) bTxt.textContent = 'Buy Now';
+          else buyNowBtn.textContent = 'Buy Now';
+        }
         if (stickyAddToCartBtn) {
           stickyAddToCartBtn.disabled = false;
-          stickyAddToCartBtn.textContent = 'Add to cart';
+          stickyAddToCartBtn.textContent = 'Add to Cart';
         }
         if (stockStatusEl) {
           stockStatusEl.classList.remove('is-sold-out');
-          stockStatusEl.innerHTML = '<span class="law-pulse-dot" aria-hidden="true"></span><span>In stock &mdash; Discreet dispatch within 24 hours</span>';
+          stockStatusEl.innerHTML = '<span class="law-pulse-dot" aria-hidden="true"></span><span>In Stock</span>';
         }
       } else {
         if (addToCartBtn) {
           addToCartBtn.disabled = true;
           const txt = addToCartBtn.querySelector('.law-btn-text');
-          if (txt) txt.textContent = 'Sold out';
+          if (txt) txt.textContent = 'Sold Out';
         }
-        if (buyNowBtn) buyNowBtn.disabled = true;
+        if (buyNowBtn) {
+          buyNowBtn.disabled = true;
+          const bTxt = buyNowBtn.querySelector('.law-btn-text');
+          if (bTxt) bTxt.textContent = 'Unavailable';
+          else buyNowBtn.textContent = 'Unavailable';
+        }
         if (stickyAddToCartBtn) {
           stickyAddToCartBtn.disabled = true;
-          stickyAddToCartBtn.textContent = 'Sold out';
+          stickyAddToCartBtn.textContent = 'Sold Out';
         }
         if (stockStatusEl) {
           stockStatusEl.classList.add('is-sold-out');
@@ -413,7 +411,18 @@
       bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
     }
 
-    // --- 9. ACCESSIBLE ACCORDION ---
+    // --- 9. ACCESSIBLE ACCORDIONS & HERO COLLAPSIBLE CARDS ---
+    const infoCardToggles = document.querySelectorAll('.law-info-card-toggle');
+    infoCardToggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const card = toggle.closest('[data-law-card]');
+        if (!card) return;
+        const willOpen = !card.classList.contains('is-open');
+        card.classList.toggle('is-open', willOpen);
+        toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
     const accordionHeaders = document.querySelectorAll('.law-accordion-header');
     accordionHeaders.forEach((header) => {
       header.addEventListener('click', () => {

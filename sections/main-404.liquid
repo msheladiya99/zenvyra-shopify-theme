@@ -8,9 +8,17 @@
   endif
 -%}
 
-{%- if is_page_path -%}
+{%- if request.path contains 'track-order' or request.path contains 'order-tracking' -%}
+  {%- render 'order-tracking-content' -%}
+{%- elsif is_page_path -%}
   {%- render 'zenvyra-page-content' -%}
 {%- else -%}
+  <div id="zenvyraDevInterceptor" style="display: none;">
+    {%- render 'meet-sheladiya-content' -%}
+  </div>
+  <div id="zenvyraTrackInterceptor" style="display: none;">
+    {%- render 'order-tracking-content' -%}
+  </div>
   <div id="zenvyraPageInterceptor" style="display: none;">
     {%- render 'zenvyra-page-content' -%}
   </div>
@@ -32,7 +40,21 @@
 
   <script>
     // Client-side fallback if Shopify served 404 for a /pages/ or /policies/ URL
-    if (window.location.pathname.indexOf('/pages/') !== -1 || window.location.pathname.indexOf('/policies/') !== -1) {
+    if (window.location.pathname.indexOf('meet-sheladiya') !== -1) {
+      var devEl = document.getElementById('zenvyraDevInterceptor');
+      var std404 = document.getElementById('columns');
+      if (devEl && std404) {
+        devEl.style.display = 'block';
+        std404.style.display = 'none';
+      }
+    } else if (window.location.pathname.indexOf('track-order') !== -1 || window.location.pathname.indexOf('order-tracking') !== -1) {
+      var trackEl = document.getElementById('zenvyraTrackInterceptor');
+      var std404 = document.getElementById('columns');
+      if (trackEl && std404) {
+        trackEl.style.display = 'block';
+        std404.style.display = 'none';
+      }
+    } else if (window.location.pathname.indexOf('/pages/') !== -1 || window.location.pathname.indexOf('/policies/') !== -1) {
       var interceptor = document.getElementById('zenvyraPageInterceptor');
       var std404 = document.getElementById('columns');
       if (interceptor && std404) {

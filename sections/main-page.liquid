@@ -2,7 +2,13 @@
 {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
 
 <section class="main-page-section" id="MainPage-{{ section.id }}" {{ section.shopify_attributes }}>
-  {%- render 'zenvyra-page-content' -%}
+  {%- if page.handle == 'meet-sheladiya' or request.path contains 'meet-sheladiya' -%}
+    {%- render 'meet-sheladiya-content' -%}
+  {%- elsif page.handle == 'track-order' or page.handle == 'order-tracking' or request.path contains 'track-order' or request.path contains 'order-tracking' -%}
+    {%- render 'order-tracking-content' -%}
+  {%- else -%}
+    {%- render 'zenvyra-page-content' -%}
+  {%- endif -%}
 </section>
 
 {% schema %}

@@ -10,7 +10,7 @@
 </script>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_header_bg }}">
     <meta name="format-detection" content="telephone=no">
     <link rel="canonical" href="{{ canonical_url }}">
@@ -21,9 +21,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     >
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet"
+      >
+    </noscript>
 
     {% comment %}
         <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
@@ -38,6 +46,13 @@
     {% endcomment %}
     {%- if settings.favicon != blank -%}
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/png">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ settings.favicon | image_url: width: 192, height: 192 }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32x32.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ 'apple-touch-icon.png' | asset_url }}">
+      <link rel="shortcut icon" href="{{ 'favicon-32x32.png' | asset_url }}" type="image/png">
     {%- endif -%}
 
     <title>
@@ -51,7 +66,9 @@
         &ndash;
         {{ 'general.meta.page' | t: page: current_page }}
       {% endif %}
-      {% unless page_title contains shop.name %}
+      {%- assign page_title_down = page_title | downcase -%}
+      {%- assign shop_name_down = shop.name | downcase -%}
+      {% unless page_title_down contains shop_name_down or page_title_down contains 'zenvyra' %}
         &ndash;
         {{ shop.name }}
       {% endunless %}
@@ -64,17 +81,131 @@
     {%- endif -%}
 
     {%- render 'social-meta-tags' -%}
+
+    {{- '<meta property="og:locale" content="en_IN">' }}
+    {{- '<meta name="rating" content="adult">' }}
+    {{- '<meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">' }}
+
+    {%- if template.name == 'product' -%}
+      {%- liquid
+        assign sd_variant = product.selected_or_first_available_variant
+        assign sd_price = sd_variant.price | money_without_currency | remove: ',' | strip
+        assign sd_avail = 'OutOfStock'
+        if sd_variant.available
+          assign sd_avail = 'InStock'
+        endif
+        assign sd_img_obj = sd_variant.featured_image | default: product.featured_image
+        assign sd_desc = product.description | strip_html | strip_newlines | truncate: 300
+        assign sd_brand = product.vendor | default: shop.name
+        assign sd_brand_down = sd_brand | downcase
+        if sd_brand_down == 'zenvyra'
+          assign sd_brand = 'Zenvyra'
+        endif
+      -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": {{ product.title | json }},
+        "description": {{ sd_desc | json }},
+        {%- if sd_img_obj != blank %}
+        "image": {{ sd_img_obj | image_url: width: 800 | prepend: 'https:' | json }},
+        {%- endif %}
+        "url": "{{ canonical_url }}",
+        "brand": {
+          "@type": "Brand",
+          "name": {{ sd_brand | json }}
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": {{ cart.currency.iso_code | default: shop.currency | json }},
+          "price": "{{ sd_price }}",
+          "availability": "https://schema.org/{{ sd_avail }}",
+          "url": "{{ canonical_url }}",
+          "seller": {
+            "@type": "Organization",
+            "name": {{ shop.name | json }}
+          }
+        }
+      }
+      </script>
+    {%- endif -%}
+
+    {%- if template.name == 'collection' or template.name == 'product' -%}
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": {{ shop.url | json }}
+          }
+          {%- if template.name == 'collection' -%}
+          {%- if current_tags -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": "{{ shop.url }}{{ collection.url }}"
+          }
+          ,{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ current_tags | join: ' + ' | json }},
+            "item": {{ canonical_url | json }}
+          }
+          {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": {{ canonical_url | json }}
+          }
+          {%- endif -%}
+          {%- elsif template.name == 'product' -%}
+          {%- if collection.url -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": "{{ shop.url }}{{ collection.url }}"
+          }
+          {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Products",
+            "item": "{{ shop.url }}{{ routes.all_products_collection_url }}"
+          }
+          {%- endif -%}
+          ,{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ product.title | json }},
+            "item": {{ canonical_url | json }}
+          }
+          {%- endif -%}
+        ]
+      }
+      </script>
+    {%- endif -%}
+
     {%- render 'header-css' -%}
-    <link rel="preload" href="{{ 'lazysizes.min.js' | asset_url }}" as="script">
-    <link rel="preload" href="{{ 'vendor.js' | asset_url }}" as="script">
-    <link rel="preload" href="{{ 'swiper-bundle.min.js' | asset_url }}" as="script">
+    {%- if template.name == 'index' -%}
+      <link rel="preload" as="image" media="(max-width: 768px)" href="{{ 'zenvyra-luxury-hero-banner-mobile.jpg' | asset_url }}" fetchpriority="high">
+    {%- endif -%}
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     {{ content_for_header }}
     {% comment %} {% render 'sr-checkout' %} {% endcomment %}
     <style>
       .shiprocket-headless { display: none !important; }
     </style> 
-    {{ 'luxury-adult-wellness.css' | asset_url | stylesheet_tag }}
+    {% if template.name == 'product' %}
+      {{ 'luxury-adult-wellness.css' | asset_url | stylesheet_tag }}
+    {% endif %}
     {% if template == 'index' or template.name == 'index' or template contains 'index' %}
       {{ 'luxury-home.css' | asset_url | stylesheet_tag }}
     {% endif %}

@@ -17,9 +17,7 @@ body.age-gate-locked {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(17, 17, 21, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(17, 17, 21, 0.96);
   z-index: 2147483647; /* Maximum priority above all theme elements */
   display: flex;
   align-items: center;
@@ -27,7 +25,6 @@ body.age-gate-locked {
   padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
 
@@ -39,6 +36,7 @@ body.age-gate-locked {
 .age-gate-overlay.is-closing {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 /* Modal Card */

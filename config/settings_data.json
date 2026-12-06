@@ -9,14 +9,13 @@
  */
 {
   "current": {
-    "age_gate_enable": true,
     "container": 1400,
     "gutter": 20,
     "slideshow": "slideshow-1",
     "sectionheading": "heading-1",
     "loading": "border",
-    "favicon": "shopify://shop_images/A2_Origins_Logo_FInal-01.jpg",
-    "meta_description": "Pose Shopify Template with multiple layouts and styles allows you to create different structures and satisfies any specific requirements for different kinds of business.",
+    "favicon": "",
+    "meta_description": "Shop body-safe adult wellness products, vibrators, dildos, and male masturbators online in India at Zenvyra. 100% discreet packaging and COD available. 18+ only.",
     "enable_radius_allimg": false,
     "color_primary": "#FF2D96",
     "color_secondary": "#FF5BAD",
@@ -93,8 +92,8 @@
     "currency_enable": false,
     "currency_enable_image": false,
     "selector_enable_name": false,
-    "mobile_phone": "+91 98765 43210",
-    "mobile_email": "support@zenvyra.com",
+    "mobile_phone": "+91 76006 10600",
+    "mobile_email": "zenvyra06@gmail.com",
     "enable_post": false,
     "enable_article": false,
     "enable_collection": false,
@@ -207,6 +206,7 @@
     "terms_link": "#",
     "safe_checkout_pcart": "",
     "safe_checkout_cart": "",
+    "age_gate_enable": true,
     "checkout_header_image": "",
     "checkout_logo_image": "",
     "checkout_logo_position": "left",
@@ -2079,45 +2079,31 @@
           "1595696762386": {
             "type": "text",
             "settings": {
-              "widthlogofooter": 150,
-              "title": "Quick Order",
-              "text": "<div class=\"pr-lg-5 rte\">\n<p class=\"mb-0 font-family-1 fz-6\">(877) 834-1434\n</p>\n<p class=\"mb-0\">\nsupport@example.com\n</p>\n<p class=\"mb-2\">Find a location nearest you. \nSee <a href=\"#\">Our Stores</a></p>\n</div>",
-              "width": "25%"
+              "title": "Quick Order"
             }
           },
           "dcbe7dc4-f450-42e9-81a9-dca8f287035b": {
             "type": "menu",
             "settings": {
-              "link_list": "footer",
-              "width": "16%"
+              "link_list": "footer"
             }
           },
           "1562342622030": {
             "type": "menu",
             "settings": {
-              "link_list": "footer",
-              "width": "16%"
+              "link_list": "footer"
             }
           },
           "1567410176792": {
             "type": "menu",
             "settings": {
-              "link_list": "main-menu",
-              "width": "16%"
+              "link_list": "main-menu"
             }
           },
           "ec49d85b-17bb-4b65-a49f-3086aa5430cd": {
             "type": "newsletter",
             "settings": {
-              "bg_new": "rgba(0,0,0,0)",
-              "border_new": "#000000",
-              "btn_bg_new": "#000000",
-              "btn_cl_new": "#f4efe9",
-              "btn_cl_new_hover": "#ffffff",
-              "title": "NEWSLETTER",
-              "subheading": "<p>Get a 10% discount on your first order.</p>",
-              "enablesocial": true,
-              "width": "25%"
+              "title": "NEWSLETTER"
             }
           }
         },
@@ -2128,34 +2114,7 @@
           "1567410176792",
           "ec49d85b-17bb-4b65-a49f-3086aa5430cd"
         ],
-        "settings": {
-          "setwidth": "container-fluid",
-          "background": "#f4efe9",
-          "border_headfooter": "#e9e3dd",
-          "border-copryright": "#e7ded6",
-          "text": "#282828",
-          "text_hover": "#80270f",
-          "title": "#000000",
-          "footer_align_title": "left",
-          "enable_border": false,
-          "footer_font_family": "--g-font-1",
-          "footer_font_size_title": 14,
-          "footer_font_weight": "500",
-          "footer_spacing": 0.2,
-          "footer_typetext": "uppercase",
-          "acc_mobile": true,
-          "e_ft_currency": true,
-          "enable_image": true,
-          "enable_name": true,
-          "enable_language_selector": true,
-          "payment_info": "svg",
-          "copyright": false,
-          "customcopyright": "© 2022, Fashion&Style. Powered by Shopify",
-          "padding_top": 64,
-          "padding_bottom": 64,
-          "m_padding_top": 32,
-          "m_padding_bottom": 32
-        }
+        "settings": {}
       },
       "store-messages": {
         "type": "store-messages",

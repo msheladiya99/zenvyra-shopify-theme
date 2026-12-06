@@ -242,6 +242,11 @@ body.template-index,
   inset: 0;
   z-index: 1;
 }
+.lh-hero-bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .lh-hero-bg img {
   width: 100%;
   height: 100%;
@@ -2172,7 +2177,7 @@ footer h4 {
   /* Typography scale clamps */
   h1, .h1 { font-size: clamp(24px, 6.5vw, 34px) !important; }
   h2, .h2 { font-size: clamp(20px, 5.5vw, 26px) !important; }
-  h3, .h3 { font-size: clamp(16px, 4.5vw, 20px) !important; }
+  h3:not(.zen-grid-card-title):not(.lh-men-prod-title):not(.lh-women-prod-title):not(.law-rec-title), .h3 { font-size: clamp(16px, 4.5vw, 20px) !important; }
 }
 
 @media (max-width: 375px) {

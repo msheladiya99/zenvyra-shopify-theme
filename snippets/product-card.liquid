@@ -4,93 +4,134 @@
   assign on_sale = false
   if product.compare_at_price > product.price
     assign on_sale = true
+    assign save_amount = product.compare_at_price | minus: product.price
+    assign save_percent = save_amount | times: 100 | divided_by: product.compare_at_price
   endif
-  assign card_subtitle = product.type | default: product.vendor | default: 'Zenvyra Wellness'
 -%}
 
-<div class="zen-grid-product-card js-product-card{% unless product.available %} is-soldout{% endunless %}" data-price="{{ product.price }}" data-id="{{ product.id }}">
+<div class="zen-grid-product-card js-product-card" data-price="{{ product.price }}" data-id="{{ product.id }}">
   
-  <!-- Clean Top Rounded Image Container -->
-  <a href="{{ product.url | within: collection }}" class="zen-grid-img-wrapper" aria-label="{{ product.title | escape }}">
-    {%- if product.featured_image != blank -%}
-      <img 
-        src="{{ product.featured_image | image_url: width: 800 }}" 
-        alt="{{ product.featured_image.alt | default: product.title | escape }}" 
-        loading="lazy"
-        width="{{ product.featured_image.width }}"
-        height="{{ product.featured_image.height }}"
-        class="zen-grid-img"
-      >
-    {%- else -%}
-      <div class="zen-card-placeholder">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
-      </div>
-    {%- endif -%}
-  </a>
+  <!-- Media Wrapper with Luxury Badges -->
+  <div class="zen-grid-img-wrapper">
+    <a href="{{ product.url | within: collection }}" class="zen-grid-img-link" aria-label="{{ product.title | escape }}">
+      {%- if product.featured_image != blank -%}
+        <img 
+          src="{{ product.featured_image | image_url: width: 800 }}" 
+          alt="{{ product.featured_image.alt | default: product.title | escape }}" 
+          loading="lazy"
+          width="{{ product.featured_image.width }}"
+          height="{{ product.featured_image.height }}"
+          class="zen-grid-img"
+        >
+      {%- else -%}
+        <div class="zen-card-placeholder">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF2D96" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="7"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+      {%- endif -%}
+    </a>
 
-  <!-- Card Body: Full Title, Subtitle, Price + Stock & Circular (+) -->
+    <!-- Top Floating Badges -->
+    <div class="zen-grid-badges-top">
+      {%- if on_sale -%}
+        <span class="zen-badge-sale">-{{ save_percent }}% OFF</span>
+      {%- elsif product.available == false -%}
+        <span class="zen-badge-soldout">SOLD OUT</span>
+      {%- else -%}
+        <span class="zen-badge-bestseller">BESTSELLER</span>
+      {%- endif -%}
+    </div>
+
+    <!-- Bottom Body-Safe Guarantee Tag -->
+    <div class="zen-grid-badges-bottom">
+      <span class="zen-badge-safe">BODY-SAFE SILICONE</span>
+    </div>
+  </div>
+
+  <!-- Content Area -->
   <div class="zen-grid-card-content">
+    
+    <!-- Brand / Vendor Tag -->
+    <span class="zen-grid-brand">{{ product.vendor | default: 'ZENVYRA LUXURY' }}</span>
+
+    <!-- Product Title -->
     <h3 class="zen-grid-card-title">
-      <a href="{{ product.url | within: collection }}">
+      <a href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">
         {{ product.title }}
       </a>
     </h3>
 
-    <p class="zen-grid-card-sub">{{ card_subtitle }}</p>
-
-    <div class="zen-grid-card-footer">
-      <div class="zen-grid-price-stock">
-        <span class="zen-grid-current-price">{{ product.price | money }}</span>
-        {%- if on_sale -%}
-          <span class="zen-grid-compare-price">{{ product.compare_at_price | money }}</span>
-        {%- endif -%}
-        <span class="zen-grid-stock{% unless product.available %} is-out{% endunless %}">
-          {%- if product.available -%}In stock{%- else -%}Out of stock{%- endif -%}
-        </span>
+    <!-- Star Rating: only show when real review data exists -->
+    {%- assign rating_value = product.metafields.reviews.rating.value -%}
+    {%- assign rating_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
+    {%- if rating_value and rating_count > 0 -%}
+      {%- assign rating_num = rating_value | round: 1 -%}
+      <div class="zen-grid-rating">
+        <span class="zen-grid-stars" aria-hidden="true">★★★★★</span>
+        <span class="zen-grid-score">{{ rating_num }}</span>
+        <span class="zen-grid-reviews">({{ rating_count }}+ verified)</span>
       </div>
+    {%- endif -%}
 
-      {%- if product.available -%}
-        <form method="post" action="/cart/add" class="zen-grid-cart-form">
-          <input type="hidden" name="id" value="{{ current_variant.id }}">
-          <input type="hidden" name="quantity" value="1">
-          <button type="submit" class="zen-grid-add-btn" aria-label="Add {{ product.title | escape }} to cart" title="Add to Cart">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          </button>
-        </form>
-      {%- else -%}
-        <span class="zen-grid-add-btn zen-btn-disabled" aria-label="Out of stock" title="Out of stock"></span>
+    <!-- Pricing Container -->
+    <div class="zen-grid-price-container">
+      {%- if on_sale -%}
+        <span class="zen-grid-compare-price">{{ product.compare_at_price | money }}</span>
       {%- endif -%}
+      <span class="zen-grid-current-price">{{ product.price | money }}</span>
     </div>
+
+    <!-- AJAX Add to Cart Form -->
+    <form method="post" action="/cart/add" class="zen-grid-cart-form">
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      {%- if product.available -%}
+        <button type="submit" class="zen-grid-add-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span>ADD TO CART</span>
+        </button>
+      {%- else -%}
+        <button type="button" class="zen-grid-add-btn zen-btn-disabled" disabled>
+          <span>SOLD OUT</span>
+        </button>
+      {%- endif -%}
+    </form>
   </div>
 
 </div>
 
 <style>
   .zen-grid-product-card {
-    width: 100%;
     background: #14141D;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 10px 10px 14px;
+    border-radius: 14px;
+    padding: 12px 12px 16px 12px;
     text-align: left;
     position: relative;
     display: flex;
     flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
     height: 100%;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     box-sizing: border-box;
     overflow: hidden;
   }
-  .zen-grid-product-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 45, 150, 0.45);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  @media (hover: hover) and (pointer: fine) {
+    .zen-grid-product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 45, 150, 0.45);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 45, 150, 0.15);
+    }
+    .zen-grid-product-card:hover .zen-grid-img {
+      transform: scale(1.06);
+    }
   }
 
   .zen-grid-img-wrapper {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
     border-radius: 10px;
     overflow: hidden;
     background: #FFFFFF;
@@ -99,25 +140,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none !important;
-    flex-shrink: 0;
+  }
+  .zen-grid-img-link {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .zen-grid-img {
     width: 100%;
     height: 100%;
-    max-width: 100%;
-    max-height: 100%;
     object-fit: contain;
     object-position: center;
     display: block;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .zen-grid-product-card:hover .zen-grid-img {
-    transform: scale(1.04);
-  }
-  .zen-grid-product-card.is-soldout .zen-grid-img {
-    opacity: 0.45;
-    filter: grayscale(0.45);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .zen-card-placeholder {
     width: 100%;
@@ -126,165 +161,290 @@
     align-items: center;
     justify-content: center;
     background: #181824;
-    border-radius: 8px;
   }
 
-  /* Content Area */
-  .zen-grid-card-content {
-    padding: 12px 2px 0;
+  .zen-grid-badges-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
-    flex: 1;
+    gap: 6px;
   }
-  .zen-grid-card-title {
-    font-size: 13.5px;
+  .zen-badge-sale {
+    background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(255, 45, 150, 0.4);
+  }
+  .zen-badge-bestseller {
+    background: rgba(13, 13, 18, 0.85);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 10px;
     font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 3px 0;
-    overflow: visible;
-    word-break: break-word;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
   }
-  .zen-grid-card-title a {
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-    transition: color 0.2s ease;
-  }
-  .zen-grid-card-title a:hover {
-    color: #FF58AD !important;
-  }
-  .zen-grid-product-card.is-soldout .zen-grid-card-title a {
-    color: #7E7E90 !important;
+  .zen-badge-soldout {
+    background: rgba(40, 40, 50, 0.9);
+    color: #A0A0B2;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
   }
 
-  .zen-grid-card-sub {
-    font-size: 11.5px;
-    line-height: 1.35;
-    color: #8E8EA0;
-    margin: 0 0 12px 0;
+  .zen-grid-badges-bottom {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    z-index: 2;
+  }
+  .zen-badge-safe {
+    background: rgba(13, 13, 18, 0.85);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 4px;
     white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
+    backdrop-filter: blur(4px);
   }
 
-  /* Bottom Row: Price + Stock & Circular (+) */
-  .zen-grid-card-footer {
-    margin-top: auto;
+  .zen-grid-card-content {
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+  .zen-grid-brand {
+    font-family: var(--g-p-font_family, var(--g-font-2, inherit));
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8E8EA0;
+    margin-bottom: 4px;
+  }
+  .zen-grid-product-card .zen-grid-card-title {
+    font-family: var(--g-p-font_family, var(--g-font-2, inherit)) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.38 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    margin: 0 0 8px 0;
+    overflow: visible;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .zen-grid-product-card .zen-grid-card-title a {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    font-weight: inherit !important;
+    transition: color 0.2s ease;
+  }
+  .zen-grid-product-card .zen-grid-card-title a:hover {
+    color: #FF2D96 !important;
+  }
+
+  .zen-grid-rating {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 5px;
+    margin-top: auto;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
-  .zen-grid-price-stock {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-    min-width: 0;
+  .zen-grid-stars {
+    color: #F59E0B;
+    letter-spacing: 1px;
+    font-size: 12px;
+    flex-shrink: 0;
   }
-  .zen-grid-current-price {
+  .zen-grid-score {
     color: #FFFFFF;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .zen-grid-reviews {
+    color: #7E7E90;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .zen-grid-product-card.is-soldout .zen-grid-current-price {
-    color: #7E7E90;
+
+  .zen-grid-price-container {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .zen-grid-compare-price {
     color: #7E7E90;
     text-decoration: line-through;
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 500;
-    white-space: nowrap;
   }
-  .zen-grid-stock {
-    font-size: 11px;
-    font-weight: 500;
-    color: #9E9EB0;
-    white-space: nowrap;
-  }
-  .zen-grid-stock.is-out {
-    color: #6E6E80;
+  .zen-grid-current-price {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
   .zen-grid-cart-form {
-    margin: 0;
-    flex-shrink: 0;
+    margin-top: 0;
+    width: 100%;
   }
   .zen-grid-add-btn {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
-    padding: 0;
+    width: 100%;
+    height: 42px;
     background: linear-gradient(135deg, #FF2D96 0%, #D81475 100%);
     color: #FFFFFF;
     border: none;
-    border-radius: 50%;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 45, 150, 0.35);
+    box-shadow: 0 4px 16px rgba(255, 45, 150, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    flex-shrink: 0;
   }
   .zen-grid-add-btn svg {
     fill: none !important;
     flex-shrink: 0;
   }
-  .zen-grid-add-btn:hover:not(.zen-btn-disabled) {
-    transform: scale(1.08);
-    box-shadow: 0 6px 18px rgba(255, 45, 150, 0.55);
+  .zen-grid-add-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(255, 45, 150, 0.55);
+    background: linear-gradient(135deg, #FF58AD 0%, #D81475 100%);
   }
   .zen-grid-add-btn.is-loading {
-    opacity: 0.65;
+    opacity: 0.7;
     pointer-events: none;
   }
   .zen-btn-disabled {
-    background: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: #1C1C26 !important;
+    color: #6E6E80 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: none !important;
     cursor: not-allowed !important;
   }
 
-  @media (max-width: 575px) {
+  @media (max-width: 767px) {
     .zen-grid-product-card {
-      border-radius: 14px;
-      padding: 8px 8px 11px;
+      padding: 8px 8px 10px 8px;
+      border-radius: 12px;
     }
     .zen-grid-img-wrapper {
-      border-radius: 9px;
-      padding: 8px;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .zen-grid-badges-top {
+      top: 6px;
+      left: 6px;
+      gap: 4px;
+    }
+    .zen-grid-badges-bottom {
+      bottom: 6px;
+      left: 6px;
+      right: 6px;
+    }
+    .zen-badge-sale,
+    .zen-badge-bestseller,
+    .zen-badge-soldout {
+      font-size: 8.5px;
+      padding: 2px 6px;
+    }
+    .zen-badge-safe {
+      font-size: 8px;
+      padding: 2px 5px;
+      letter-spacing: 0.03em;
     }
     .zen-grid-card-content {
-      padding: 9px 2px 0;
+      padding-top: 8px;
     }
-    .zen-grid-card-title {
-      font-size: 12.5px;
-      line-height: 1.32;
-      margin-bottom: 2px;
+    .zen-grid-brand {
+      font-size: 9.5px;
+      margin-bottom: 3px;
     }
-    .zen-grid-card-sub {
+    .zen-grid-product-card .zen-grid-card-title {
+      font-size: 12.5px !important;
+      line-height: 1.35 !important;
+      margin: 0 0 6px 0;
+    }
+    .zen-grid-rating {
       font-size: 10.5px;
-      margin-bottom: 9px;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .zen-grid-stars {
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+    }
+    .zen-grid-reviews {
+      font-size: 9.5px;
+    }
+    .zen-grid-price-container {
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .zen-grid-current-price {
+      font-size: 15px;
+    }
+    .zen-grid-compare-price {
+      font-size: 11px;
+    }
+    .zen-grid-add-btn {
+      height: 38px;
+      min-height: 38px !important;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      gap: 5px;
+      padding: 0 8px;
+      white-space: nowrap;
+      border-radius: 7px;
+    }
+    .zen-grid-add-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .zen-grid-product-card {
+      padding: 6px 6px 8px 6px;
+    }
+    .zen-grid-product-card .zen-grid-card-title {
+      font-size: 12px !important;
     }
     .zen-grid-current-price {
       font-size: 14px;
-    }
-    .zen-grid-stock {
-      font-size: 10px;
-    }
-    .zen-grid-add-btn {
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      min-height: 30px;
-    }
-    .zen-grid-add-btn svg {
-      width: 14px;
-      height: 14px;
     }
   }
 </style>
