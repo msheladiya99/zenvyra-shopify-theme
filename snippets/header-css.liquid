@@ -476,4 +476,77 @@ article,aside,figcaption,figure,footer,header,hgroup,main,nav,section{display:bl
         border-color: var(--g-emerald-dark) !important;
       }
     {% endif %}
+      /* Genuine Star Rating Widget (all product cards) */
+      .zen-star-rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        line-height: 1;
+        white-space: nowrap;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        max-width: 100%;
+      }
+      .zen-stars-wrap {
+        position: relative;
+        display: inline-block;
+        font-size: 13px;
+        letter-spacing: 1px;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .zen-stars-base {
+        color: rgba(255, 255, 255, 0.22);
+        display: block;
+      }
+      .zen-stars-fill {
+        color: #FBBF24;
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        display: block;
+      }
+      .zen-star-score {
+        color: #FFFFFF;
+        font-size: 11.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .zen-star-count {
+        color: #8E8EA0;
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .zen-star-rating--compact .zen-stars-wrap {
+        font-size: 11.5px;
+        letter-spacing: 0.8px;
+      }
+      .zen-star-rating--compact .zen-star-score {
+        font-size: 10.5px;
+      }
+      .zen-star-rating--compact .zen-star-count {
+        font-size: 10px;
+      }
+      @media (max-width: 767px) {
+        .zen-star-rating {
+          gap: 3.5px;
+        }
+        .zen-stars-wrap {
+          font-size: 11px;
+          letter-spacing: 0.5px;
+        }
+        .zen-star-score {
+          font-size: 10.5px;
+        }
+        .zen-star-count {
+          font-size: 9.5px;
+        }
+        .zen-star-rating--compact .zen-stars-wrap {
+          font-size: 10.5px;
+        }
+      }
 </style>

@@ -57,11 +57,9 @@
               <h3 class="lh-women-prod-title">
                 <a href="{{ prod.url }}">{{ prod.title }}</a>
               </h3>
-              {%- assign w_rating = prod.metafields.reviews.rating.value -%}
-              {%- assign w_count = prod.metafields.reviews.rating_count.value | plus: 0 -%}
-              {%- if w_rating and w_count > 0 -%}
-                <div class="lh-women-stars">★★★★★ <span class="lh-women-reviews">{{ w_rating | round: 1 }}</span></div>
-              {%- endif -%}
+              <div class="lh-women-stars">
+                {%- render 'star-rating', product: prod, show_count: true, compact: true -%}
+              </div>
               <div class="lh-women-pricing">
                 {% if on_sale %}
                   <span class="lh-women-compare">{{ current_variant.compare_at_price | money }}</span>
@@ -219,11 +217,9 @@
     color: #FF2D96 !important;
   }
   .lh-women-stars {
-    color: #F59E0B;
-    font-size: 11px;
-    letter-spacing: 2px;
     margin-top: auto;
     margin-bottom: 6px;
+    line-height: 1;
   }
   .lh-women-reviews {
     color: #8E8EA0;

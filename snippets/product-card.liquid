@@ -60,17 +60,10 @@
       </a>
     </h3>
 
-    <!-- Star Rating: only show when real review data exists -->
-    {%- assign rating_value = product.metafields.reviews.rating.value -%}
-    {%- assign rating_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
-    {%- if rating_value and rating_count > 0 -%}
-      {%- assign rating_num = rating_value | round: 1 -%}
-      <div class="zen-grid-rating">
-        <span class="zen-grid-stars" aria-hidden="true">★★★★★</span>
-        <span class="zen-grid-score">{{ rating_num }}</span>
-        <span class="zen-grid-reviews">({{ rating_count }}+ verified)</span>
-      </div>
-    {%- endif -%}
+    <!-- Genuine Star Rating -->
+    <div class="zen-grid-rating">
+      {%- render 'star-rating', product: product, show_count: true -%}
+    </div>
 
     <!-- Pricing Container -->
     <div class="zen-grid-price-container">

@@ -49,6 +49,10 @@
                 <a href="{{ rec_product.url }}">{{ rec_product.title }}</a>
               </h3>
 
+              <div class="law-rec-rating" style="margin-bottom: 6px;">
+                {%- render 'star-rating', product: rec_product, show_count: true, compact: true -%}
+              </div>
+
               <div class="law-rec-price-row">
                 <span class="law-rec-price">{{ rec_product.price | money }}</span>
                 {% if rec_product.compare_at_price > rec_product.price %}
